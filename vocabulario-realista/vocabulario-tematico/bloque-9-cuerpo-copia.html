@@ -6,221 +6,130 @@
 <title>Bloque 9 - El Cuerpo / Bloc 9 - Le Corps</title>
 <style>
 body{font-family:Arial,sans-serif;background:#fdf2f8;margin:0;padding:10px}
-h1{text-align:center;color:#9d174d;margin:10px 0;font-size:22px}
-.sub{text-align:center;color:#333;margin:0 0 16px;font-weight:bold}
-.barra{background:#9d174d;color:white;font-weight:900;padding:10px 14px;border-radius:8px;margin:14px 1% 8px;font-size:15px}
-.barra.sub{font-size:13px;background:#fce7f3;color:#9d174d}
-.barra.grupo{font-size:13px;background:#fbcfe8;color:#9d174d;margin:10px 1% 6px;border-left:4px solid #db2777}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;max-width:1100px;margin:0 auto;padding:0 1% 10px}
+h1{text-align:center;color:#9d174d;font-size:22px}
+.sub{text-align:center;font-weight:bold}
+.barra{background:#9d174d;color:#fff;font-weight:900;padding:10px;border-radius:8px;margin:14px 0 8px}
+.barra.grupo{background:#fbcfe8;color:#9d174d;border-left:4px solid #db2777}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .card{background:#fff;border-radius:16px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.12);border:2px solid #fbcfe8}
-.card img{width:100%;height:110px;object-fit:contain;border-radius:10px;background:#fff}
-.card .es{margin:8px 0 4px;font-weight:900;text-transform:uppercase;font-size:16px;color:#000;background:#e0f2fe;padding:4px;border-radius:6px}
-.card .fr{display:block !important;font-weight:900 !important;font-size:16px !important;color:#000 !important;background:#fef9c3 !important;padding:6px !important;border-radius:6px !important;margin:4px 0 !important}
-.card .def{font-size:11px;color:#6b7280}
-.btns{display:flex;justify-content:center;gap:6px;margin-top:6px}
-.card button{background:#1976d2;color:#fff;border:none;border-radius:20px;padding:6px 14px;cursor:pointer;font-weight:bold}
-.card button.fr-btn{background:#db2777}
-.juego{background:white;margin:18px 1%;padding:16px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
-.juego h3{color:#9d174d;margin-bottom:12px}
+.card img{width:100%;height:110px;object-fit:contain}
+.es{background:#e0f2fe;font-weight:900;padding:5px;border-radius:6px;margin:6px 0 4px;text-transform:uppercase}
+.fr{background:#fef9c3;font-weight:900;padding:6px;border-radius:6px;margin:4px 0;font-size:16px;color:#000}
+.card button{background:#1976d2;color:#fff;border:none;border-radius:20px;padding:6px 14px;font-weight:bold;cursor:pointer}
+.card button.f{background:#db2777}
+.juego{background:#fff;margin:18px 0;padding:16px;border-radius:16px}
 .opciones{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.opcion{border:2px solid #e2e8f0;border-radius:12px;padding:8px;cursor:pointer;background:#f8fafc;text-align:center;font-weight:800}
+.opcion{border:2px solid #e2e8f0;border-radius:12px;padding:8px;cursor:pointer;text-align:center;font-weight:800;background:#f8fafc}
 .opcion img{width:100%;height:80px;object-fit:contain}
 .opcion.correcta{border-color:#22c55e;background:#dcfce7}
 .opcion.error{border-color:#ef4444;background:#fee2e2}
-.btn-juego{background:#9d174d;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin-top:12px}
+.btn-juego{background:#9d174d;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer}
 .btn-juego.activo{background:#111827}
-.wordwall-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.ww-card{background:white;border:2px solid #fbcfe8;border-radius:10px;padding:6px;text-align:center;cursor:pointer;min-height:110px}
+.ww-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ww-card{border:2px solid #fbcfe8;border-radius:10px;padding:6px;text-align:center;cursor:pointer;min-height:100px}
 .ww-card img{width:100%;height:60px;object-fit:contain}
-.ww-card.sel{border-color:#3b82f6;background:#dbeafe}
-.ww-card.ok{border-color:#22c55e;background:#dcfce7}
-.ww-card.bad{border-color:#ef4444;background:#fee2e2}
-.volver{display:block;text-align:center;margin:20px;color:#1976d2;font-weight:bold;text-decoration:none}
+.ww-card.sel{border-color:#3b82f6;background:#dbeafe}.ww-card.ok{border-color:#22c55e;background:#dcfce7}.ww-card.bad{border-color:#ef4444;background:#fee2e2}
 </style>
 </head>
 <body>
-
 <h1>🧍 BLOQUE 9 - EL CUERPO / BLOC 9 - LE CORPS</h1>
-<p class="sub">Toca para escuchar en español y en francés. 55 palabras.</p>
+<p class="sub">55 palabras - Español y Francés</p>
+<div style="text-align:center"><button class="btn-juego activo" id="btn-es" onclick="setIdioma('es')">Español</button> <button class="btn-juego" id="btn-fr" onclick="setIdioma('fr')">Français</button></div>
 
-<div style="text-align:center">
-<button class="btn-juego activo" id="btn-es" onclick="setIdioma('es')">Español</button>
-<button class="btn-juego" id="btn-fr" onclick="setIdioma('fr')">Français</button>
+<div class="barra">A1) CUERPO / CORPS - 28 palabras</div>
+<div class="grid">
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/barriga.jpg"><div class="es">ES: BARRIGA</div><div class="fr">FR: ventre</div><button onclick="hablar('BARRIGA','es')">🔊 ES</button> <button class="f" onclick="hablar('ventre','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/boca.jpg"><div class="es">ES: BOCA</div><div class="fr">FR: bouche</div><button onclick="hablar('BOCA','es')">🔊 ES</button> <button class="f" onclick="hablar('bouche','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/brazo.jpg"><div class="es">ES: BRAZO</div><div class="fr">FR: bras</div><button onclick="hablar('BRAZO','es')">🔊 ES</button> <button class="f" onclick="hablar('bras','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/cabeza.jpg"><div class="es">ES: CABEZA</div><div class="fr">FR: tete</div><button onclick="hablar('CABEZA','es')">🔊 ES</button> <button class="f" onclick="hablar('tete','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/cara.jpg"><div class="es">ES: CARA</div><div class="fr">FR: visage</div><button onclick="hablar('CARA','es')">🔊 ES</button> <button class="f" onclick="hablar('visage','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/ceja.jpg"><div class="es">ES: CEJA</div><div class="fr">FR: sourcil</div><button onclick="hablar('CEJA','es')">🔊 ES</button> <button class="f" onclick="hablar('sourcil','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/codo.jpg"><div class="es">ES: CODO</div><div class="fr">FR: coude</div><button onclick="hablar('CODO','es')">🔊 ES</button> <button class="f" onclick="hablar('coude','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/corazon.jpg"><div class="es">ES: CORAZÓN</div><div class="fr">FR: coeur</div><button onclick="hablar('CORAZON','es')">🔊 ES</button> <button class="f" onclick="hablar('coeur','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/cuerpo.jpg"><div class="es">ES: CUERPO</div><div class="fr">FR: corps</div><button onclick="hablar('CUERPO','es')">🔊 ES</button> <button class="f" onclick="hablar('corps','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/dedo.jpg"><div class="es">ES: DEDO</div><div class="fr">FR: doigt</div><button onclick="hablar('DEDO','es')">🔊 ES</button> <button class="f" onclick="hablar('doigt','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/diente.jpg"><div class="es">ES: DIENTE</div><div class="fr">FR: dent</div><button onclick="hablar('DIENTE','es')">🔊 ES</button> <button class="f" onclick="hablar('dent','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/dientes.jpg"><div class="es">ES: DIENTES</div><div class="fr">FR: dents</div><button onclick="hablar('DIENTES','es')">🔊 ES</button> <button class="f" onclick="hablar('dents','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/espalda.jpg"><div class="es">ES: ESPALDA</div><div class="fr">FR: dos</div><button onclick="hablar('ESPALDA','es')">🔊 ES</button> <button class="f" onclick="hablar('dos','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/hueso.jpg"><div class="es">ES: HUESO</div><div class="fr">FR: os</div><button onclick="hablar('HUESO','es')">🔊 ES</button> <button class="f" onclick="hablar('os','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/lengua.jpg"><div class="es">ES: LENGUA</div><div class="fr">FR: langue</div><button onclick="hablar('LENGUA','es')">🔊 ES</button> <button class="f" onclick="hablar('langue','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/mano.jpg"><div class="es">ES: MANO</div><div class="fr">FR: main</div><button onclick="hablar('MANO','es')">🔊 ES</button> <button class="f" onclick="hablar('main','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/manos.jpg"><div class="es">ES: MANOS</div><div class="fr">FR: mains</div><button onclick="hablar('MANOS','es')">🔊 ES</button> <button class="f" onclick="hablar('mains','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/nariz.jpg"><div class="es">ES: NARIZ</div><div class="fr">FR: nez</div><button onclick="hablar('NARIZ','es')">🔊 ES</button> <button class="f" onclick="hablar('nez','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/ojo.jpg"><div class="es">ES: OJO</div><div class="fr">FR: oeil</div><button onclick="hablar('OJO','es')">🔊 ES</button> <button class="f" onclick="hablar('oeil','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/ojos.jpg"><div class="es">ES: OJOS</div><div class="fr">FR: yeux</div><button onclick="hablar('OJOS','es')">🔊 ES</button> <button class="f" onclick="hablar('yeux','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/oreja.jpg"><div class="es">ES: OREJA</div><div class="fr">FR: oreille</div><button onclick="hablar('OREJA','es')">🔊 ES</button> <button class="f" onclick="hablar('oreille','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/pecho.jpg"><div class="es">ES: PECHO</div><div class="fr">FR: poitrine</div><button onclick="hablar('PECHO','es')">🔊 ES</button> <button class="f" onclick="hablar('poitrine','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/pelo.jpg"><div class="es">ES: PELO</div><div class="fr">FR: cheveux</div><button onclick="hablar('PELO','es')">🔊 ES</button> <button class="f" onclick="hablar('cheveux','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/pie.jpg"><div class="es">ES: PIE</div><div class="fr">FR: pied</div><button onclick="hablar('PIE','es')">🔊 ES</button> <button class="f" onclick="hablar('pied','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/piel.jpg"><div class="es">ES: PIEL</div><div class="fr">FR: peau</div><button onclick="hablar('PIEL','es')">🔊 ES</button> <button class="f" onclick="hablar('peau','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/pierna.jpg"><div class="es">ES: PIERNA</div><div class="fr">FR: jambe</div><button onclick="hablar('PIERNA','es')">🔊 ES</button> <button class="f" onclick="hablar('jambe','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/pies.jpg"><div class="es">ES: PIES</div><div class="fr">FR: pieds</div><button onclick="hablar('PIES','es')">🔊 ES</button> <button class="f" onclick="hablar('pieds','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/rodilla.jpg"><div class="es">ES: RODILLA</div><div class="fr">FR: genou</div><button onclick="hablar('RODILLA','es')">🔊 ES</button> <button class="f" onclick="hablar('genou','fr')">🔊 FR</button></div>
 </div>
 
-<div class="barra">9. BLOQUE 9 - EL CUERPO / BLOC 9 - LE CORPS - 55 palabras</div>
-<div class="barra sub">A) Cuerpo, sentidos y etapas / Corps, sens et étapes - 40 palabras</div>
-<div class="barra grupo">🧍 A1) CUERPO / CORPS - 28 palabras</div><div class="grid" id="gridCuerpo"></div>
-<div class="barra grupo">👃 A2) SENTIDOS / SENS - 5 palabras</div><div class="grid" id="gridSentidos"></div>
-<div class="barra grupo">👶➡️👴 A3) ETAPAS DE LA VIDA / ÉTAPES DE LA VIE - 7 palabras</div><div class="grid" id="gridEtapas"></div>
-<div class="barra sub">B) Características / Caractéristiques - 15 palabras</div><div class="grid" id="gridB"></div>
+<div class="barra grupo">A2) SENTIDOS / SENS</div>
+<div class="grid">
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/gusto.jpg"><div class="es">ES: GUSTO</div><div class="fr">FR: gout</div><button onclick="hablar('GUSTO','es')">🔊 ES</button> <button class="f" onclick="hablar('gout','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/oido.jpg"><div class="es">ES: OÍDO</div><div class="fr">FR: ouie</div><button onclick="hablar('OIDO','es')">🔊 ES</button> <button class="f" onclick="hablar('ouie','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/olfato.jpg"><div class="es">ES: OLFATO</div><div class="fr">FR: odorat</div><button onclick="hablar('OLFATO','es')">🔊 ES</button> <button class="f" onclick="hablar('odorat','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/tacto.jpg"><div class="es">ES: TACTO</div><div class="fr">FR: toucher</div><button onclick="hablar('TACTO','es')">🔊 ES</button> <button class="f" onclick="hablar('toucher','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/vista.jpg"><div class="es">ES: VISTA</div><div class="fr">FR: vue</div><button onclick="hablar('VISTA','es')">🔊 ES</button> <button class="f" onclick="hablar('vue','fr')">🔊 FR</button></div>
+</div>
 
-<div class="juego"><h3>🎮 JUEGO 1: Elige la IMAGEN correcta / Choisis la bonne IMAGE</h3><div id="pregunta1" style="font-size:22px;font-weight:900;color:#9d174d;text-align:center;margin-bottom:10px"></div><div class="opciones" id="opciones1"></div><div style="text-align:center"><button class="btn-juego" onclick="nuevoJuego1()">Siguiente / Suivant ▶️</button> <span id="puntos1"></span></div></div>
-<div class="juego"><h3>🎮 JUEGO 2: Elige la PALABRA correcta / Choisis le bon MOT</h3><div id="pregunta2" style="text-align:center"></div><div class="opciones" id="opciones2"></div><div style="text-align:center"><button class="btn-juego" onclick="nuevoJuego2()">Siguiente / Suivant ▶️</button> <span id="puntos2"></span></div></div>
-<div class="juego" style="background:#fffbeb;border:2px dashed #f59e0b"><h3>🎮 JUEGO 3: Une imagen con palabra / Associe image et mot</h3><div class="wordwall-grid" id="wwGrid"></div><div style="text-align:center;margin-top:12px"><button class="btn-juego" onclick="iniciarWW1()">🔄 Nuevo / Nouveau</button> <span id="wwPts1"></span></div></div>
-<div class="juego" style="background:#f0fdf4;border:2px dashed #22c55e"><h3>🎮 JUEGO 4: ¿Qué palabra es? / Quel mot c'est ?</h3><div style="text-align:center"><img id="wwImg" style="width:200px;height:140px;object-fit:contain;background:white;border-radius:12px;padding:8px"></div><div class="opciones" id="wwOps" style="margin-top:10px"></div><div style="text-align:center;margin-top:12px"><button class="btn-juego" style="background:#065f46" onclick="nuevaWW2()">Siguiente / Suivant ▶️</button> <span id="wwPts2"></span></div></div>
+<div class="barra grupo">A3) ETAPAS / ÉTAPES</div>
+<div class="grid">
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/adolescencia.jpg"><div class="es">ES: ADOLESCENCIA</div><div class="fr">FR: adolescence</div><button onclick="hablar('ADOLESCENCIA','es')">🔊 ES</button> <button class="f" onclick="hablar('adolescence','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/infancia.jpg"><div class="es">ES: INFANCIA</div><div class="fr">FR: enfance</div><button onclick="hablar('INFANCIA','es')">🔊 ES</button> <button class="f" onclick="hablar('enfance','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/nina.jpg"><div class="es">ES: NIÑA</div><div class="fr">FR: fille</div><button onclick="hablar('NIÑA','es')">🔊 ES</button> <button class="f" onclick="hablar('fille','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/nino.jpg"><div class="es">ES: NIÑO</div><div class="fr">FR: garcon</div><button onclick="hablar('NIÑO','es')">🔊 ES</button> <button class="f" onclick="hablar('garcon','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/juventud.jpg"><div class="es">ES: JUVENTUD</div><div class="fr">FR: jeunesse</div><button onclick="hablar('JUVENTUD','es')">🔊 ES</button> <button class="f" onclick="hablar('jeunesse','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/madurez.jpg"><div class="es">ES: MADUREZ</div><div class="fr">FR: maturite</div><button onclick="hablar('MADUREZ','es')">🔊 ES</button> <button class="f" onclick="hablar('maturite','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/vejez.jpg"><div class="es">ES: VEJEZ</div><div class="fr">FR: vieillesse</div><button onclick="hablar('VEJEZ','es')">🔊 ES</button> <button class="f" onclick="hablar('vieillesse','fr')">🔊 FR</button></div>
+</div>
 
-<a class="volver" href="../index.html">← Volver / Retour</a>
+<div class="barra">B) CARACTERÍSTICAS / CARACTÉRISTIQUES</div>
+<div class="grid">
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/alta.jpg"><div class="es">ES: ALTA</div><div class="fr">FR: grande</div><button onclick="hablar('ALTA','es')">🔊 ES</button> <button class="f" onclick="hablar('grande','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/alto.jpg"><div class="es">ES: ALTO</div><div class="fr">FR: grand</div><button onclick="hablar('ALTO','es')">🔊 ES</button> <button class="f" onclick="hablar('grand','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/baja.jpg"><div class="es">ES: BAJA</div><div class="fr">FR: petite</div><button onclick="hablar('BAJA','es')">🔊 ES</button> <button class="f" onclick="hablar('petite','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/bajo.jpg"><div class="es">ES: BAJO</div><div class="fr">FR: petit</div><button onclick="hablar('BAJO','es')">🔊 ES</button> <button class="f" onclick="hablar('petit','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/canoso.jpg"><div class="es">ES: CANOSO</div><div class="fr">FR: cheveux blancs</div><button onclick="hablar('CANOSO','es')">🔊 ES</button> <button class="f" onclick="hablar('cheveux blancs','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/castano.jpg"><div class="es">ES: CASTAÑO</div><div class="fr">FR: chatain</div><button onclick="hablar('CASTAÑO','es')">🔊 ES</button> <button class="f" onclick="hablar('chatain','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/delgada.jpg"><div class="es">ES: DELGADA</div><div class="fr">FR: mince</div><button onclick="hablar('DELGADA','es')">🔊 ES</button> <button class="f" onclick="hablar('mince','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/delgado.jpg"><div class="es">ES: DELGADO</div><div class="fr">FR: mince</div><button onclick="hablar('DELGADO','es')">🔊 ES</button> <button class="f" onclick="hablar('mince','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/gorda.jpg"><div class="es">ES: GORDA</div><div class="fr">FR: grosse</div><button onclick="hablar('GORDA','es')">🔊 ES</button> <button class="f" onclick="hablar('grosse','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/gordo.jpg"><div class="es">ES: GORDO</div><div class="fr">FR: gros</div><button onclick="hablar('GORDO','es')">🔊 ES</button> <button class="f" onclick="hablar('gros','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/joven.jpg"><div class="es">ES: JOVEN</div><div class="fr">FR: jeune</div><button onclick="hablar('JOVEN','es')">🔊 ES</button> <button class="f" onclick="hablar('jeune','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/moreno.jpg"><div class="es">ES: MORENO</div><div class="fr">FR: brun</div><button onclick="hablar('MORENO','es')">🔊 ES</button> <button class="f" onclick="hablar('brun','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/pelirrojo.jpg"><div class="es">ES: PELIRROJO</div><div class="fr">FR: roux</div><button onclick="hablar('PELIRROJO','es')">🔊 ES</button> <button class="f" onclick="hablar('roux','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/rubio.jpg"><div class="es">ES: RUBIO</div><div class="fr">FR: blond</div><button onclick="hablar('RUBIO','es')">🔊 ES</button> <button class="f" onclick="hablar('blond','fr')">🔊 FR</button></div>
+<div class="card"><img src="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/viejo.jpg"><div class="es">ES: VIEJO</div><div class="fr">FR: vieux</div><button onclick="hablar('VIEJO','es')">🔊 ES</button> <button class="f" onclick="hablar('vieux','fr')">🔊 FR</button></div>
+</div>
+
+<div class="juego"><h3>🎮 JUEGO 1: Elige la IMAGEN / Choisis l'IMAGE</h3><div id="pregunta1" style="font-weight:900;text-align:center"></div><div class="opciones" id="opciones1"></div><div style="text-align:center"><button class="btn-juego" onclick="nuevoJuego1()">Siguiente / Suivant</button> <span id="puntos1"></span></div></div>
+<div class="juego"><h3>🎮 JUEGO 2: Elige la PALABRA / Choisis le MOT</h3><div id="pregunta2" style="text-align:center"></div><div class="opciones" id="opciones2"></div><div style="text-align:center"><button class="btn-juego" onclick="nuevoJuego2()">Siguiente / Suivant</button> <span id="puntos2"></span></div></div>
+<div class="juego"><h3>🎮 JUEGO 3: Une imagen con palabra</h3><div class="ww-grid" id="wwGrid"></div><div style="text-align:center"><button class="btn-juego" onclick="iniciarWW1()">Nuevo</button> <span id="wwPts1"></span></div></div>
+<div class="juego"><h3>🎮 JUEGO 4: ¿Qué palabra es ?</h3><div style="text-align:center"><img id="wwImg" style="width:200px;height:140px;object-fit:contain"></div><div class="opciones" id="wwOps"></div><div style="text-align:center"><button class="btn-juego" onclick="nuevaWW2()">Siguiente</button> <span id="wwPts2"></span></div></div>
 
 <script>
 const base="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-9-cuerpo/";
 let idiomaJuego='es';
 function getTexto(p){return idiomaJuego==='fr'?p.fr:p.es}
-function hablar(texto, lang){
-  speechSynthesis.cancel();
-  let u=new SpeechSynthesisUtterance(texto);
-  u.lang= lang==='fr' ? 'fr-FR' : 'es-ES';
-  u.rate=0.9;
-  speechSynthesis.speak(u);
-}
-function setIdioma(idioma){
-  idiomaJuego=idioma;
-  document.getElementById('btn-es').classList.toggle('activo', idioma==='es');
-  document.getElementById('btn-fr').classList.toggle('activo', idioma==='fr');
-  crear(cuerpo,"gridCuerpo",true);crear(sentidos,"gridSentidos",true);crear(etapas,"gridEtapas",true);crear(caracteristicas,"gridB",true);
-  nuevoJuego1();nuevoJuego2();iniciarWW1();nuevaWW2();
-}
-const cuerpo=[
-{es:"BARRIGA",fr:"ventre",img:"barriga.jpg",def:"Vientre / Ventre"},
-{es:"BOCA",fr:"bouche",img:"boca.jpg",def:"Para comer / Pour manger"},
-{es:"BRAZO",fr:"bras",img:"brazo.jpg",def:"Hombro a mano / Épaule à main"},
-{es:"CABEZA",fr:"tête",img:"cabeza.jpg",def:"Parte superior / Partie supérieure"},
-{es:"CARA",fr:"visage",img:"cara.jpg",def:"Rostro / Visage"},
-{es:"CEJA",fr:"sourcil",img:"ceja.jpg",def:"Encima ojo / Au-dessus de l'œil"},
-{es:"CODO",fr:"coude",img:"codo.jpg",def:"Articulación / Articulation"},
-{es:"CORAZÓN",fr:"cœur",img:"corazon.jpg",def:"Bombea sangre / Pompe le sang"},
-{es:"CUERPO",fr:"corps",img:"cuerpo.jpg",def:"Organismo / Organisme"},
-{es:"DEDO",fr:"doigt",img:"dedo.jpg",def:"Mano o pie / Main ou pied"},
-{es:"DIENTE",fr:"dent",img:"diente.jpg",def:"Masticar / Mâcher"},
-{es:"DIENTES",fr:"dents",img:"dientes.jpg",def:"Varios / Plusieurs"},
-{es:"ESPALDA",fr:"dos",img:"espalda.jpg",def:"Trasera / Arrière"},
-{es:"HUESO",fr:"os",img:"hueso.jpg",def:"Esqueleto / Squelette"},
-{es:"LENGUA",fr:"langue",img:"lengua.jpg",def:"Saborear / Goûter"},
-{es:"MANO",fr:"main",img:"mano.jpg",def:"5 dedos / 5 doigts"},
-{es:"MANOS",fr:"mains",img:"manos.jpg",def:"Dos manos / Deux mains"},
-{es:"NARIZ",fr:"nez",img:"nariz.jpg",def:"Respirar / Respirer"},
-{es:"OJO",fr:"oeil",img:"ojo.jpg",def:"Ver / Voir"},
-{es:"OJOS",fr:"yeux",img:"ojos.jpg",def:"Dos ojos / Deux yeux"},
-{es:"OREJA",fr:"oreille",img:"oreja.jpg",def:"Escuchar / Écouter"},
-{es:"PECHO",fr:"poitrine",img:"pecho.jpg",def:"Tronco / Tronc"},
-{es:"PELO",fr:"cheveux",img:"pelo.jpg",def:"Cabello / Cheveux"},
-{es:"PIE",fr:"pied",img:"pie.jpg",def:"Caminar / Marcher"},
-{es:"PIEL",fr:"peau",img:"piel.jpg",def:"Cubre / Couvre"},
-{es:"PIERNA",fr:"jambe",img:"pierna.jpg",def:"Cadera a pie / Hanche à pied"},
-{es:"PIES",fr:"pieds",img:"pies.jpg",def:"Dos pies / Deux pieds"},
-{es:"RODILLA",fr:"genou",img:"rodilla.jpg",def:"Articulación / Articulation"}
+function hablar(t,lang){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=(lang==='fr'?'fr-FR':'es-ES');u.rate=0.9;speechSynthesis.speak(u);}
+function setIdioma(i){idiomaJuego=i;document.getElementById('btn-es').classList.toggle('activo',i==='es');document.getElementById('btn-fr').classList.toggle('activo',i==='fr');nuevoJuego1();nuevoJuego2();iniciarWW1();nuevaWW2();}
+const todas=[
+{es:"BARRIGA",fr:"ventre",img:"barriga.jpg"},{es:"BOCA",fr:"bouche",img:"boca.jpg"},{es:"BRAZO",fr:"bras",img:"brazo.jpg"},{es:"CABEZA",fr:"tete",img:"cabeza.jpg"},{es:"CARA",fr:"visage",img:"cara.jpg"},{es:"CEJA",fr:"sourcil",img:"ceja.jpg"},{es:"CODO",fr:"coude",img:"codo.jpg"},{es:"CORAZON",fr:"coeur",img:"corazon.jpg"},{es:"CUERPO",fr:"corps",img:"cuerpo.jpg"},{es:"DEDO",fr:"doigt",img:"dedo.jpg"},{es:"DIENTE",fr:"dent",img:"diente.jpg"},{es:"DIENTES",fr:"dents",img:"dientes.jpg"},{es:"ESPALDA",fr:"dos",img:"espalda.jpg"},{es:"HUESO",fr:"os",img:"hueso.jpg"},{es:"LENGUA",fr:"langue",img:"lengua.jpg"},{es:"MANO",fr:"main",img:"mano.jpg"},{es:"MANOS",fr:"mains",img:"manos.jpg"},{es:"NARIZ",fr:"nez",img:"nariz.jpg"},{es:"OJO",fr:"oeil",img:"ojo.jpg"},{es:"OJOS",fr:"yeux",img:"ojos.jpg"},{es:"OREJA",fr:"oreille",img:"oreja.jpg"},{es:"PECHO",fr:"poitrine",img:"pecho.jpg"},{es:"PELO",fr:"cheveux",img:"pelo.jpg"},{es:"PIE",fr:"pied",img:"pie.jpg"},{es:"PIEL",fr:"peau",img:"piel.jpg"},{es:"PIERNA",fr:"jambe",img:"pierna.jpg"},{es:"PIES",fr:"pieds",img:"pies.jpg"},{es:"RODILLA",fr:"genou",img:"rodilla.jpg"},
+{es:"GUSTO",fr:"gout",img:"gusto.jpg"},{es:"OIDO",fr:"ouie",img:"oido.jpg"},{es:"OLFATO",fr:"odorat",img:"olfato.jpg"},{es:"TACTO",fr:"toucher",img:"tacto.jpg"},{es:"VISTA",fr:"vue",img:"vista.jpg"},
+{es:"ADOLESCENCIA",fr:"adolescence",img:"adolescencia.jpg"},{es:"INFANCIA",fr:"enfance",img:"infancia.jpg"},{es:"NINA",fr:"fille",img:"nina.jpg"},{es:"NINO",fr:"garcon",img:"nino.jpg"},{es:"JUVENTUD",fr:"jeunesse",img:"juventud.jpg"},{es:"MADUREZ",fr:"maturite",img:"madurez.jpg"},{es:"VEJEZ",fr:"vieillesse",img:"vejez.jpg"},
+{es:"ALTA",fr:"grande",img:"alta.jpg"},{es:"ALTO",fr:"grand",img:"alto.jpg"},{es:"BAJA",fr:"petite",img:"baja.jpg"},{es:"BAJO",fr:"petit",img:"bajo.jpg"},{es:"CANOSO",fr:"cheveux blancs",img:"canoso.jpg"},{es:"CASTANO",fr:"chatain",img:"castano.jpg"},{es:"DELGADA",fr:"mince",img:"delgada.jpg"},{es:"DELGADO",fr:"mince",img:"delgado.jpg"},{es:"GORDA",fr:"grosse",img:"gorda.jpg"},{es:"GORDO",fr:"gros",img:"gordo.jpg"},{es:"JOVEN",fr:"jeune",img:"joven.jpg"},{es:"MORENO",fr:"brun",img:"moreno.jpg"},{es:"PELIRROJO",fr:"roux",img:"pelirrojo.jpg"},{es:"RUBIO",fr:"blond",img:"rubio.jpg"},{es:"VIEJO",fr:"vieux",img:"viejo.jpg"}
 ];
-const sentidos=[
-{es:"GUSTO",fr:"gout",img:"gusto.jpg",def:"Sabor / Saveur"},
-{es:"OÍDO",fr:"ouie",img:"oido.jpg",def:"Oír / Entendre"},
-{es:"OLFATO",fr:"odorat",img:"olfato.jpg",def:"Oler / Sentir"},
-{es:"TACTO",fr:"toucher",img:"tacto.jpg",def:"Tocar / Toucher"},
-{es:"VISTA",fr:"vue",img:"vista.jpg",def:"Ver / Voir"}
-];
-const etapas=[
-{es:"ADOLESCENCIA",fr:"adolescence",img:"adolescencia.jpg",def:"Cambios / Changements"},
-{es:"INFANCIA",fr:"enfance",img:"infancia.jpg",def:"Primera etapa / Première étape"},
-{es:"NIÑA",fr:"fille",img:"nina.jpg",def:"Niñez / Enfance"},
-{es:"NIÑO",fr:"garcon",img:"nino.jpg",def:"Niñez / Enfance"},
-{es:"JUVENTUD",fr:"jeunesse",img:"juventud.jpg",def:"Joven / Jeune"},
-{es:"MADUREZ",fr:"maturite",img:"madurez.jpg",def:"Adulta / Adulte"},
-{es:"VEJEZ",fr:"vieillesse",img:"vejez.jpg",def:"Última / Dernière"}
-];
-const caracteristicas=[
-{es:"ALTA",fr:"grande",img:"alta.jpg",def:"Mucha altura / Grande taille"},
-{es:"ALTO",fr:"grand",img:"alto.jpg",def:"Mucha altura / Grande taille"},
-{es:"BAJA",fr:"petite",img:"baja.jpg",def:"Poca altura / Petite taille"},
-{es:"BAJO",fr:"petit",img:"bajo.jpg",def:"Poca altura / Petite taille"},
-{es:"CANOSO",fr:"aux cheveux blancs",img:"canoso.jpg",def:"Pelo blanco / Cheveux blancs"},
-{es:"CASTAÑO",fr:"chatain",img:"castano.jpg",def:"Pelo castaño / Cheveux châtains"},
-{es:"DELGADA",fr:"mince",img:"delgada.jpg",def:"Poco peso / Peu de poids"},
-{es:"DELGADO",fr:"mince",img:"delgado.jpg",def:"Poco peso / Peu de poids"},
-{es:"GORDA",fr:"grosse",img:"gorda.jpg",def:"Mucho peso / Beaucoup de poids"},
-{es:"GORDO",fr:"gros",img:"gordo.jpg",def:"Mucho peso / Beaucoup de poids"},
-{es:"JOVEN",fr:"jeune",img:"joven.jpg",def:"Edad joven / Jeune âge"},
-{es:"MORENO",fr:"brun",img:"moreno.jpg",def:"Pelo oscuro / Cheveux bruns"},
-{es:"PELIRROJO",fr:"roux",img:"pelirrojo.jpg",def:"Pelo rojo / Cheveux roux"},
-{es:"RUBIO",fr:"blond",img:"rubio.jpg",def:"Pelo claro / Cheveux blonds"},
-{es:"VIEJO",fr:"vieux",img:"viejo.jpg",def:"Mayor / Âgé"}
-];
-const todas=[...cuerpo,...sentidos,...etapas,...caracteristicas];
-function crear(lista,id,limpiar){
-  const g=document.getElementById(id);
-  if(limpiar) g.innerHTML="";
-  lista.forEach(o=>{
-    let d=document.createElement("div");
-    d.className="card";
-    d.innerHTML=`<img src="${base+o.img}" loading="lazy"><div class="es">ES: ${o.es}</div><div class="fr">FR: ${o.fr}</div><div class="def">${o.def}</div><div class="btns"><button onclick="hablar('${o.es}','es')">🔊 ES</button><button class="fr-btn" onclick="hablar('${o.fr}','fr')">🔊 FR</button></div>`;
-    g.appendChild(d);
-  });
-}
-crear(cuerpo,"gridCuerpo");crear(sentidos,"gridSentidos");crear(etapas,"gridEtapas");crear(caracteristicas,"gridB");
-let puntos1=0,c1=null;
-function nuevoJuego1(){
-  document.getElementById("opciones1").innerHTML="";
-  let e=todas[Math.floor(Math.random()*todas.length)];c1=e;
-  document.getElementById("pregunta1").innerText=(idiomaJuego==='fr'?"Où est ":"¿Dónde está ")+getTexto(e)+"?";
-  hablar(getTexto(e), idiomaJuego);
-  let ops=[e];while(ops.length<4){let r=todas[Math.floor(Math.random()*todas.length)];if(!ops.includes(r))ops.push(r);}
-  ops.sort(()=>0.5-Math.random()).forEach(o=>{
-    let div=document.createElement("div");div.className="opcion";
-    div.innerHTML=`<img src="${base+o.img}"><div>${getTexto(o)}<br><small style="color:#6b7280">${idiomaJuego==='fr'?o.es:o.fr}</small></div>`;
-    div.onclick=()=>{if(o.es===c1.es){div.classList.add("correcta");puntos1++;hablar("Correcto / Correct !", idiomaJuego)}else{div.classList.add("error");hablar(getTexto(c1), idiomaJuego);}document.getElementById("puntos1").innerText="⭐ "+puntos1;};
-    document.getElementById("opciones1").appendChild(div);
-  });
-}
-let puntos2=0,c2=null;
-function nuevoJuego2(){
-  document.getElementById("opciones2").innerHTML="";
-  let e=todas[Math.floor(Math.random()*todas.length)];c2=e;
-  document.getElementById("pregunta2").innerHTML=`<img src="${base+e.img}" style="width:160px;height:120px;object-fit:contain;background:white;border-radius:12px;padding:8px"><div style="font-weight:900;color:#9d174d;margin-top:8px">¿Qué palabra es? / Quel mot c'est ?</div>`;
-  let ops=[e];while(ops.length<4){let r=todas[Math.floor(Math.random()*todas.length)];if(!ops.includes(r))ops.push(r);}
-  ops.sort(()=>0.5-Math.random()).forEach(o=>{
-    let div=document.createElement("div");div.className="opcion";div.innerHTML=`<div style="padding:16px">${getTexto(o)}</div>`;
-    div.onclick=()=>{if(o.es===c2.es){div.classList.add("correcta");puntos2++;hablar("Muy bien / Très bien "+getTexto(o), idiomaJuego)}else{div.classList.add("error");hablar(getTexto(c2), idiomaJuego);}document.getElementById("puntos2").innerText="⭐ "+puntos2;};
-    document.getElementById("opciones2").appendChild(div);
-  });
-}
+let p1=0,c1=null;function nuevoJuego1(){document.getElementById("opciones1").innerHTML="";let e=todas[Math.floor(Math.random()*todas.length)];c1=e;document.getElementById("pregunta1").innerText=(idiomaJuego==='fr'?"Ou est ":"Donde esta ")+getTexto(e)+"?";hablar(getTexto(e),idiomaJuego);let ops=[e];while(ops.length<4){let r=todas[Math.floor(Math.random()*todas.length)];if(!ops.includes(r))ops.push(r);}ops.sort(()=>0.5-Math.random()).forEach(o=>{let d=document.createElement("div");d.className="opcion";d.innerHTML='<img src="'+base+o.img+'"><div>'+getTexto(o)+'</div>';d.onclick=()=>{if(o.es===c1.es){d.classList.add("correcta");p1++;hablar("Correcto",idiomaJuego)}else{d.classList.add("error");hablar(getTexto(c1),idiomaJuego);}document.getElementById("puntos1").innerText="⭐ "+p1;};document.getElementById("opciones1").appendChild(d);});}
+let p2=0,c2=null;function nuevoJuego2(){document.getElementById("opciones2").innerHTML="";let e=todas[Math.floor(Math.random()*todas.length)];c2=e;document.getElementById("pregunta2").innerHTML='<img src="'+base+e.img+'" style="width:160px;height:120px;object-fit:contain"><div>Que palabra es ?</div>';let ops=[e];while(ops.length<4){let r=todas[Math.floor(Math.random()*todas.length)];if(!ops.includes(r))ops.push(r);}ops.sort(()=>0.5-Math.random()).forEach(o=>{let d=document.createElement("div");d.className="opcion";d.innerText=getTexto(o);d.onclick=()=>{if(o.es===c2.es){d.classList.add("correcta");p2++;hablar("Muy bien "+getTexto(o),idiomaJuego)}else{d.classList.add("error");hablar(getTexto(c2),idiomaJuego);}document.getElementById("puntos2").innerText="⭐ "+p2;};document.getElementById("opciones2").appendChild(d);});}
 nuevoJuego1();nuevoJuego2();
-let selImg=null,selTxt=null,wwP1=0;
-function iniciarWW1(){
-  const grid=document.getElementById("wwGrid");grid.innerHTML="";wwP1=0;document.getElementById("wwPts1").innerText="⭐ 0";
-  let lista=[...todas].sort(()=>0.5-Math.random()).slice(0,8);
-  let items=[];lista.forEach(p=>{items.push({t:"img",v:p.es,img:p.img});items.push({t:"txt",v:p.es});});
-  items.sort(()=>0.5-Math.random());
-  items.forEach(it=>{
-    let d=document.createElement("div");d.className="ww-card";d.dataset.val=it.v;d.dataset.tipo=it.t;
-    if(it.t=="img")d.innerHTML=`<img src="${base+it.img}">`;
-    else{let obj=todas.find(x=>x.es===it.v);d.innerHTML=`<b>${getTexto(obj)}</b><br><small>${idiomaJuego==='fr'?obj.es:obj.fr}</small>`;}
-    d.onclick=()=>{
-      if(d.classList.contains("ok"))return;
-      d.classList.add("sel");
-      if(d.dataset.tipo=="img"){if(selImg)selImg.classList.remove("sel");selImg=d;}else{if(selTxt)selTxt.classList.remove("sel");selTxt=d;}
-      if(selImg&&selTxt){
-        if(selImg.dataset.val===selTxt.dataset.val){
-          selImg.classList.add("ok");selTxt.classList.add("ok");
-          let obj=todas.find(x=>x.es===selImg.dataset.val);hablar("Correcto / Correct "+getTexto(obj), idiomaJuego);
-          wwP1++;document.getElementById("wwPts1").innerText="⭐ "+wwP1;selImg=null;selTxt=null;
-        }else{selImg.classList.add("bad");selTxt.classList.add("bad");setTimeout(()=>{selImg.classList.remove("sel","bad");selTxt.classList.remove("sel","bad");selImg=null;selTxt=null;},700);}
-      }
-    };
-    grid.appendChild(d);
-  });
-}
+let selI=null,selT=null,ww1=0;function iniciarWW1(){const g=document.getElementById("wwGrid");g.innerHTML="";ww1=0;document.getElementById("wwPts1").innerText="⭐ 0";let lista=[...todas].sort(()=>0.5-Math.random()).slice(0,8);let items=[];lista.forEach(p=>{items.push({t:"img",v:p.es,img:p.img});items.push({t:"txt",v:p.es});});items.sort(()=>0.5-Math.random());items.forEach(it=>{let d=document.createElement("div");d.className="ww-card";d.dataset.val=it.v;d.dataset.tipo=it.t;if(it.t=="img")d.innerHTML='<img src="'+base+it.img+'">';else{let o=todas.find(x=>x.es===it.v);d.innerHTML="<b>"+getTexto(o)+"</b>";}d.onclick=()=>{if(d.classList.contains("ok"))return;d.classList.add("sel");if(d.dataset.tipo=="img"){if(selI)selI.classList.remove("sel");selI=d;}else{if(selT)selT.classList.remove("sel");selT=d;}if(selI&&selT){if(selI.dataset.val===selT.dataset.val){selI.classList.add("ok");selT.classList.add("ok");ww1++;document.getElementById("wwPts1").innerText="⭐ "+ww1;selI=null;selT=null;}else{selI.classList.add("bad");selT.classList.add("bad");setTimeout(()=>{selI.classList.remove("sel","bad");selT.classList.remove("sel","bad");selI=null;selT=null;},700);}}};g.appendChild(d);});}
 iniciarWW1();
-let wwC=null,wwP2=0;
-function nuevaWW2(){
-  let e=todas[Math.floor(Math.random()*todas.length)];wwC=e;
-  document.getElementById("wwImg").src=base+e.img;
-  let ops=[e];while(ops.length<4){let r=todas[Math.floor(Math.random()*todas.length)];if(!ops.includes(r))ops.push(r);}
-  ops.sort(()=>0.5-Math.random());
-  const cont=document.getElementById("wwOps");cont.innerHTML="";
-  ops.forEach(o=>{
-    let d=document.createElement("div");d.className="opcion";d.innerText=getTexto(o);
-    d.onclick=()=>{if(o.es===wwC.es){d.classList.add("correcta");wwP2++;hablar("Correcto / Correct !", idiomaJuego)}else{d.classList.add("error");hablar(getTexto(wwC), idiomaJuego);}document.getElementById("wwPts2").innerText="⭐ "+wwP2;};
-    cont.appendChild(d);
-  });
-}
+let wwC=null,ww2=0;function nuevaWW2(){let e=todas[Math.floor(Math.random()*todas.length)];wwC=e;document.getElementById("wwImg").src=base+e.img;let ops=[e];while(ops.length<4){let r=todas[Math.floor(Math.random()*todas.length)];if(!ops.includes(r))ops.push(r);}ops.sort(()=>0.5-Math.random());const c=document.getElementById("wwOps");c.innerHTML="";ops.forEach(o=>{let d=document.createElement("div");d.className="opcion";d.innerText=getTexto(o);d.onclick=()=>{if(o.es===wwC.es){d.classList.add("correcta");ww2++;hablar("Correcto",idiomaJuego)}else{d.classList.add("error");hablar(getTexto(wwC),idiomaJuego);}document.getElementById("wwPts2").innerText="⭐ "+ww2;};c.appendChild(d);});}
 nuevaWW2();
 </script>
 </body>
