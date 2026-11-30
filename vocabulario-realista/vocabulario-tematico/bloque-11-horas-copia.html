@@ -3,82 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOCABULARIO REALISTA - 11. HORAS 24H</title>
+<title>Bloque 11 - Las Horas / Bloc 11 - Les Heures</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;margin:0;background:#eef2ff;color:#333}
+body{font-family:Arial,sans-serif;margin:0;background:#fdf2f8;color:#333;padding-bottom:30px}
 header{background:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px rgba(0,0,0,.1)}
-header h1{color:#1a3a8f;margin:0;font-size:22px}
+header h1{color:#9d174d;margin:0;font-size:22px}
 .wrap{max-width:1100px;margin:auto;padding:12px}
 .card{background:#fff;border-radius:15px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-h2{color:#1a3a8f;margin:0 0 10px;font-size:19px}
-h3{color:#123a6b;background:#eef4ff;padding:8px 12px;border-radius:8px}
-.pregunta{text-align:center;font-size:21px;font-weight:bold;color:#123a6b;margin:12px 0}
+h2{color:#9d174d;margin:0 0 10px;font-size:19px}
+h3{color:#9d174d;background:#fce7f3;padding:8px 12px;border-radius:8px}
+.pregunta{text-align:center;font-size:21px;font-weight:bold;color:#9d174d;margin:12px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
-.opcion{background:#eef4ff;border:3px solid #dbe4ff;border-radius:15px;padding:12px;text-align:center;cursor:pointer}
-.opcion:hover{border-color:#1a3a8f}
+.opcion{background:#fdf2f8;border:3px solid #fbcfe8;border-radius:15px;padding:12px;text-align:center;cursor:pointer}
+.opcion:hover{border-color:#9d174d}
 .opcion.correcta{border-color:#2e7d32;background:#e8f5e9}
 .opcion.fallo{border-color:#d32f2f;background:#ffebee}
 .reloj-box{display:flex;justify-content:center}
-.etiqueta{display:inline-block;background:#123a6b;color:#ffeb3b;font-weight:bold;padding:5px 12px;border-radius:8px;font-size:17px;margin-top:6px}
-button.btn{background:#123a6b;color:#fff;border:none;padding:12px 22px;border-radius:25px;font-size:17px;font-weight:bold;cursor:pointer}
-button.audioBtn{background:#ffcc00;color:#123a6b;border:none;padding:8px 16px;border-radius:20px;font-size:16px;font-weight:bold;cursor:pointer;margin:6px}
+.etiqueta{display:inline-block;background:#9d174d;color:#fff;font-weight:bold;padding:5px 12px;border-radius:8px;font-size:17px;margin-top:6px}
+button.btn{background:#9d174d;color:#fff;border:none;padding:12px 22px;border-radius:25px;font-size:17px;font-weight:bold;cursor:pointer}
+button.audioBtn{background:#ffcc00;color:#111;border:none;padding:8px 16px;border-radius:20px;font-size:16px;font-weight:bold;cursor:pointer;margin:6px}
+button.btn-juego{background:#9d174d;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin:4px}
+button.btn-juego.activo{background:#111827}
 .centro{text-align:center;margin-top:12px}
 .puntos{font-size:18px;font-weight:bold;color:#e6a700}
-.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
-.item{background:#f7f9ff;border-radius:12px;padding:10px;text-align:center;cursor:pointer}
-.item b{color:#1a3a8f}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.item{background:#f7f9ff;border-radius:12px;padding:10px;text-align:center;cursor:pointer;border:2px solid #fbcfe8}
+.item b{color:#9d174d}
 .item:hover{transform:scale(1.03)}
+.item .es{background:#e0f2fe;font-weight:800;font-size:12px;padding:4px;border-radius:6px;margin:4px 0}
+.item .fr{background:#fef9c3 !important;font-weight:900 !important;font-size:13px !important;color:#000 !important;padding:5px;border-radius:6px;margin:4px 0;display:block !important}
 </style>
 </head>
 <body>
-<header><h1>📚 VOCABULARIO REALISTA - 11. HORAS 24H - 00:00 a 00:00 día siguiente</h1></header>
+<header><h1>🕐 BLOQUE 11 - LAS HORAS / BLOC 11 - LES HEURES</h1><p>00:00 a 23:00 - Español y Francés</p>
+<div><button class="btn-juego activo" id="btn-es" onclick="setIdioma('es')">Español</button> <button class="btn-juego" id="btn-fr" onclick="setIdioma('fr')">Français</button></div>
+</header>
 <div class="wrap">
 
-<!-- VOCABULARIO COMPLETO RECUPERADO -->
 <div class="card">
-<h2>🕐 Las horas - Mira, escucha y repite</h2>
-<p style="text-align:center">Pulsa en cada reloj para escuchar la hora.</p>
-
-<h3>🕛 Las horas en punto - 00:00 a 23:00</h3>
+<h2>🕐 Las horas - Mira, escucha y repite / Regarde, écoute et répète</h2>
+<p style="text-align:center">Pulsa en cada reloj para escuchar la hora en español y en francés.</p>
+<h3>🕛 Las horas en punto - 00:00 a 23:00 / Les heures pile</h3>
 <div class="lista" id="listaEnPunto"></div>
-
-<h3>🕐 Y cuarto, y media, menos cuarto</h3>
+<h3>🕐 Y cuarto, y media, menos cuarto / Et quart, et demie, moins le quart</h3>
 <div class="lista" id="listaCuartos"></div>
-
-<h3>🕐 Y 5, y 10, y 20, menos 20, menos 10, menos 5</h3>
+<h3>🕐 Y 5, y 10, y 20, menos 20, menos 10, menos 5 / Et 5, et 10, et 20, moins 20, moins 10, moins 5</h3>
 <div class="lista" id="listaMinutos"></div>
-
-<h3>🌙 De noche - De día - Mediodía - Medianoche</h3>
+<h3>🌙 De noche - De día - Mediodía - Medianoche / Nuit - Jour - Midi - Minuit</h3>
 <div class="lista" id="listaDiaNoche"></div>
 </div>
 
-<!-- JUEGO 1 -->
 <div class="card">
-<h2>🎮 JUEGO 1: Escucha la HORA y elige el DIGITAL 24H</h2>
+<h2>🎮 JUEGO 1: Escucha la HORA y elige el DIGITAL 24H / Écoute l'HEURE et choisis le DIGITAL</h2>
 <div class="pregunta" id="pregunta1">¿Dónde está...?</div>
-<div class="centro"><button class="audioBtn" onclick="repetirAudio1()">🔊 Escuchar de nuevo</button></div>
+<div class="centro"><button class="audioBtn" onclick="repetirAudio1()">🔊 Escuchar de nuevo / Écouter à nouveau</button></div>
 <div class="grid" id="juego1"></div>
-<div class="centro"><button class="btn" onclick="siguienteJuego1()">Siguiente ▶</button> <span class="puntos" id="puntos1">⭐ 0</span></div>
-<p style="text-align:center;color:#666;font-size:14px">Pulsa el reloj para oír su hora. Pulsa la etiqueta 08:40 para elegir.</p>
+<div class="centro"><button class="btn" onclick="siguienteJuego1()">Siguiente / Suivant ▶</button> <span class="puntos" id="puntos1">⭐ 0</span></div>
 </div>
 
-<!-- JUEGO 2 -->
 <div class="card">
-<h2>🎮 JUEGO 2: Mira el RELOJ y elige la HORA escrita</h2>
-<div class="pregunta" id="pregunta2">¿Qué hora es?</div>
-<div class="centro"><button class="audioBtn" onclick="repetirAudio2()">🔊 Escuchar pregunta</button></div>
+<h2>🎮 JUEGO 2: Mira el RELOJ y elige la HORA escrita / Regarde l'HORLOGE et choisis l'HEURE écrite</h2>
+<div class="pregunta" id="pregunta2">¿Qué hora es? / Quelle heure est-il ?</div>
+<div class="centro"><button class="audioBtn" onclick="repetirAudio2()">🔊 Escuchar pregunta / Écouter</button></div>
 <div class="centro" id="relojJuego2" style="margin-bottom:12px"></div>
 <div class="grid" id="juego2"></div>
-<div class="centro"><button class="btn" onclick="siguienteJuego2()">Siguiente ▶</button> <span class="puntos" id="puntos2">⭐ 0</span></div>
+<div class="centro"><button class="btn" onclick="siguienteJuego2()">Siguiente / Suivant ▶</button> <span class="puntos" id="puntos2">⭐ 0</span></div>
 </div>
 
 </div>
 <script>
-function hablar(t){ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=0.85;speechSynthesis.speak(u);}catch(e){} }
+let idiomaJuego='es';
+function setIdioma(i){idiomaJuego=i;document.getElementById('btn-es').classList.toggle('activo',i==='es');document.getElementById('btn-fr').classList.toggle('activo',i==='fr');siguienteJuego1();siguienteJuego2();}
+function hablar(t,lang){ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=(lang==='fr'?'fr-FR':'es-ES');u.rate=0.85;speechSynthesis.speak(u);}catch(e){} }
+function getHora(h,m){return idiomaJuego==='fr'?horaEnFrances(h,m):horaEnLetras(h,m);}
 
-// RELOJ ARREGLADO - MISMO PARA TODO
 function crearReloj(h,m,tamano){
   tamano=tamano||150;
   var svg='<svg width="'+tamano+'" height="'+tamano+'" viewBox="0 0 150 150">';
@@ -100,9 +100,10 @@ function crearReloj(h,m,tamano){
   svg+='<circle cx="75" cy="75" r="5" fill="#d32f2f" stroke="#fff" stroke-width="1.5"/>';
   svg+='</svg>'; return svg;
 }
+
+// ESPAÑOL - igual que tu original
 function horaEnLetras(h,m){
   var horas=["las doce de la noche","la una","las dos","las tres","las cuatro","las cinco","las seis","las siete","las ocho","las nueve","las diez","las once","las doce del mediodía","la una","las dos","las tres","las cuatro","las cinco","las seis","las siete","las ocho","las nueve","las diez","las once"];
-  // Para el "menos" usamos la hora SIGUIENTE, sin "de la noche / del mediodía" para que suene natural
   var horasSiguiente=["las doce","la una","las dos","las tres","las cuatro","las cinco","las seis","las siete","las ocho","las nueve","las diez","las once","las doce","la una","las dos","las tres","las cuatro","las cinco","las seis","las siete","las ocho","las nueve","las diez","las once"];
   var base=horas[h];
   if(m==0) return base+" en punto";
@@ -112,60 +113,96 @@ function horaEnLetras(h,m){
   if(m<30) return base+" y "+m;
   return horasSiguiente[(h+1)%24]+" menos "+(60-m);
 }
+
+// FRANCÉS
+function horaEnFrances(h,m){
+  var motsHeure=["minuit","une","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","midi","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf","vingt","vingt-et-une","vingt-deux","vingt-trois"];
+  var motsMin={5:"cinq",10:"dix",20:"vingt",25:"vingt-cinq",35:"vingt-cinq",40:"vingt",50:"dix",55:"cinq"};
+  if(h===0 && m===0) return "Il est minuit";
+  if(h===12 && m===0) return "Il est midi";
+  function heureMot(hh){
+    if(hh===0) return "minuit";
+    if(hh===12) return "midi";
+    if(hh===1 || hh===13) return "une";
+    if(hh===21) return "vingt-et-une";
+    return motsHeure[hh];
+  }
+  function heureAvecHeures(hh){
+    if(hh===0) return "minuit";
+    if(hh===12) return "midi";
+    if(hh===1 || hh===13) return "une heure";
+    return heureMot(hh)+" heures";
+  }
+  var base=heureAvecHeures(h);
+  if(m===0) return "Il est "+base;
+  if(m===15) return "Il est "+base+" et quart";
+  if(m===30) return "Il est "+base+" et demie";
+  if(m===45){
+    var sig=(h+1)%24;
+    if(sig===0) return "Il est minuit moins le quart";
+    if(sig===12) return "Il est midi moins le quart";
+    return "Il est "+heureAvecHeures(sig)+" moins le quart";
+  }
+  if(m<30) return "Il est "+base+" et "+(motsMin[m]||m);
+  var reste=60-m;
+  var sig2=(h+1)%24;
+  if(sig2===0) return "Il est minuit moins "+(motsMin[reste]||reste);
+  if(sig2===12) return "Il est midi moins "+(motsMin[reste]||reste);
+  return "Il est "+heureAvecHeures(sig2)+" moins "+(motsMin[reste]||reste);
+}
+
 function fmt(h,m){ return String(h).padStart(2,'0')+":"+String(m).padStart(2,'0'); }
 function pintar(lista, array){
   var el=document.getElementById(lista);
   array.forEach(function(v){
     var d=document.createElement('div'); d.className='item';
-    d.innerHTML=crearReloj(v[0],v[1],120)+'<br><b>'+fmt(v[0],v[1])+'</b><br>'+horaEnLetras(v[0],v[1])+' 🔊';
-    d.onclick=function(){ hablar(horaEnLetras(v[0],v[1])); };
+    var es=horaEnLetras(v[0],v[1]);
+    var fr=horaEnFrances(v[0],v[1]);
+    d.innerHTML=crearReloj(v[0],v[1],120)+'<br><b>'+fmt(v[0],v[1])+'</b><div class="es">ES: '+es+'</div><div class="fr">FR: '+fr+'</div><div><button class="audioBtn" onclick="event.stopPropagation();hablar(\''+es+'\',\'es\')">🔊 ES</button><button class="audioBtn" onclick="event.stopPropagation();hablar(\''+fr+'\',\'fr\')">🔊 FR</button></div>';
+    d.onclick=function(){ hablar(getHora(v[0],v[1]), idiomaJuego); };
     el.appendChild(d);
   });
 }
-// --- TODOS LOS RELOJES ANTERIORES RECUPERADOS ---
 var enPunto=[]; for(var h=0;h<24;h++){ enPunto.push([h,0]); }
 pintar('listaEnPunto', enPunto);
 pintar('listaCuartos', [[8,15],[9,30],[9,45],[10,15],[12,30],[13,15],[17,30],[18,45],[20,15],[21,30],[22,45],[7,15]]);
 pintar('listaMinutos', [[8,5],[8,10],[8,20],[8,25],[8,35],[8,40],[8,50],[8,55],[9,5],[10,10],[11,20],[19,25]]);
 pintar('listaDiaNoche', [[0,0],[6,0],[12,0],[14,0],[21,0],[23,0]]);
 
-// JUEGO 1
 var puntos1=0, resp1="", textoPregunta1="";
 var opciones1=[[19,25],[14,20],[0,30],[2,0],[9,15],[22,45],[6,10],[18,0],[8,40],[7,30],[20,55],[9,20],[12,0],[15,45],[23,15],[5,5]];
 function siguienteJuego1(){
   var shuffled=[...opciones1].sort(()=>Math.random()-.5).slice(0,4);
-  var correcta=shuffled[0]; resp1=fmt(correcta[0],correcta[1]); textoPregunta1=horaEnLetras(correcta[0],correcta[1]);
-  document.getElementById('pregunta1').textContent='¿Dónde está "'+textoPregunta1.charAt(0).toUpperCase()+textoPregunta1.slice(1)+'"? - '+resp1;
-  setTimeout(function(){ hablar(textoPregunta1); },300);
+  var correcta=shuffled[0]; resp1=fmt(correcta[0],correcta[1]); textoPregunta1=getHora(correcta[0],correcta[1]);
+  document.getElementById('pregunta1').textContent=(idiomaJuego==='fr'?'Où est "':'¿Dónde está "')+textoPregunta1.charAt(0).toUpperCase()+textoPregunta1.slice(1)+'"? - '+resp1;
+  setTimeout(function(){ hablar(textoPregunta1, idiomaJuego); },300);
   var cont=document.getElementById('juego1'); cont.innerHTML="";
   shuffled.forEach(function(o){
     var div=document.createElement('div'); div.className='opcion';
-    div.innerHTML='<div class="reloj-box">'+crearReloj(o[0],o[1],150)+'</div><br><span class="etiqueta">'+fmt(o[0],o[1])+' 🔊</span><br><small style="color:#666">Pulsa el reloj para oír</small>';
-    div.querySelector('.reloj-box').onclick=function(e){ e.stopPropagation(); hablar(horaEnLetras(o[0],o[1])); };
-    div.onclick=function(){ if(fmt(o[0],o[1])===resp1){ div.classList.add('correcta'); puntos1++; document.getElementById('puntos1').textContent='⭐ '+puntos1; hablar('¡Muy bien! '+textoPregunta1); } else{ div.classList.add('fallo'); hablar('Inténtalo otra vez. Esa es '+horaEnLetras(o[0],o[1])); } };
+    div.innerHTML='<div class="reloj-box">'+crearReloj(o[0],o[1],150)+'</div><br><span class="etiqueta">'+fmt(o[0],o[1])+' 🔊</span><br><small style="color:#666">Pulsa el reloj para oír / Appuie pour écouter</small>';
+    div.querySelector('.reloj-box').onclick=function(e){ e.stopPropagation(); hablar(getHora(o[0],o[1]), idiomaJuego); };
+    div.onclick=function(){ if(fmt(o[0],o[1])===resp1){ div.classList.add('correcta'); puntos1++; document.getElementById('puntos1').textContent='⭐ '+puntos1; hablar((idiomaJuego==='fr'?'Très bien ! ':'¡Muy bien! ')+textoPregunta1, idiomaJuego); } else{ div.classList.add('fallo'); hablar(getHora(o[0],o[1]), idiomaJuego); } };
     cont.appendChild(div);
   });
 }
-function repetirAudio1(){ hablar(textoPregunta1); }
+function repetirAudio1(){ hablar(textoPregunta1, idiomaJuego); }
 
-// JUEGO 2
 var puntos2=0, resp2="";
 function siguienteJuego2(){
   var h=Math.floor(Math.random()*24); var mins=[0,15,30,45,10,20,25,40,50][Math.floor(Math.random()*9)];
-  resp2=horaEnLetras(h,mins);
+  resp2=getHora(h,mins);
   document.getElementById('relojJuego2').innerHTML=crearReloj(h,mins,170)+'<br><span class="etiqueta">'+fmt(h,mins)+'</span>';
   var cont=document.getElementById('juego2'); cont.innerHTML="";
-  var opts=[resp2]; while(opts.length<4){ var hh=Math.floor(Math.random()*24); var mm=[0,15,30,45,10,20,25,40,50][Math.floor(Math.random()*9)]; var t=horaEnLetras(hh,mm); if(!opts.includes(t)) opts.push(t); }
+  var opts=[resp2]; while(opts.length<4){ var hh=Math.floor(Math.random()*24); var mm=[0,15,30,45,10,20,25,40,50][Math.floor(Math.random()*9)]; var t=getHora(hh,mm); if(!opts.includes(t)) opts.push(t); }
   opts.sort(()=>Math.random()-.5);
   opts.forEach(function(t){
     var div=document.createElement('div'); div.className='opcion'; div.style.fontSize='19px'; div.style.padding='18px'; div.textContent=t.charAt(0).toUpperCase()+t.slice(1);
-    div.onclick=function(){ if(t===resp2){ div.classList.add('correcta'); puntos2++; document.getElementById('puntos2').textContent='⭐ '+puntos2; hablar('¡Muy bien! '+t); } else{ div.classList.add('fallo'); hablar('Inténtalo otra vez'); } };
+    div.onclick=function(){ if(t===resp2){ div.classList.add('correcta'); puntos2++; document.getElementById('puntos2').textContent='⭐ '+puntos2; hablar((idiomaJuego==='fr'?'Très bien ! ':'¡Muy bien! ')+t, idiomaJuego); } else{ div.classList.add('fallo'); hablar('Inténtalo otra vez / Essaie encore', idiomaJuego); } };
     cont.appendChild(div);
   });
 }
-function repetirAudio2(){ hablar('¿Qué hora es? Mira el reloj'); }
+function repetirAudio2(){ hablar(idiomaJuego==='fr'?'Quelle heure est-il ? Regarde l\'horloge':'¿Qué hora es? Mira el reloj', idiomaJuego); }
 siguienteJuego1(); siguienteJuego2();
 </script>
 </body>
 </html>
-
