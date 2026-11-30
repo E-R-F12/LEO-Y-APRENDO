@@ -7,18 +7,18 @@
 <style>
 body{font-family:Arial,sans-serif;background:#fdf2f8;margin:0;padding:10px}
 h1{text-align:center;color:#9d174d;margin:10px 0;font-size:22px}
-.sub{text-align:center;color:#6b7280;margin:0 0 16px}
+.sub{text-align:center;color:#333;margin:0 0 16px;font-weight:bold}
 .barra{background:#9d174d;color:white;font-weight:900;padding:10px 14px;border-radius:8px;margin:14px 1% 8px;font-size:15px}
 .barra.sub{font-size:13px;background:#fce7f3;color:#9d174d}
 .barra.grupo{font-size:13px;background:#fbcfe8;color:#9d174d;margin:10px 1% 6px;border-left:4px solid #db2777}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;max-width:1100px;margin:0 auto;padding:0 1% 10px}
-.card{background:#fff;border-radius:16px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.card{background:#fff;border-radius:16px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.12);border:2px solid #fbcfe8}
 .card img{width:100%;height:110px;object-fit:contain;border-radius:10px;background:#fff}
-.card .es{margin:8px 0 2px;font-weight:bold;text-transform:uppercase;font-size:15px;color:#111827}
-.card .fr{margin:0 0 8px;color:#9d174d;font-weight:bold;font-size:14px}
+.card .es{margin:8px 0 4px;font-weight:900;text-transform:uppercase;font-size:16px;color:#000;background:#e0f2fe;padding:4px;border-radius:6px}
+.card .fr{display:block !important;font-weight:900 !important;font-size:16px !important;color:#000 !important;background:#fef9c3 !important;padding:6px !important;border-radius:6px !important;margin:4px 0 !important}
 .card .def{font-size:11px;color:#6b7280}
 .btns{display:flex;justify-content:center;gap:6px;margin-top:6px}
-.card button{background:#1976d2;color:#fff;border:none;border-radius:20px;padding:5px 14px;cursor:pointer;font-weight:bold}
+.card button{background:#1976d2;color:#fff;border:none;border-radius:20px;padding:6px 14px;cursor:pointer;font-weight:bold}
 .card button.fr-btn{background:#db2777}
 .juego{background:white;margin:18px 1%;padding:16px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .juego h3{color:#9d174d;margin-bottom:12px}
@@ -80,7 +80,6 @@ function setIdioma(idioma){
   crear(cuerpo,"gridCuerpo",true);crear(sentidos,"gridSentidos",true);crear(etapas,"gridEtapas",true);crear(caracteristicas,"gridB",true);
   nuevoJuego1();nuevoJuego2();iniciarWW1();nuevaWW2();
 }
-
 const cuerpo=[
 {es:"BARRIGA",fr:"ventre",img:"barriga.jpg",def:"Vientre / Ventre"},
 {es:"BOCA",fr:"bouche",img:"boca.jpg",def:"Para comer / Pour manger"},
@@ -100,7 +99,7 @@ const cuerpo=[
 {es:"MANO",fr:"main",img:"mano.jpg",def:"5 dedos / 5 doigts"},
 {es:"MANOS",fr:"mains",img:"manos.jpg",def:"Dos manos / Deux mains"},
 {es:"NARIZ",fr:"nez",img:"nariz.jpg",def:"Respirar / Respirer"},
-{es:"OJO",fr:"œil",img:"ojo.jpg",def:"Ver / Voir"},
+{es:"OJO",fr:"oeil",img:"ojo.jpg",def:"Ver / Voir"},
 {es:"OJOS",fr:"yeux",img:"ojos.jpg",def:"Dos ojos / Deux yeux"},
 {es:"OREJA",fr:"oreille",img:"oreja.jpg",def:"Escuchar / Écouter"},
 {es:"PECHO",fr:"poitrine",img:"pecho.jpg",def:"Tronco / Tronc"},
@@ -112,8 +111,8 @@ const cuerpo=[
 {es:"RODILLA",fr:"genou",img:"rodilla.jpg",def:"Articulación / Articulation"}
 ];
 const sentidos=[
-{es:"GUSTO",fr:"goût",img:"gusto.jpg",def:"Sabor / Saveur"},
-{es:"OÍDO",fr:"ouïe",img:"oido.jpg",def:"Oír / Entendre"},
+{es:"GUSTO",fr:"gout",img:"gusto.jpg",def:"Sabor / Saveur"},
+{es:"OÍDO",fr:"ouie",img:"oido.jpg",def:"Oír / Entendre"},
 {es:"OLFATO",fr:"odorat",img:"olfato.jpg",def:"Oler / Sentir"},
 {es:"TACTO",fr:"toucher",img:"tacto.jpg",def:"Tocar / Toucher"},
 {es:"VISTA",fr:"vue",img:"vista.jpg",def:"Ver / Voir"}
@@ -122,9 +121,9 @@ const etapas=[
 {es:"ADOLESCENCIA",fr:"adolescence",img:"adolescencia.jpg",def:"Cambios / Changements"},
 {es:"INFANCIA",fr:"enfance",img:"infancia.jpg",def:"Primera etapa / Première étape"},
 {es:"NIÑA",fr:"fille",img:"nina.jpg",def:"Niñez / Enfance"},
-{es:"NIÑO",fr:"garçon",img:"nino.jpg",def:"Niñez / Enfance"},
+{es:"NIÑO",fr:"garcon",img:"nino.jpg",def:"Niñez / Enfance"},
 {es:"JUVENTUD",fr:"jeunesse",img:"juventud.jpg",def:"Joven / Jeune"},
-{es:"MADUREZ",fr:"maturité",img:"madurez.jpg",def:"Adulta / Adulte"},
+{es:"MADUREZ",fr:"maturite",img:"madurez.jpg",def:"Adulta / Adulte"},
 {es:"VEJEZ",fr:"vieillesse",img:"vejez.jpg",def:"Última / Dernière"}
 ];
 const caracteristicas=[
@@ -133,7 +132,7 @@ const caracteristicas=[
 {es:"BAJA",fr:"petite",img:"baja.jpg",def:"Poca altura / Petite taille"},
 {es:"BAJO",fr:"petit",img:"bajo.jpg",def:"Poca altura / Petite taille"},
 {es:"CANOSO",fr:"aux cheveux blancs",img:"canoso.jpg",def:"Pelo blanco / Cheveux blancs"},
-{es:"CASTAÑO",fr:"châtain",img:"castano.jpg",def:"Pelo castaño / Cheveux châtains"},
+{es:"CASTAÑO",fr:"chatain",img:"castano.jpg",def:"Pelo castaño / Cheveux châtains"},
 {es:"DELGADA",fr:"mince",img:"delgada.jpg",def:"Poco peso / Peu de poids"},
 {es:"DELGADO",fr:"mince",img:"delgado.jpg",def:"Poco peso / Peu de poids"},
 {es:"GORDA",fr:"grosse",img:"gorda.jpg",def:"Mucho peso / Beaucoup de poids"},
@@ -145,19 +144,17 @@ const caracteristicas=[
 {es:"VIEJO",fr:"vieux",img:"viejo.jpg",def:"Mayor / Âgé"}
 ];
 const todas=[...cuerpo,...sentidos,...etapas,...caracteristicas];
-
 function crear(lista,id,limpiar){
   const g=document.getElementById(id);
   if(limpiar) g.innerHTML="";
   lista.forEach(o=>{
     let d=document.createElement("div");
     d.className="card";
-    d.innerHTML=`<img src="${base+o.img}" loading="lazy"><div class="es">${o.es}</div><div class="fr">${o.fr}</div><div class="def">${o.def}</div><div class="btns"><button onclick="hablar('${o.es}','es')">🔊 ES</button><button class="fr-btn" onclick="hablar('${o.fr}','fr')">🔊 FR</button></div>`;
+    d.innerHTML=`<img src="${base+o.img}" loading="lazy"><div class="es">ES: ${o.es}</div><div class="fr">FR: ${o.fr}</div><div class="def">${o.def}</div><div class="btns"><button onclick="hablar('${o.es}','es')">🔊 ES</button><button class="fr-btn" onclick="hablar('${o.fr}','fr')">🔊 FR</button></div>`;
     g.appendChild(d);
   });
 }
 crear(cuerpo,"gridCuerpo");crear(sentidos,"gridSentidos");crear(etapas,"gridEtapas");crear(caracteristicas,"gridB");
-
 let puntos1=0,c1=null;
 function nuevoJuego1(){
   document.getElementById("opciones1").innerHTML="";
@@ -185,7 +182,6 @@ function nuevoJuego2(){
   });
 }
 nuevoJuego1();nuevoJuego2();
-
 let selImg=null,selTxt=null,wwP1=0;
 function iniciarWW1(){
   const grid=document.getElementById("wwGrid");grid.innerHTML="";wwP1=0;document.getElementById("wwPts1").innerText="⭐ 0";
@@ -212,7 +208,6 @@ function iniciarWW1(){
   });
 }
 iniciarWW1();
-
 let wwC=null,wwP2=0;
 function nuevaWW2(){
   let e=todas[Math.floor(Math.random()*todas.length)];wwC=e;
