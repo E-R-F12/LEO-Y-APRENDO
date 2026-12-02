@@ -3,156 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bloque 7 - El Pueblo / Bloc 7 - Le Village</title>
+<title>Bloque 7 - Pueblo / Bloc 7 - Village</title>
 <style>
-body{font-family:Arial,sans-serif;background:#fdf2f8;margin:0;padding:10px}
-h1{text-align:center;color:#9d174d;margin:10px 0;font-size:22px}
-.sub{text-align:center;color:#6b7280;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;max-width:1100px;margin:0 auto}
-.card{background:#fff;border-radius:16px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.card img{width:100%;height:110px;object-fit:cover;border-radius:10px;background:#f3f4f6}
-.card .es{margin:8px 0 2px;font-weight:bold;text-transform:uppercase;font-size:15px;color:#111827}
-.card .fr{margin:0 0 8px;color:#9d174d;font-weight:bold;font-size:14px}
-.btns{display:flex;justify-content:center;gap:6px}
-.card button{background:#1976d2;color:#fff;border:none;border-radius:20px;padding:5px 14px;cursor:pointer;font-weight:bold}
-.card button.fr-btn{background:#db2777}
-.seccion{max-width:1100px;margin:30px auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.1)}
-.seccion h2{color:#9d174d;margin-top:0}
-.btn-juego{background:#9d174d;color:#fff;border:none;padding:10px 18px;border-radius:8px;margin:5px;cursor:pointer;font-size:15px}
+body{font-family:sans-serif;background:#ecfdf5;margin:0;padding:20px;text-align:center}
+h1{color:#047857}.sub{font-weight:bold}
+.menu button{margin:5px;padding:12px 20px;font-size:16px;border-radius:12px;border:0;background:#047857;color:white;cursor:pointer}
+.menu button.activo{background:#111827}
+.card{background:white;border-radius:16px;padding:20px;margin:20px auto;max-width:700px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+img.juego-img{max-width:100%;max-height:320px;border-radius:12px}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.opciones button{padding:14px;font-size:18px;border-radius:10px;border:2px solid #047857;background:white;cursor:pointer}
+.opciones button small{color:#666;font-size:12px}
+#inputRespuesta{padding:12px;font-size:20px;width:80%;border-radius:8px;border:2px solid #047857;text-align:center}
+.frase{font-style:italic;color:#555;margin-top:10px}.frase-fr{font-style:italic;color:#047857;margin-top:4px;font-weight:bold}
+.es-box{background:#e0f2fe;font-weight:900;padding:6px;border-radius:8px;margin:6px 0}
+.fr-box{background:#fef9c3 !important;font-weight:900 !important;font-size:18px !important;color:#000 !important;padding:6px;border-radius:8px;margin:6px 0;display:block !important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:1000px;margin:0 auto}
+.tarjeta{background:#fff;border-radius:14px;padding:10px;border:2px solid #a7f3d0;text-align:center}
+.tarjeta img{width:100%;height:100px;object-fit:contain}
+.btn-juego{background:#047857;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin:4px}
 .btn-juego.activo{background:#111827}
-.opcion{display:inline-block;margin:6px;padding:8px 12px;background:#fdf2f8;border-radius:8px;cursor:pointer;border:2px solid transparent;text-align:center;vertical-align:top}
-.opcion.correcta{border-color:#2e7d32;background:#c8e6c9}
-.opcion.incorrecta{border-color:#c62828;background:#ffcdd2}
-#juego-area,#juego-test{text-align:center;min-height:120px}
-.volver{display:block;text-align:center;margin:20px;color:#1976d2;font-weight:bold;text-decoration:none}
+.emoji-fallback{display:none;font-size:80px;padding:10px}.emoji-fallback-grande{display:none;font-size:100px;padding:10px}
 </style>
 </head>
 <body>
-
-<h1>🏘️ BLOQUE 7 - EL PUEBLO / BLOC 7 - LE VILLAGE</h1>
-<p class="sub">Toca para escuchar en español y en francés. 30 palabras.</p>
-
-<div class="grid" id="vocab-grid"></div>
-
-<div class="seccion">
-<h2>🎧 Juego 1: Escucha y elige / Écoute et choisis</h2>
-<p>Elige el idioma del juego:</p>
-<button class="btn-juego activo" id="btn-es-1" onclick="setIdioma('es')">Español</button>
-<button class="btn-juego" id="btn-fr-1" onclick="setIdioma('fr')">Français</button>
-<div id="juego-area"></div>
-<button class="btn-juego" onclick="nuevoJuegoEscucha()">▶️ Nuevo audio / Nouvel audio</button>
+<h1>🏘️ BLOQUE 7 - PUEBLO / BLOC 7 - VILLAGE</h1>
+<p class="sub">30 palabras - Español y Francés</p>
+<div><button class="btn-juego activo" id="btn-es" onclick="setIdioma('es')">Español</button> <button class="btn-juego" id="btn-fr" onclick="setIdioma('fr')">Français</button></div>
+<h2 style="color:#047857">👀 Vocabulario / Vocabulaire</h2>
+<div class="grid" id="vocab"></div>
+<div class="menu">
+<button id="b1" onclick="iniciarJuego(1)">1️⃣ Imagen → Palabra</button>
+<button id="b2" onclick="iniciarJuego(2)">2️⃣ Escribe</button>
+<button id="b3" onclick="iniciarJuego(3)">3️⃣ Escucha 🔊</button>
+<button id="b4" onclick="iniciarJuego(4)">4️⃣ Memoria 🧠</button>
 </div>
-
-<div class="seccion">
-<h2>🧠 Juego 2: ¿Qué palabra es? / Quel mot c'est ?</h2>
-<div id="juego-test"></div>
-<button class="btn-juego" onclick="nuevoTest()">Siguiente pregunta / Question suivante ➡️</button>
-</div>
-
-<a class="volver" href="../index.html">← Volver / Retour</a>
-
+<div id="juego" class="card"><p>Elige un juego / Choisis un jeu</p></div>
 <script>
-const palabras = [
-{id:'autobus',es:'autobús',fr:'bus'},
-{id:'ayuntamiento',es:'ayuntamiento',fr:'mairie'},
-{id:'banco',es:'banco',fr:'banque'},
-{id:'bicicleta',es:'bicicleta',fr:'vélo'},
-{id:'buzon',es:'buzón',fr:'boîte aux lettres'},
-{id:'camino',es:'camino',fr:'chemin'},
-{id:'campo',es:'campo',fr:'campagne'},
-{id:'casa',es:'casa',fr:'maison'},
-{id:'castillo',es:'castillo',fr:'château'},
-{id:'coche',es:'coche',fr:'voiture'},
-{id:'cosechadora',es:'cosechadora',fr:'moissonneuse-batteuse'},
-{id:'escuela',es:'escuela',fr:'école'},
-{id:'farmacia',es:'farmacia',fr:'pharmacie'},
-{id:'farola',es:'farola',fr:'lampadaire'},
-{id:'fuente',es:'fuente',fr:'fontaine'},
-{id:'granja',es:'granja',fr:'ferme'},
-{id:'iglesia',es:'iglesia',fr:'église'},
-{id:'jardin',es:'jardín',fr:'jardin'},
-{id:'mercado',es:'mercado',fr:'marché'},
-{id:'montana',es:'montaña',fr:'montagne'},
-{id:'panaderia',es:'panadería',fr:'boulangerie'},
-{id:'papelera',es:'papelera',fr:'poubelle'},
-{id:'parque',es:'parque',fr:'parc'},
-{id:'paso-de-cebra',es:'paso de cebra',fr:'passage piéton'},
-{id:'plaza',es:'plaza',fr:'place'},
-{id:'puente',es:'puente',fr:'pont'},
-{id:'rio',es:'río',fr:'rivière'},
-{id:'semaforo',es:'semáforo',fr:'feu tricolore'},
-{id:'tienda',es:'tienda',fr:'magasin'},
-{id:'tractor',es:'tractor',fr:'tracteur'}
+const BASE="https://raw.githack.com/E-R-F12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-7-pueblo/";
+let idiomaJuego='es';
+function setIdioma(i){idiomaJuego=i;document.getElementById('btn-es').classList.toggle('activo',i==='es');document.getElementById('btn-fr').classList.toggle('activo',i==='fr');pintarVocab();if(window.tipoJuego) siguiente();}
+function getPalabra(o){return idiomaJuego==='fr'?o.fr:o.es;}
+function imgVocab(o){return '<img src="'+BASE+o.img+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="emoji-fallback">'+o.emoji+'</div>';}
+function imgJuego(o){return '<img class="juego-img" src="'+BASE+o.img+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="emoji-fallback-grande">'+o.emoji+'</div>';}
+const datos=[
+{es:"PUEBLO",fr:"village",img:"pueblo.jpg",emoji:"🏘️",frase_es:"Vivo en un pueblo.",frase_fr:"J'habite dans un village."},
+{es:"CALLE",fr:"rue",img:"calle.jpg",emoji:"🛣️",frase_es:"Camino por la calle.",frase_fr:"Je marche dans la rue."},
+{es:"PLAZA",fr:"place",img:"plaza.jpg",emoji:"⛲",frase_es:"Jugamos en la plaza.",frase_fr:"On joue sur la place."},
+{es:"IGLESIA",fr:"église",img:"iglesia.jpg",emoji:"⛪",frase_es:"La iglesia es antigua.",frase_fr:"L'église est ancienne."},
+{es:"AYUNTAMIENTO",fr:"mairie",img:"ayuntamiento.jpg",emoji:"🏛️",frase_es:"Voy al ayuntamiento.",frase_fr:"Je vais à la mairie."},
+{es:"PANADERÍA",fr:"boulangerie",img:"panaderia.jpg",emoji:"🥖",frase_es:"Compro pan en la panadería.",frase_fr:"J'achète du pain à la boulangerie."},
+{es:"TIENDA",fr:"magasin",img:"tienda.jpg",emoji:"🏪",frase_es:"Compro en la tienda.",frase_fr:"J'achète au magasin."},
+{es:"MERCADO",fr:"marché",img:"mercado.jpg",emoji:"🧺",frase_es:"Compro fruta en el mercado.",frase_fr:"J'achète des fruits au marché."},
+{es:"FARMACIA",fr:"pharmacie",img:"farmacia.jpg",emoji:"💊",frase_es:"Compro medicinas en la farmacia.",frase_fr:"J'achète des médicaments à la pharmacie."},
+{es:"ESCUELA",fr:"école",img:"escuela.jpg",emoji:"🏫",frase_es:"Voy a la escuela.",frase_fr:"Je vais à l'école."},
+{es:"PARQUE",fr:"parc",img:"parque.jpg",emoji:"🌳",frase_es:"Juego en el parque.",frase_fr:"Je joue au parc."},
+{es:"CAMPO",fr:"champ",img:"campo.jpg",emoji:"🌾",frase_es:"Voy al campo.",frase_fr:"Je vais aux champs."},
+{es:"RÍO",fr:"rivière",img:"rio.jpg",emoji:"🏞️",frase_es:"El río es bonito.",frase_fr:"La rivière est jolie."},
+{es:"PUENTE",fr:"pont",img:"puente.jpg",emoji:"🌉",frase_es:"Cruzo el puente.",frase_fr:"Je traverse le pont."},
+{es:"MONTAÑA",fr:"montagne",img:"montana.jpg",emoji:"⛰️",frase_es:"Subo a la montaña.",frase_fr:"Je monte à la montagne."},
+{es:"BOSQUE",fr:"forêt",img:"bosque.jpg",emoji:"🌲",frase_es:"Paseo por el bosque.",frase_fr:"Je me promène dans la forêt."},
+{es:"CARRETERA",fr:"route",img:"carretera.jpg",emoji:"🛣️",frase_es:"Voy por la carretera.",frase_fr:"Je vais par la route."},
+{es:"COCHE",fr:"voiture",img:"coche.jpg",emoji:"🚗",frase_es:"Voy en coche.",frase_fr:"Je vais en voiture."},
+{es:"AUTOBÚS",fr:"bus",img:"autobus.jpg",emoji:"🚌",frase_es:"Voy en autobús.",frase_fr:"Je vais en bus."},
+{es:"BICICLETA",fr:"vélo",img:"bicicleta.jpg",emoji:"🚲",frase_es:"Voy en bicicleta.",frase_fr:"Je vais à vélo."},
+{es:"MÉDICO",fr:"médecin",img:"medico.jpg",emoji:"👨‍⚕️",frase_es:"Voy al médico.",frase_fr:"Je vais chez le médecin."},
+{es:"POLICÍA",fr:"police",img:"policia.jpg",emoji:"👮",frase_es:"Llamo a la policía.",frase_fr:"J'appelle la police."},
+{es:"BOMBERO",fr:"pompier",img:"bombero.jpg",emoji:"👨‍🚒",frase_es:"El bombero apaga el fuego.",frase_fr:"Le pompier éteint le feu."},
+{es:"CARTERO",fr:"facteur",img:"cartero.jpg",emoji:"📬",frase_es:"El cartero trae cartas.",frase_fr:"Le facteur apporte des lettres."},
+{es:"BIBLIOTECA",fr:"bibliothèque",img:"biblioteca.jpg",emoji:"📚",frase_es:"Leo en la biblioteca.",frase_fr:"Je lis à la bibliothèque."},
+{es:"CINE",fr:"cinéma",img:"cine.jpg",emoji:"🎬",frase_es:"Voy al cine.",frase_fr:"Je vais au cinéma."},
+{es:"BAR",fr:"café",img:"bar.jpg",emoji:"☕",frase_es:"Tomo café en el bar.",frase_fr:"Je prends un café au café."},
+{es:"FUENTE",fr:"fontaine",img:"fuente.jpg",emoji:"⛲",frase_es:"Bebo en la fuente.",frase_fr:"Je bois à la fontaine."},
+{es:"CASA",fr:"maison",img:"casa.jpg",emoji:"🏠",frase_es:"Mi casa está en el pueblo.",frase_fr:"Ma maison est au village."},
+{es:"VECINO",fr:"voisin",img:"vecino.jpg",emoji:"🧑",frase_es:"Mi vecino es amable.",frase_fr:"Mon voisin est aimable."}
 ];
-
-let idiomaJuego = 'es';
-
-function hablar(texto, lang){
-  const u = new SpeechSynthesisUtterance(texto);
-  u.lang = lang === 'fr' ? 'fr-FR' : 'es-ES';
-  u.rate = 0.9;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
-}
-
-function imgPath(id){
-  return `../imagenes/bloque-7-pueblo/${id}.jpg`;
-}
-
-// Render vocabulario - ESPAÑOL + FRANCÉS + FOTO + AUDIO ES/FR
-const grid=document.getElementById('vocab-grid');
-palabras.forEach(p=>{
-  grid.innerHTML+=`<div class="card">
-    <img src="${imgPath(p.id)}" onerror="this.src='../imagenes/bloque-7-pueblo/${p.id}.jpeg';this.onerror=null" alt="${p.es}">
-    <p class="es">${p.es}</p>
-    <p class="fr">${p.fr}</p>
-    <div class="btns">
-      <button onclick="hablar('${p.es}','es')">🔊 ES</button>
-      <button class="fr-btn" onclick="hablar('${p.fr}','fr')">🔊 FR</button>
-    </div>
-  </div>`;
-});
-
-function setIdioma(idioma){
-  idiomaJuego = idioma;
-  document.getElementById('btn-es-1').classList.toggle('activo', idioma==='es');
-  document.getElementById('btn-fr-1').classList.toggle('activo', idioma==='fr');
-  nuevoJuegoEscucha();
-  nuevoTest();
-}
-
-function getTexto(p){ return idiomaJuego === 'fr' ? p.fr : p.es; }
-
-// JUEGO 1
+function pintarVocab(){const g=document.getElementById('vocab');g.innerHTML="";datos.forEach(o=>{let d=document.createElement('div');d.className='tarjeta';d.innerHTML=imgVocab(o)+'<div class="es-box">ES: '+o.es+'</div><div class="fr-box">FR: '+o.fr+'</div><div style="font-size:12px;color:#666">'+o.frase_es+'<br><b style="color:#047857">'+o.frase_fr+'</b></div><button class="btn-juego" onclick="hablar(\''+o.es+'\',\'es\')">🔊 ES</button> <button class="btn-juego" onclick="hablar(\''+o.fr+'\',\'fr\')">🔊 FR</button>';g.appendChild(d);});}
+pintarVocab();
 let actual=null;
-function nuevoJuegoEscucha(){
-  actual=palabras[Math.floor(Math.random()*palabras.length)];
-  hablar(getTexto(actual), idiomaJuego);
-  const area=document.getElementById('juego-area');
-  let mezcladas=[...palabras].sort(()=>0.5-Math.random()).slice(0,5);
-  if(!mezcladas.find(x=>x.id===actual.id)){mezcladas[0]=actual;mezcladas.sort(()=>0.5-Math.random())}
-  area.innerHTML=`<p><b>¿Qué has escuchado? / Qu'as-tu entendu ?</b> <button onclick="hablar('${getTexto(actual)}','${idiomaJuego}')">🔊 Repetir / Répéter</button></p>`+
-  mezcladas.map(o=>`<div class="opcion" onclick="checkEscucha(this,'${o.id}')"><img src="${imgPath(o.id)}" style="width:80px;height:60px;object-fit:cover;border-radius:6px;display:block;margin:0 auto"><small><b>${o.es}</b><br>${o.fr}</small></div>`).join('');
-}
-function checkEscucha(el,id){
-  if(id===actual.id){el.classList.add('correcta');hablar('¡Muy bien! '+getTexto(actual), idiomaJuego);setTimeout(nuevoJuegoEscucha,1200)}
-  else{el.classList.add('incorrecta');}
-}
-
-// JUEGO 2
-function nuevoTest(){
-  const correcta=palabras[Math.floor(Math.random()*palabras.length)];
-  const area=document.getElementById('juego-test');
-  let opciones=[...palabras].sort(()=>0.5-Math.random()).slice(0,4);
-  if(!opciones.find(x=>x.id===correcta.id)){opciones[0]=correcta;opciones.sort(()=>0.5-Math.random())}
-  area.innerHTML=`<p>¿Cómo se dice esta imagen? / Comment dit-on cette image ? 🔊 <button onclick="hablar('${getTexto(correcta)}','${idiomaJuego}')">Escuchar / Écouter</button></p>
-  <img src="${imgPath(correcta.id)}" style="width:180px;height:120px;object-fit:cover;border-radius:10px"><br><br>`+
-  opciones.map(o=>`<div class="opcion" onclick="checkTest(this,'${o.id}','${correcta.id}','${getTexto(correcta)}')">${getTexto(o)}<br><small style="color:#6b7280">${idiomaJuego==='fr'?o.es:o.fr}</small></div>`).join('');
-}
-function checkTest(el,id,correctId,nombre){
-  if(id===correctId){el.classList.add('correcta');hablar('Correcto / Correct !', idiomaJuego);}else{el.classList.add('incorrecta');hablar(nombre, idiomaJuego)}
-}
-nuevoJuegoEscucha();nuevoTest();
+function aleatorio(a){return a[Math.floor(Math.random()*a.length)];}
+function hablar(t,lang){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=(lang==='fr'?'fr-FR':'es-ES');u.rate=0.9;speechSynthesis.speak(u);}
+function iniciarJuego(t){window.tipoJuego=t;document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('activo'));document.getElementById('b'+t).classList.add('activo');siguiente();}
+function siguiente(){actual=aleatorio(datos);let d=document.getElementById('juego');let pal=getPalabra(actual);if(window.tipoJuego==1){let ops=[actual];while(ops.length<4){let o=aleatorio(datos);if(!ops.includes(o))ops.push(o);}ops=ops.sort(()=>Math.random()-0.5);d.innerHTML=imgJuego(actual)+'<p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><div class="opciones">'+ops.map(o=>'<button onclick="comprobar(\''+getPalabra(o)+'\')">'+getPalabra(o)+'<br><small>'+(idiomaJuego==='fr'?o.es:o.fr)+'</small></button>').join('')+'</div><p><button class="btn-juego" onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')">🔊 Escuchar</button> <button class="btn-juego" onclick="siguiente()">Siguiente ➡️</button></p>';}else if(window.tipoJuego==2){d.innerHTML=imgJuego(actual)+'<p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><p><input id="inputRespuesta" placeholder="Escribe" onkeydown="if(event.key===\'Enter\') comprobarTexto()"></p><button class="btn-juego" onclick="comprobarTexto()">Comprobar</button> <button class="btn-juego" onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')">🔊</button><p style="color:#666;font-size:13px">Pista: '+pal.charAt(0)+'... ('+pal.length+' letras)</p>';}else if(window.tipoJuego==3){let ops=[actual];while(ops.length<4){let o=aleatorio(datos);if(!ops.includes(o))ops.push(o);}ops=ops.sort(()=>Math.random()-0.5);d.innerHTML='<h2>🔊 Escucha</h2><button onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')" style="font-size:30px;padding:20px;">🔊 Reproducir</button><div class="opciones" style="margin-top:20px;">'+ops.map(o=>'<button onclick="comprobar(\''+getPalabra(o)+'\')">'+getPalabra(o)+'</button>').join('')+'</div><p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p>';setTimeout(()=>hablar(pal,idiomaJuego),500);}else{d.innerHTML=imgJuego(actual)+'<p id="palMem" style="display:none;font-size:28px;font-weight:bold;"><span class="es-box">ES: '+actual.es+'</span><span class="fr-box">FR: '+actual.fr+'</span></p><p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><button class="btn-juego" onclick="document.getElementById(\'palMem\').style.display=\'block\'">Mostrar palabra</button><br><br><button class="btn-juego" onclick="siguiente()">Siguiente ➡️</button>';}}
+function comprobar(r){let pal=getPalabra(actual);if(r.toLowerCase().trim()===pal.toLowerCase().trim()){alert('¡Correcto! ✅ '+pal);siguiente();}else{alert('Era: '+pal);}}
+function comprobarTexto(){comprobar(document.getElementById('inputRespuesta').value);}
 </script>
 </body>
 </html>
