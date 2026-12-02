@@ -1,92 +1,34 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bloque 9 - Cuerpo / Bloc 9 - Corps</title>
-<style>
-body{font-family:sans-serif;background:#fef2f2;margin:0;padding:20px;text-align:center}
-h1{color:#dc2626}.sub{font-weight:bold}
-.menu button{margin:5px;padding:12px 20px;font-size:16px;border-radius:12px;border:0;background:#dc2626;color:white;cursor:pointer}
-.menu button.activo{background:#111827}
-.card{background:white;border-radius:16px;padding:20px;margin:20px auto;max-width:700px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
-img.juego-img{max-width:100%;max-height:320px;border-radius:12px}
-.opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.opciones button{padding:14px;font-size:18px;border-radius:10px;border:2px solid #dc2626;background:white;cursor:pointer}
-.opciones button small{color:#666;font-size:12px}
-#inputRespuesta{padding:12px;font-size:20px;width:80%;border-radius:8px;border:2px solid #dc2626;text-align:center}
-.frase{font-style:italic;color:#555;margin-top:10px}.frase-fr{font-style:italic;color:#dc2626;margin-top:4px;font-weight:bold}
-.es-box{background:#e0f2fe;font-weight:900;padding:6px;border-radius:8px;margin:6px 0}
-.fr-box{background:#fef9c3 !important;font-weight:900 !important;font-size:18px !important;color:#000 !important;padding:6px;border-radius:8px;margin:6px 0;display:block !important}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:1000px;margin:0 auto}
-.tarjeta{background:#fff;border-radius:14px;padding:10px;border:2px solid #fecaca;text-align:center}
-.tarjeta img{width:100%;height:100px;object-fit:contain}
-.btn-juego{background:#dc2626;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin:4px}
-.btn-juego.activo{background:#111827}
-.emoji-fallback{display:none;font-size:80px;padding:10px}.emoji-fallback-grande{display:none;font-size:100px;padding:10px}
-</style>
-</head>
-<body>
-<h1>🧍 BLOQUE 9 - CUERPO / BLOC 9 - CORPS</h1>
-<p class="sub">30 palabras - Español y Francés</p>
-<div><button class="btn-juego activo" id="btn-es" onclick="setIdioma('es')">Español</button> <button class="btn-juego" id="btn-fr" onclick="setIdioma('fr')">Français</button></div>
-<h2 style="color:#dc2626">👀 Vocabulario / Vocabulaire</h2>
-<div class="grid" id="vocab"></div>
-<div class="menu">
-<button id="b1" onclick="iniciarJuego(1)">1️⃣ Imagen → Palabra</button>
-<button id="b2" onclick="iniciarJuego(2)">2️⃣ Escribe</button>
-<button id="b3" onclick="iniciarJuego(3)">3️⃣ Escucha 🔊</button>
-<button id="b4" onclick="iniciarJuego(4)">4️⃣ Memoria 🧠</button>
-</div>
-<div id="juego" class="card"><p>Elige un juego / Choisis un jeu</p></div>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloque 9 - Cuerpo</title>
+<style>body{font-family:Arial,sans-serif;background:#fef9e7;margin:0;padding:16px}h1{text-align:center}h2{text-align:center;color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.card{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px #0002}.card img{width:100%;height:130px;object-fit:cover;border-radius:10px}.emoji{font-size:70px}.es{font-weight:bold;font-size:18px}.fr{color:#555}button{margin:4px;padding:8px 10px;border:0;border-radius:20px;background:#f1c40f;cursor:pointer}a{display:block;text-align:center;margin-top:20px}</style></head>
+<body><h1>BLOQUE 9 - CUERPO / BLOC 9 - CORPS</h1><h2>ES + FR + 🔊</h2><div class="grid" id="g"></div><a href="https://e-r-f12.github.io/LEO-Y-APRENDO/">⬅ Volver</a>
 <script>
 const BASE="https://e-r-f12.github.io/LEO-Y-APRENDO/vocabulario-realista/imagenes/bloque-9-cuerpo/";
-let idiomaJuego='es';
-function setIdioma(i){idiomaJuego=i;document.getElementById('btn-es').classList.toggle('activo',i==='es');document.getElementById('btn-fr').classList.toggle('activo',i==='fr');pintarVocab();if(window.tipoJuego) siguiente();}
-function getPalabra(o){return idiomaJuego==='fr'?o.fr:o.es;}
-function imgVocab(o){return '<img src="'+BASE+o.img+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="emoji-fallback">'+o.emoji+'</div>';}
-function imgJuego(o){return '<img class="juego-img" src="'+BASE+o.img+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="emoji-fallback-grande">'+o.emoji+'</div>';}
-const datos=[
-{es:"CABEZA",fr:"tête",img:"cabeza.jpg",emoji:"🗣️",frase_es:"Me duele la cabeza.",frase_fr:"J'ai mal à la tête."},
-{es:"CARA",fr:"visage",img:"cara.jpg",emoji:"😊",frase_es:"Me lavo la cara.",frase_fr:"Je me lave le visage."},
-{es:"OJO",fr:"oeil",img:"ojo.jpg",emoji:"👀",frase_es:"Tengo los ojos marrones.",frase_fr:"J'ai les yeux marron."},
-{es:"NARIZ",fr:"nez",img:"nariz.jpg",emoji:"👃",frase_es:"Huelo con la nariz.",frase_fr:"Je sens avec le nez."},
-{es:"BOCA",fr:"bouche",img:"boca.jpg",emoji:"👄",frase_es:"Hablo con la boca.",frase_fr:"Je parle avec la bouche."},
-{es:"OREJA",fr:"oreille",img:"oreja.jpg",emoji:"👂",frase_es:"Escucho con la oreja.",frase_fr:"J'écoute avec l'oreille."},
-{es:"PELO",fr:"cheveux",img:"pelo.jpg",emoji:"💇",frase_es:"Me peino el pelo.",frase_fr:"Je me coiffe les cheveux."},
-{es:"CUELLO",fr:"cou",img:"cuello.jpg",emoji:"🦒",frase_es:"Me duele el cuello.",frase_fr:"J'ai mal au cou."},
-{es:"HOMBRO",fr:"épaule",img:"hombro.jpg",emoji:"💪",frase_es:"Me duele el hombro.",frase_fr:"J'ai mal à l'épaule."},
-{es:"BRAZO",fr:"bras",img:"brazo.jpg",emoji:"💪",frase_es:"Levanto el brazo.",frase_fr:"Je lève le bras."},
-{es:"MANO",fr:"main",img:"mano.jpg",emoji:"✋",frase_es:"Saludo con la mano.",frase_fr:"Je salue avec la main."},
-{es:"DEDO",fr:"doigt",img:"dedo.jpg",emoji:"👆",frase_es:"Señalo con el dedo.",frase_fr:"Je montre du doigt."},
-{es:"UÑA",fr:"ongle",img:"una.jpg",emoji:"💅",frase_es:"Me corto la uña.",frase_fr:"Je me coupe l'ongle."},
-{es:"PECHO",fr:"poitrine",img:"pecho.jpg",emoji:"🫁",frase_es:"Respiro con el pecho.",frase_fr:"Je respire avec la poitrine."},
-{es:"ESPALDA",fr:"dos",img:"espalda.jpg",emoji:"🧍",frase_es:"Me duele la espalda.",frase_fr:"J'ai mal au dos."},
-{es:"BARRIGA",fr:"ventre",img:"barriga.jpg",emoji:"😋",frase_es:"Me duele la barriga.",frase_fr:"J'ai mal au ventre."},
-{es:"PIERNA",fr:"jambe",img:"pierna.jpg",emoji:"🦵",frase_es:"Corro con las piernas.",frase_fr:"Je cours avec les jambes."},
-{es:"RODILLA",fr:"genou",img:"rodilla.jpg",emoji:"🦵",frase_es:"Me duele la rodilla.",frase_fr:"J'ai mal au genou."},
-{es:"PIE",fr:"pied",img:"pie.jpg",emoji:"🦶",frase_es:"Camino con los pies.",frase_fr:"Je marche avec les pieds."},
-{es:"DIENTE",fr:"dent",img:"diente.jpg",emoji:"🦷",frase_es:"Me cepillo los dientes.",frase_fr:"Je me brosse les dents."},
-{es:"LENGUA",fr:"langue",img:"lengua.jpg",emoji:"👅",frase_es:"Pruebo con la lengua.",frase_fr:"Je goûte avec la langue."},
-{es:"LABIO",fr:"lèvre",img:"labio.jpg",emoji:"👄",frase_es:"Me muerdo el labio.",frase_fr:"Je me mords la lèvre."},
-{es:"CEJA",fr:"sourcil",img:"ceja.jpg",emoji:"😊",frase_es:"Tengo cejas negras.",frase_fr:"J'ai les sourcils noirs."},
-{es:"PESTAÑA",fr:"cil",img:"pestana.jpg",emoji:"👁️",frase_es:"Tengo pestañas largas.",frase_fr:"J'ai de longs cils."},
-{es:"BARBA",fr:"barbe",img:"barba.jpg",emoji:"🧔",frase_es:"Mi padre tiene barba.",frase_fr:"Mon père a une barbe."},
-{es:"CODO",fr:"coude",img:"codo.jpg",emoji:"💪",frase_es:"Me duele el codo.",frase_fr:"J'ai mal au coude."},
-{es:"MUÑECA",fr:"poignet",img:"muneca.jpg",emoji:"✋",frase_es:"Me duele la muñeca.",frase_fr:"J'ai mal au poignet."},
-{es:"TOBILLO",fr:"cheville",img:"tobillo.jpg",emoji:"🦶",frase_es:"Me duele el tobillo.",frase_fr:"J'ai mal à la cheville."},
-{es:"CORAZÓN",fr:"coeur",img:"corazon.jpg",emoji:"❤️",frase_es:"Mi corazón late.",frase_fr:"Mon coeur bat."},
-{es:"CEREBRO",fr:"cerveau",img:"cerebro.jpg",emoji:"🧠",frase_es:"Pienso con el cerebro.",frase_fr:"Je pense avec le cerveau."}
+const D=[
+["cabeza","tête","cabeza","🧠"],
+["ojos","yeux","ojos","👀"],
+["nariz","nez","nariz","👃"],
+["boca","bouche","boca","👄"],
+["oreja","oreille","oreja","👂"],
+["mano","main","mano","✋"],
+["brazo","bras","brazo","💪"],
+["pierna","jambe","pierna","🦵"],
+["pie","pied","pie","🦶"],
+["pelo","cheveux","pelo","💇"],
+["dientes","dents","dientes","🦷"],
+["corazón","cœur","corazon","❤️"]
 ];
-function pintarVocab(){const g=document.getElementById('vocab');g.innerHTML="";datos.forEach(o=>{let d=document.createElement('div');d.className='tarjeta';d.innerHTML=imgVocab(o)+'<div class="es-box">ES: '+o.es+'</div><div class="fr-box">FR: '+o.fr+'</div><div style="font-size:12px;color:#666">'+o.frase_es+'<br><b style="color:#dc2626">'+o.frase_fr+'</b></div><button class="btn-juego" onclick="hablar(\''+o.es+'\',\'es\')">🔊 ES</button> <button class="btn-juego" onclick="hablar(\''+o.fr+'\',\'fr\')">🔊 FR</button>';g.appendChild(d);});}
-pintarVocab();
-let actual=null;
-function aleatorio(a){return a[Math.floor(Math.random()*a.length)];}
-function hablar(t,lang){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=(lang==='fr'?'fr-FR':'es-ES');u.rate=0.9;speechSynthesis.speak(u);}
-function iniciarJuego(t){window.tipoJuego=t;document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('activo'));document.getElementById('b'+t).classList.add('activo');siguiente();}
-function siguiente(){actual=aleatorio(datos);let d=document.getElementById('juego');let pal=getPalabra(actual);if(window.tipoJuego==1){let ops=[actual];while(ops.length<4){let o=aleatorio(datos);if(!ops.includes(o))ops.push(o);}ops=ops.sort(()=>Math.random()-0.5);d.innerHTML=imgJuego(actual)+'<p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><div class="opciones">'+ops.map(o=>'<button onclick="comprobar(\''+getPalabra(o)+'\')">'+getPalabra(o)+'<br><small>'+(idiomaJuego==='fr'?o.es:o.fr)+'</small></button>').join('')+'</div><p><button class="btn-juego" onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')">🔊 Escuchar</button> <button class="btn-juego" onclick="siguiente()">Siguiente ➡️</button></p>';}else if(window.tipoJuego==2){d.innerHTML=imgJuego(actual)+'<p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><p><input id="inputRespuesta" placeholder="Escribe" onkeydown="if(event.key===\'Enter\') comprobarTexto()"></p><button class="btn-juego" onclick="comprobarTexto()">Comprobar</button> <button class="btn-juego" onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')">🔊</button><p style="color:#666;font-size:13px">Pista: '+pal.charAt(0)+'... ('+pal.length+' letras)</p>';}else if(window.tipoJuego==3){let ops=[actual];while(ops.length<4){let o=aleatorio(datos);if(!ops.includes(o))ops.push(o);}ops=ops.sort(()=>Math.random()-0.5);d.innerHTML='<h2>🔊 Escucha</h2><button onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')" style="font-size:30px;padding:20px;">🔊 Reproducir</button><div class="opciones" style="margin-top:20px;">'+ops.map(o=>'<button onclick="comprobar(\''+getPalabra(o)+'\')">'+getPalabra(o)+'</button>').join('')+'</div><p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p>';setTimeout(()=>hablar(pal,idiomaJuego),500);}else{d.innerHTML=imgJuego(actual)+'<p id="palMem" style="display:none;font-size:28px;font-weight:bold;"><span class="es-box">ES: '+actual.es+'</span><span class="fr-box">FR: '+actual.fr+'</span></p><p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><button class="btn-juego" onclick="document.getElementById(\'palMem\').style.display=\'block\'">Mostrar palabra</button><br><br><button class="btn-juego" onclick="siguiente()">Siguiente ➡️</button>';}}
-function comprobar(r){let pal=getPalabra(actual);if(r.toLowerCase().trim()===pal.toLowerCase().trim()){alert('¡Correcto! ✅ '+pal);siguiente();}else{alert('Era: '+pal);}}
-function comprobarTexto(){comprobar(document.getElementById('inputRespuesta').value);}
-</script>
-</body>
-</html>
+const g=document.getElementById('g');
+D.forEach(d=>{
+const c=document.createElement('div');c.className='card';
+c.innerHTML=`<img src="${BASE+d[2]}.jpg" onerror="probar(this,'${d[2]}')"><div class="emoji">${d[3]}</div><div class="es">ES: ${d[0]}</div><div class="fr">FR: ${d[1]}</div><button onclick="hablar('${d[0]}','es-ES')">🔊 ES</button><button onclick="hablar('${d[1]}','fr-FR')">🔊 FR</button>`;
+g.appendChild(c);});
+function probar(img,nombre){
+  const exts=['png','jpeg','webp','JPG','PNG'];
+  let i=0; img.onerror=null;
+  function sig(){ if(i>=exts.length){img.style.display='none';return;} img.src=BASE+nombre+'.'+exts[i++]; img.onerror=sig; }
+  sig();
+}
+function hablar(t,l){const u=new SpeechSynthesisUtterance(t);u.lang=l;speechSynthesis.speak(u);}
+</script></body></html>
