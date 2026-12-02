@@ -40,7 +40,7 @@ img.juego-img{max-width:100%;max-height:320px;border-radius:12px}
 </div>
 <div id="juego" class="card"><p>Elige un juego / Choisis un jeu</p></div>
 <script>
-const BASE="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-1-saludos/";
+const BASE="https://raw.githack.com/E-R-F12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-1-saludos/";
 let idiomaJuego='es';
 function setIdioma(i){idiomaJuego=i;document.getElementById('btn-es').classList.toggle('activo',i==='es');document.getElementById('btn-fr').classList.toggle('activo',i==='fr');pintarVocab();if(window.tipoJuego) siguiente();}
 function getPalabra(o){return idiomaJuego==='fr'?o.fr:o.es;}
@@ -53,6 +53,7 @@ const datos=[
 {es:"BUENAS NOCHES",fr:"bonsoir",img:"buenas-noches.jpg",emoji:"🌙",frase_es:"Buenas noches, hasta mañana.",frase_fr:"Bonsoir, à demain."},
 {es:"ADIÓS",fr:"au revoir",img:"adios.jpg",emoji:"👋",frase_es:"Adiós, nos vemos.",frase_fr:"Au revoir, à bientôt."},
 {es:"HASTA LUEGO",fr:"à plus tard",img:"hasta-luego.jpg",emoji:"👋",frase_es:"Hasta luego, cuídate.",frase_fr:"À plus tard, prends soin de toi."},
+{es:"HASTA MAÑANA",fr:"à demain",img:"hasta-manana.jpg",emoji:"🌙",frase_es:"Hasta mañana.",frase_fr:"À demain."},
 {es:"GRACIAS",fr:"merci",img:"gracias.jpg",emoji:"🙏",frase_es:"Gracias por tu ayuda.",frase_fr:"Merci pour ton aide."},
 {es:"DE NADA",fr:"de rien",img:"de-nada.jpg",emoji:"😊",frase_es:"De nada, no pasa nada.",frase_fr:"De rien, ce n'est rien."},
 {es:"POR FAVOR",fr:"s'il vous plaît",img:"por-favor.jpg",emoji:"🙏",frase_es:"Por favor, siéntate.",frase_fr:"S'il vous plaît, assieds-toi."},
@@ -75,8 +76,7 @@ const datos=[
 {es:"VEN AQUÍ",fr:"viens ici",img:"ven-aqui.jpg",emoji:"👉",frase_es:"Ven aquí, por favor.",frase_fr:"Viens ici, s'il te plaît."},
 {es:"ESCUCHA",fr:"écoute",img:"escucha.jpg",emoji:"👂",frase_es:"Escucha al profesor.",frase_fr:"Écoute le professeur."},
 {es:"MIRA",fr:"regarde",img:"mira.jpg",emoji:"👀",frase_es:"Mira la pizarra.",frase_fr:"Regarde le tableau."},
-{es:"SILENCIO",fr:"silence",img:"silencio.jpg",emoji:"🤫",frase_es:"Silencio, por favor.",frase_fr:"Silence, s'il vous plaît."},
-{es:"VAMOS",fr:"allons-y",img:"vamos.jpg",emoji:"🏃",frase_es:"Vamos al patio.",frase_fr:"Allons dans la cour."}
+{es:"SILENCIO",fr:"silence",img:"silencio.jpg",emoji:"🤫",frase_es:"Silencio, por favor.",frase_fr:"Silence, s'il vous plaît."}
 ];
 function pintarVocab(){const g=document.getElementById('vocab');g.innerHTML="";datos.forEach(o=>{let d=document.createElement('div');d.className='tarjeta';d.innerHTML=imgVocab(o)+'<div class="es-box">ES: '+o.es+'</div><div class="fr-box">FR: '+o.fr+'</div><div style="font-size:12px;color:#666">'+o.frase_es+'<br><b style="color:#a16207">'+o.frase_fr+'</b></div><button class="btn-juego" onclick="hablar(\''+o.es+'\',\'es\')">🔊 ES</button> <button class="btn-juego" onclick="hablar(\''+o.fr+'\',\'fr\')">🔊 FR</button>';g.appendChild(d);});}
 pintarVocab();
