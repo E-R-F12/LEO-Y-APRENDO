@@ -3,126 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bloque 1 - Saludos | LEO Y APRENDO</title>
+<title>Bloque 1 - Saludos / Bloc 1 - Salutations</title>
 <style>
-  body{font-family:Arial,sans-serif;background:#FFF8E1;margin:0;padding:20px;text-align:center}
-  h1{color:#E65100}
-  .volver{display:inline-block;background:#FF9800;color:white;padding:12px 20px;border-radius:20px;text-decoration:none;font-weight:bold;margin-bottom:15px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;max-width:950px;margin:0 auto}
-  .card{background:white;border-radius:20px;padding:12px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
-  .card img{width:100%;height:120px;object-fit:contain;border-radius:14px;background:#f5f5f5}
-  .pp{font-size:1.35em;font-weight:bold;margin:10px 0 2px;color:#333}
-  .fr{font-size:1.15em;color:#1565C0;font-style:italic;margin:0 0 10px}
-  .btns{display:flex;gap:6px;justify-content:center}
-  button{border:none;padding:9px 10px;border-radius:20px;font-size:0.95em;cursor:pointer;color:white}
-  .es{background:#4CAF50}
-  .frb{background:#1E88E5}
+body{font-family:sans-serif;background:#fefce8;margin:0;padding:20px;text-align:center}
+h1{color:#a16207}.sub{font-weight:bold}
+.menu button{margin:5px;padding:12px 20px;font-size:16px;border-radius:12px;border:0;background:#a16207;color:white;cursor:pointer}
+.menu button.activo{background:#111827}
+.card{background:white;border-radius:16px;padding:20px;margin:20px auto;max-width:700px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+img.juego-img{max-width:100%;max-height:320px;border-radius:12px}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.opciones button{padding:14px;font-size:18px;border-radius:10px;border:2px solid #a16207;background:white;cursor:pointer}
+.opciones button small{color:#666;font-size:12px}
+#inputRespuesta{padding:12px;font-size:20px;width:80%;border-radius:8px;border:2px solid #a16207;text-align:center}
+.frase{font-style:italic;color:#555;margin-top:10px}.frase-fr{font-style:italic;color:#a16207;margin-top:4px;font-weight:bold}
+.es-box{background:#e0f2fe;font-weight:900;padding:6px;border-radius:8px;margin:6px 0}
+.fr-box{background:#fef9c3 !important;font-weight:900 !important;font-size:18px !important;color:#000 !important;padding:6px;border-radius:8px;margin:6px 0;display:block !important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:1000px;margin:0 auto}
+.tarjeta{background:#fff;border-radius:14px;padding:10px;border:2px solid #fde68a;text-align:center}
+.tarjeta img{width:100%;height:100px;object-fit:contain}
+.btn-juego{background:#a16207;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin:4px}
+.btn-juego.activo{background:#111827}
+.emoji-fallback{display:none;font-size:80px;padding:10px}.emoji-fallback-grande{display:none;font-size:100px;padding:10px}
 </style>
 </head>
 <body>
-
-<a class="volver" href="../index.html">⬅ Volver</a>
-<h1>👋 Bloque 1 - Saludos</h1>
-<p>Español + Français - Pulsa para escuchar</p>
-<p><button class="es" onclick="juegoEscucha()">🎧 Juego: Escucha y adivina</button></p>
-
-<div class="grid" id="grid"></div>
-
+<h1>👋 BLOQUE 1 - SALUDOS / BLOC 1 - SALUTATIONS</h1>
+<p class="sub">30 palabras - Español y Francés</p>
+<div><button class="btn-juego activo" id="btn-es" onclick="setIdioma('es')">Español</button> <button class="btn-juego" id="btn-fr" onclick="setIdioma('fr')">Français</button></div>
+<h2 style="color:#a16207">👀 Vocabulario / Vocabulaire</h2>
+<div class="grid" id="vocab"></div>
+<div class="menu">
+<button id="b1" onclick="iniciarJuego(1)">1️⃣ Imagen → Palabra</button>
+<button id="b2" onclick="iniciarJuego(2)">2️⃣ Escribe</button>
+<button id="b3" onclick="iniciarJuego(3)">3️⃣ Escucha 🔊</button>
+<button id="b4" onclick="iniciarJuego(4)">4️⃣ Memoria 🧠</button>
+</div>
+<div id="juego" class="card"><p>Elige un juego / Choisis un jeu</p></div>
 <script>
-function hablar(texto, idioma){
-  const u = new SpeechSynthesisUtterance(texto);
-  u.lang = idioma || 'es-ES';
-  u.rate = 0.85;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
-}
-
-// --- PALABRAS ---
-const palabras=[
-{id:'hola', nombre:'¡Hola!', frances:'Salut !', alts:['https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400','https://cdn.pixabay.com/photo/2017/09/25/13/12/cocker-spaniel-2785074_640.jpg']},
-{id:'buenos-dias', nombre:'Buenos días', frances:'Bonjour', alts:['https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400']},
-{id:'buenas-tardes', nombre:'Buenas tardes', frances:'Bon après-midi', alts:['https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400']},
-{id:'buenas-noches', nombre:'Buenas noches', frances:'Bonne nuit', alts:['https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400']},
-{id:'adios', nombre:'Adiós', frances:'Au revoir', alts:['https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400']},
-{id:'hasta-luego', nombre:'Hasta luego', frances:'À plus tard', alts:['https://images.unsplash.com/photo-1517842645767-c639042777db?w=400']},
-{id:'como-estas', nombre:'¿Cómo estás?', frances:'Comment vas-tu ?', alts:['https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400']},
-{id:'muy-bien', nombre:'Muy bien', frances:'Très bien', alts:['https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400']},
-{id:'gracias', nombre:'Gracias', frances:'Merci', alts:['https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400']},
-{id:'por-favor', nombre:'Por favor', frances:"S'il te plaît", alts:['https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400']},
-{id:'perdon', nombre:'Perdón', frances:'Pardon', alts:['https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400']},
-{id:'de-nada', nombre:'De nada', frances:'De rien', alts:['https://images.unsplash.com/photo-1552058544-f2b08422138a?w=400']},
-{id:'encantado', nombre:'¡Encantado!', frances:'Enchanté !', alts:['https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400']}
+const BASE="https://raw.githack.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-1-saludos/";
+let idiomaJuego='es';
+function setIdioma(i){idiomaJuego=i;document.getElementById('btn-es').classList.toggle('activo',i==='es');document.getElementById('btn-fr').classList.toggle('activo',i==='fr');pintarVocab();if(window.tipoJuego) siguiente();}
+function getPalabra(o){return idiomaJuego==='fr'?o.fr:o.es;}
+function imgVocab(o){return '<img src="'+BASE+o.img+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="emoji-fallback">'+o.emoji+'</div>';}
+function imgJuego(o){return '<img class="juego-img" src="'+BASE+o.img+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="emoji-fallback-grande">'+o.emoji+'</div>';}
+const datos=[
+{es:"HOLA",fr:"bonjour",img:"hola.jpg",emoji:"👋",frase_es:"Hola, ¿cómo estás?",frase_fr:"Bonjour, comment vas-tu ?"},
+{es:"BUENOS DÍAS",fr:"bonjour",img:"buenos-dias.jpg",emoji:"🌅",frase_es:"Buenos días, profe.",frase_fr:"Bonjour, maître."},
+{es:"BUENAS TARDES",fr:"bon après-midi",img:"buenas-tardes.jpg",emoji:"🌇",frase_es:"Buenas tardes a todos.",frase_fr:"Bon après-midi à tous."},
+{es:"BUENAS NOCHES",fr:"bonsoir",img:"buenas-noches.jpg",emoji:"🌙",frase_es:"Buenas noches, hasta mañana.",frase_fr:"Bonsoir, à demain."},
+{es:"ADIÓS",fr:"au revoir",img:"adios.jpg",emoji:"👋",frase_es:"Adiós, nos vemos.",frase_fr:"Au revoir, à bientôt."},
+{es:"HASTA LUEGO",fr:"à plus tard",img:"hasta-luego.jpg",emoji:"👋",frase_es:"Hasta luego, cuídate.",frase_fr:"À plus tard, prends soin de toi."},
+{es:"GRACIAS",fr:"merci",img:"gracias.jpg",emoji:"🙏",frase_es:"Gracias por tu ayuda.",frase_fr:"Merci pour ton aide."},
+{es:"DE NADA",fr:"de rien",img:"de-nada.jpg",emoji:"😊",frase_es:"De nada, no pasa nada.",frase_fr:"De rien, ce n'est rien."},
+{es:"POR FAVOR",fr:"s'il vous plaît",img:"por-favor.jpg",emoji:"🙏",frase_es:"Por favor, siéntate.",frase_fr:"S'il vous plaît, assieds-toi."},
+{es:"PERDÓN",fr:"pardon",img:"perdon.jpg",emoji:"🙏",frase_es:"Perdón, me equivoqué.",frase_fr:"Pardon, je me suis trompé."},
+{es:"BIENVENIDO",fr:"bienvenue",img:"bienvenido.jpg",emoji:"🎉",frase_es:"Bienvenido a clase.",frase_fr:"Bienvenue en classe."},
+{es:"¿CÓMO ESTÁS?",fr:"comment vas-tu ?",img:"como-estas.jpg",emoji:"😊",frase_es:"¿Cómo estás hoy?",frase_fr:"Comment vas-tu aujourd'hui ?"},
+{es:"MUY BIEN",fr:"très bien",img:"muy-bien.jpg",emoji:"👍",frase_es:"Estoy muy bien, gracias.",frase_fr:"Je vais très bien, merci."},
+{es:"MAL",fr:"mal",img:"mal.jpg",emoji:"😞",frase_es:"Hoy estoy un poco mal.",frase_fr:"Aujourd'hui je vais un peu mal."},
+{es:"ENCANTADO",fr:"enchanté",img:"encantado.jpg",emoji:"🤝",frase_es:"Encantado de conocerte.",frase_fr:"Enchanté de te connaître."},
+{es:"ME LLAMO",fr:"je m'appelle",img:"me-llamo.jpg",emoji:"🙋",frase_es:"Me llamo Leo.",frase_fr:"Je m'appelle Léo."},
+{es:"¿CÓMO TE LLAMAS?",fr:"comment tu t'appelles ?",img:"como-te-llamas.jpg",emoji:"❓",frase_es:"¿Cómo te llamas?",frase_fr:"Comment tu t'appelles ?"},
+{es:"SÍ",fr:"oui",img:"si.jpg",emoji:"✅",frase_es:"Sí, quiero ir.",frase_fr:"Oui, je veux y aller."},
+{es:"NO",fr:"non",img:"no.jpg",emoji:"❌",frase_es:"No, no quiero.",frase_fr:"Non, je ne veux pas."},
+{es:"LO SIENTO",fr:"je suis désolé",img:"lo-siento.jpg",emoji:"😔",frase_es:"Lo siento mucho.",frase_fr:"Je suis vraiment désolé."},
+{es:"FELICIDADES",fr:"félicitations",img:"felicidades.jpg",emoji:"🎉",frase_es:"¡Felicidades por tu cumple!",frase_fr:"Félicitations pour ton anniversaire !"},
+{es:"FELIZ CUMPLEAÑOS",fr:"joyeux anniversaire",img:"feliz-cumpleanos.jpg",emoji:"🎂",frase_es:"¡Feliz cumpleaños!",frase_fr:"Joyeux anniversaire !"},
+{es:"BUENA SUERTE",fr:"bonne chance",img:"buena-suerte.jpg",emoji:"🍀",frase_es:"¡Buena suerte en el examen!",frase_fr:"Bonne chance pour l'examen !"},
+{es:"CUIDADO",fr:"attention",img:"cuidado.jpg",emoji:"⚠️",frase_es:"¡Cuidado con el coche!",frase_fr:"Attention à la voiture !"},
+{es:"AYUDA",fr:"au secours",img:"ayuda.jpg",emoji:"🆘",frase_es:"¡Ayuda, por favor!",frase_fr:"Au secours, s'il vous plaît !"},
+{es:"VEN AQUÍ",fr:"viens ici",img:"ven-aqui.jpg",emoji:"👉",frase_es:"Ven aquí, por favor.",frase_fr:"Viens ici, s'il te plaît."},
+{es:"ESCUCHA",fr:"écoute",img:"escucha.jpg",emoji:"👂",frase_es:"Escucha al profesor.",frase_fr:"Écoute le professeur."},
+{es:"MIRA",fr:"regarde",img:"mira.jpg",emoji:"👀",frase_es:"Mira la pizarra.",frase_fr:"Regarde le tableau."},
+{es:"SILENCIO",fr:"silence",img:"silencio.jpg",emoji:"🤫",frase_es:"Silencio, por favor.",frase_fr:"Silence, s'il vous plaît."},
+{es:"VAMOS",fr:"allons-y",img:"vamos.jpg",emoji:"🏃",frase_es:"Vamos al patio.",frase_fr:"Allons dans la cour."}
 ];
-
-function crearImg(p){
-  const img=document.createElement('img');
-  const intentos=(p.alts||[]).slice();
-  let idx=0;
-  img.src=intentos[0];
-  img.onerror=()=>{ idx++; if(idx<intentos.length){img.src=intentos[idx];} else {img.style.display='none';} };
-  return img;
-}
-
-const grid=document.getElementById('grid');
-palabras.forEach(p=>{
-  const card=document.createElement('div'); card.className='card';
-  const img=crearImg(p);
-  const pp=document.createElement('p'); pp.className='pp'; pp.textContent=p.nombre;
-  const pf=document.createElement('p'); pf.className='fr'; pf.textContent=p.frances;
-  const divBtn=document.createElement('div'); divBtn.className='btns';
-  const btn=document.createElement('button'); btn.className='es'; btn.textContent='🔊 Español'; btn.onclick=()=>hablar(p.nombre,'es-ES');
-  const btnFr=document.createElement('button'); btnFr.className='frb'; btnFr.textContent='🇫🇷 Français'; btnFr.onclick=()=>hablar(p.frances,'fr-FR');
-  divBtn.appendChild(btn); divBtn.appendChild(btnFr);
-  card.appendChild(img); card.appendChild(pp); card.appendChild(pf); card.appendChild(divBtn);
-  grid.appendChild(card);
-});
-
+function pintarVocab(){const g=document.getElementById('vocab');g.innerHTML="";datos.forEach(o=>{let d=document.createElement('div');d.className='tarjeta';d.innerHTML=imgVocab(o)+'<div class="es-box">ES: '+o.es+'</div><div class="fr-box">FR: '+o.fr+'</div><div style="font-size:12px;color:#666">'+o.frase_es+'<br><b style="color:#a16207">'+o.frase_fr+'</b></div><button class="btn-juego" onclick="hablar(\''+o.es+'\',\'es\')">🔊 ES</button> <button class="btn-juego" onclick="hablar(\''+o.fr+'\',\'fr\')">🔊 FR</button>';g.appendChild(d);});}
+pintarVocab();
 let actual=null;
-function juegoEscucha(){
-  hablar(palabras[Math.floor(Math.random()*palabras.length)].nombre,'es-ES');
-}
+function aleatorio(a){return a[Math.floor(Math.random()*a.length)];}
+function hablar(t,lang){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=(lang==='fr'?'fr-FR':'es-ES');u.rate=0.9;speechSynthesis.speak(u);}
+function iniciarJuego(t){window.tipoJuego=t;document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('activo'));document.getElementById('b'+t).classList.add('activo');siguiente();}
+function siguiente(){actual=aleatorio(datos);let d=document.getElementById('juego');let pal=getPalabra(actual);if(window.tipoJuego==1){let ops=[actual];while(ops.length<4){let o=aleatorio(datos);if(!ops.includes(o))ops.push(o);}ops=ops.sort(()=>Math.random()-0.5);d.innerHTML=imgJuego(actual)+'<p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><div class="opciones">'+ops.map(o=>'<button onclick="comprobar(\''+getPalabra(o)+'\')">'+getPalabra(o)+'<br><small>'+(idiomaJuego==='fr'?o.es:o.fr)+'</small></button>').join('')+'</div><p><button class="btn-juego" onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')">🔊 Escuchar</button> <button class="btn-juego" onclick="siguiente()">Siguiente ➡️</button></p>';}else if(window.tipoJuego==2){d.innerHTML=imgJuego(actual)+'<p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><p><input id="inputRespuesta" placeholder="Escribe" onkeydown="if(event.key===\'Enter\') comprobarTexto()"></p><button class="btn-juego" onclick="comprobarTexto()">Comprobar</button> <button class="btn-juego" onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')">🔊</button><p style="color:#666;font-size:13px">Pista: '+pal.charAt(0)+'... ('+pal.length+' letras)</p>';}else if(window.tipoJuego==3){let ops=[actual];while(ops.length<4){let o=aleatorio(datos);if(!ops.includes(o))ops.push(o);}ops=ops.sort(()=>Math.random()-0.5);d.innerHTML='<h2>🔊 Escucha</h2><button onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')" style="font-size:30px;padding:20px;">🔊 Reproducir</button><div class="opciones" style="margin-top:20px;">'+ops.map(o=>'<button onclick="comprobar(\''+getPalabra(o)+'\')">'+getPalabra(o)+'</button>').join('')+'</div><p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p>';setTimeout(()=>hablar(pal,idiomaJuego),500);}else{d.innerHTML=imgJuego(actual)+'<p id="palMem" style="display:none;font-size:28px;font-weight:bold;"><span class="es-box">ES: '+actual.es+'</span><span class="fr-box">FR: '+actual.fr+'</span></p><p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><button class="btn-juego" onclick="document.getElementById(\'palMem\').style.display=\'block\'">Mostrar palabra</button><br><br><button class="btn-juego" onclick="siguiente()">Siguiente ➡️</button>';}}
+function comprobar(r){let pal=getPalabra(actual);if(r.toLowerCase().trim()===pal.toLowerCase().trim()){alert('¡Correcto! ✅ '+pal);siguiente();}else{alert('Era: '+pal);}}
+function comprobarTexto(){comprobar(document.getElementById('inputRespuesta').value);}
 </script>
-<style>
-.fr{font-size:1.1em;color:#1565C0;font-style:italic;margin:2px 0 8px}
-.btn-fr{background:#1E88E5!important;color:white!important}
-</style>
-<script>
-const trad={
-"HOLA":"Salut !!! TEST",
-"ADIÓS":"Au revoir",
-"BUENOS DÍAS":"Bonjour",
-"BUENAS TARDES":"Bon après-midi",
-"BUENAS NOCHES":"Bonne nuit",
-"POR FAVOR":"S'il te plaît",
-"GRACIAS":"Merci",
-"DE NADA":"De rien",
-"PERDÓN":"Pardon",
-"LO SIENTO":"Je suis désolé",
-"¿CÓMO ESTÁS?":"Comment vas-tu ?",
-"MUY BIEN":"Très bien",
-"HASTA LUEGO":"À plus tard",
-"HASTA MAÑANA":"À demain",
-"BIENVENIDO":"Bienvenue",
-"ENCANTADO":"Enchanté !"
-};
-document.querySelectorAll('.card').forEach(card=>{
-  const titulo=card.querySelector('.pp');
-  if(!titulo) return;
-  const esp=titulo.textContent.trim().toUpperCase().replace(/[¡!¿?]/g,'').trim();
-  const fr=trad[esp];
-  if(!fr) return;
-  if(card.querySelector('.fr')) return;
-  const p=document.createElement('p');
-  p.className='fr'; p.textContent=fr;
-  titulo.after(p);
-  const btnEs=card.querySelector('button');
-  if(btnEs){
-    const btnFr=document.createElement('button');
-    btnFr.className='btn-fr';
-    btnFr.textContent='🇫🇷 Français';
-    btnFr.onclick=()=>{const u=new SpeechSynthesisUtterance(fr);u.lang='fr-FR';u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);};
-    btnEs.after(btnFr);
-  }
-});
-</script></body>
+</body>
 </html>
