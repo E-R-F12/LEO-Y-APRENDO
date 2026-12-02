@@ -3,123 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bloque 6 - La Familia | LEO Y APRENDO</title>
+<title>Bloque 6 - Familia / Bloc 6 - Famille</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#FDF2F8;padding:16px}
-a{color:#BE185D;text-decoration:none;font-weight:bold}
-header{text-align:center;padding:20px 10px}
-header h1{font-size:32px;color:#9D174D}
-header h1 span{color:#0E7490;font-size:22px;display:block;margin-top:4px;font-style:italic}
-header p{color:#666;margin-top:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;max-width:1000px;margin:20px auto}
-.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.1);text-align:center}
-.card img{width:100%;height:130px;object-fit:cover;background:#fff;padding:8px}
-.card.icon img{object-fit:contain}
-.card h2{font-size:19px;padding:10px 6px 0;text-transform:lowercase}
-.card h2::first-letter{text-transform:uppercase}
-.card .fr{font-size:15px;color:#0E7490;font-style:italic;margin-top:3px;text-transform:lowercase}
-.card .fr::first-letter{text-transform:uppercase}
-.btns{display:flex;gap:6px;justify-content:center;padding:8px 0 14px}
-.btns button{background:#BE185D;color:#fff;border:0;padding:7px 10px;border-radius:20px;cursor:pointer;font-size:13px}
-.btns button.fr-btn{background:#0E7490}
-.juegos{max-width:1000px;margin:30px auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.1)}
-.juegos h2{text-align:center;color:#9D174D;font-size:24px}
-.juegos h2 span{display:block;color:#0E7490;font-size:16px;font-style:italic;margin-top:4px}
-.juego{margin-top:22px;border-top:2px dashed #FBCFE8;padding-top:18px;text-align:center}
-.juego h3{font-size:19px;color:#333}
-.juego h3 i{color:#0E7490;font-size:14px;display:block;margin-top:3px}
-.juego p{color:#666;font-size:14px;margin-top:6px}
-.juego button{background:#BE185D;color:#fff;border:0;padding:10px 16px;border-radius:20px;cursor:pointer;font-weight:bold;margin:8px 4px;font-size:14px}
-.juego button.fr-btn{background:#0E7490}
-.juego .opciones{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
-.juego .opciones button{background:#fff;color:#333;border:2px solid #F9A8D4}
-#quiz-img{width:140px;height:140px;object-fit:cover;border-radius:16px;margin:12px auto;display:block;background:#fff;padding:6px}
-#memoria{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:500px;margin:14px auto}
-#memoria button{height:70px;font-size:28px;background:#FBCFE8;color:#333;border-radius:14px}
-#memoria button.destapada{background:#fff;border:2px solid #BE185D}
-#memoria button.acertada{background:#FCE7F3;border-color:#BE185D}
+body{font-family:sans-serif;background:#fdf2f8;margin:0;padding:20px;text-align:center}
+h1{color:#be185d}.sub{font-weight:bold}
+.menu button{margin:5px;padding:12px 20px;font-size:16px;border-radius:12px;border:0;background:#be185d;color:white;cursor:pointer}
+.menu button.activo{background:#111827}
+.card{background:white;border-radius:16px;padding:20px;margin:20px auto;max-width:700px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+img.juego-img{max-width:100%;max-height:320px;border-radius:12px}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.opciones button{padding:14px;font-size:18px;border-radius:10px;border:2px solid #be185d;background:white;cursor:pointer}
+.opciones button small{color:#666;font-size:12px}
+#inputRespuesta{padding:12px;font-size:20px;width:80%;border-radius:8px;border:2px solid #be185d;text-align:center}
+.frase{font-style:italic;color:#555;margin-top:10px}.frase-fr{font-style:italic;color:#be185d;margin-top:4px;font-weight:bold}
+.es-box{background:#e0f2fe;font-weight:900;padding:6px;border-radius:8px;margin:6px 0}
+.fr-box{background:#fef9c3 !important;font-weight:900 !important;font-size:18px !important;color:#000 !important;padding:6px;border-radius:8px;margin:6px 0;display:block !important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:1000px;margin:0 auto}
+.tarjeta{background:#fff;border-radius:14px;padding:10px;border:2px solid #fbcfe8;text-align:center}
+.tarjeta img{width:100%;height:100px;object-fit:contain}
+.btn-juego{background:#be185d;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin:4px}
+.btn-juego.activo{background:#111827}
+.emoji-fallback{display:none;font-size:80px;padding:10px}.emoji-fallback-grande{display:none;font-size:100px;padding:10px}
 </style>
 </head>
 <body>
-<a href="../">← Volver / Retour</a>
-<header>
-<h1>👨‍👩‍👧 Bloque 6 - La Familia<span>Bloc 6 - La Famille</span></h1>
-<p>Toca para escuchar en español y en francés. 30 palabras. / Touche pour écouter en espagnol et en français. 30 mots.</p>
-</header>
-<div class="grid" id="grid"></div>
-<div class="juegos">
-<h2>🎮 Juegos Finales<span>Jeux finaux</span></h2>
-<div class="juego">
-<h3>1. 🔊 Escucha y elige <i>1. Écoute et choisis</i></h3>
-<p>Pulsa el altavoz, escucha y elige la imagen correcta.</p>
-<button onclick="nuevaEscucha('es-ES')">🔊 Escuchar en ESPAÑOL</button>
-<button class="fr-btn" onclick="nuevaEscucha('fr-FR')">🔊 Écouter en FRANÇAIS</button>
-<div class="opciones" id="escucha-opciones"></div>
-<div id="escucha-resultado"></div>
+<h1>👨‍👩‍👧 BLOQUE 6 - FAMILIA / BLOC 6 - FAMILLE</h1>
+<p class="sub">30 palabras - Español y Francés</p>
+<div><button class="btn-juego activo" id="btn-es" onclick="setIdioma('es')">Español</button> <button class="btn-juego" id="btn-fr" onclick="setIdioma('fr')">Français</button></div>
+<h2 style="color:#be185d">👀 Vocabulario / Vocabulaire</h2>
+<div class="grid" id="vocab"></div>
+<div class="menu">
+<button id="b1" onclick="iniciarJuego(1)">1️⃣ Imagen → Palabra</button>
+<button id="b2" onclick="iniciarJuego(2)">2️⃣ Escribe</button>
+<button id="b3" onclick="iniciarJuego(3)">3️⃣ Escucha 🔊</button>
+<button id="b4" onclick="iniciarJuego(4)">4️⃣ Memoria 🧠</button>
 </div>
-<div class="juego">
-<h3>2. ❓ ¿Quién es? <i>2. Qui est-ce ?</i></h3>
-<p>Mira la imagen y adivina la palabra.</p>
-<img id="quiz-img" src="">
-<div class="opciones" id="quiz-opciones"></div>
-<div id="quiz-resultado"></div>
-<button onclick="nuevoQuiz()">🔄 Otra / Autre</button>
-</div>
-<div class="juego">
-<h3>3. 🧠 Memoria <i>3. Mémoire</i></h3>
-<p>Encuentra las parejas iguales.</p>
-<div id="memoria"></div>
-<div id="memoria-resultado"></div>
-<button onclick="nuevaMemoria()">🔄 Jugar otra vez / Rejouer</button>
-</div>
-</div>
+<div id="juego" class="card"><p>Elige un juego / Choisis un jeu</p></div>
 <script>
-function hablar(texto, lang){const u=new SpeechSynthesisUtterance(texto);u.lang=lang;u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);}
-function respaldo(img, emojiCode){img.onerror=null;img.src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/"+emojiCode+".png";img.style.objectFit="contain";img.style.padding="18px";}
-const PALABRAS=[
-{es:"MAMÁ", fr:"Maman", img:"https://img.icons8.com/color/240/mother.png", icon:true, backup:"1f469"},
-{es:"PAPÁ", fr:"Papa", img:"https://img.icons8.com/color/240/father.png", icon:true, backup:"1f468"},
-{es:"HIJO", fr:"Fils", img:"https://img.icons8.com/color/240/son.png", icon:true, backup:"1f466"},
-{es:"HIJA", fr:"Fille", img:"https://img.icons8.com/color/240/daughter.png", icon:true, backup:"1f467"},
-{es:"HERMANO", fr:"Frère", img:"https://img.icons8.com/color/240/brother.png", icon:true, backup:"1f466"},
-{es:"HERMANA", fr:"Sœur", img:"https://img.icons8.com/color/240/sister.png", icon:true, backup:"1f467"},
-{es:"ABUELO", fr:"Grand-père", img:"https://img.icons8.com/color/240/grandfather.png", icon:true, backup:"1f474"},
-{es:"ABUELA", fr:"Grand-mère", img:"https://img.icons8.com/color/240/grandmother.png", icon:true, backup:"1f475"},
-{es:"TÍO", fr:"Oncle", img:"https://img.icons8.com/color/240/uncle.png", icon:true, backup:"1f468"},
-{es:"TÍA", fr:"Tante", img:"https://img.icons8.com/color/240/aunt.png", icon:true, backup:"1f469"},
-{es:"PRIMO", fr:"Cousin", img:"https://img.icons8.com/color/240/cousin.png", icon:true, backup:"1f466"},
-{es:"PRIMA", fr:"Cousine", img:"https://img.icons8.com/color/240/cousin-female.png", icon:true, backup:"1f467"},
-{es:"BEBÉ", fr:"Bébé", img:"https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&q=80"},
-{es:"NIÑO", fr:"Garçon", img:"https://img.icons8.com/color/240/boy.png", icon:true, backup:"1f466"},
-{es:"NIÑA", fr:"Fille", img:"https://img.icons8.com/color/240/girl.png", icon:true, backup:"1f467"},
-{es:"HOMBRE", fr:"Homme", img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80"},
-{es:"MUJER", fr:"Femme", img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80"},
-{es:"AMIGO", fr:"Ami", img:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80"},
-{es:"AMIGA", fr:"Amie", img:"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80"},
-{es:"FAMILIA", fr:"Famille", img:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600&q=80"},
-{es:"PADRES", fr:"Parents", img:"https://img.icons8.com/color/240/family--v1.png", icon:true, backup:"1f46a"},
-{es:"HIJOS", fr:"Enfants", img:"https://img.icons8.com/color/240/children.png", icon:true, backup:"1f9d1"},
-{es:"ABUELOS", fr:"Grands-parents", img:"https://img.icons8.com/color/240/grandparents.png", icon:true, backup:"1f474"},
-{es:"NIETO", fr:"Petit-fils", img:"https://img.icons8.com/color/240/grandson.png", icon:true, backup:"1f466"},
-{es:"NIETA", fr:"Petite-fille", img:"https://img.icons8.com/color/240/granddaughter.png", icon:true, backup:"1f467"},
-{es:"SOBRINO", fr:"Neveu", img:"https://img.icons8.com/color/240/nephew.png", icon:true, backup:"1f466"},
-{es:"SOBRINA", fr:"Nièce", img:"https://img.icons8.com/color/240/niece.png", icon:true, backup:"1f467"},
-{es:"CUÑADO", fr:"Beau-frère", img:"https://img.icons8.com/color/240/brother-in-law.png", icon:true, backup:"1f468"},
-{es:"CUÑADA", fr:"Belle-sœur", img:"https://img.icons8.com/color/240/sister-in-law.png", icon:true, backup:"1f469"},
-{es:"SUEGRO", fr:"Beau-père", img:"https://img.icons8.com/color/240/father-in-law.png", icon:true, backup:"1f474"},
+const BASE="https://raw.githack.com/E-R-F12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-6-familia/";
+let idiomaJuego='es';
+function setIdioma(i){idiomaJuego=i;document.getElementById('btn-es').classList.toggle('activo',i==='es');document.getElementById('btn-fr').classList.toggle('activo',i==='fr');pintarVocab();if(window.tipoJuego) siguiente();}
+function getPalabra(o){return idiomaJuego==='fr'?o.fr:o.es;}
+function imgVocab(o){return '<img src="'+BASE+o.img+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="emoji-fallback">'+o.emoji+'</div>';}
+function imgJuego(o){return '<img class="juego-img" src="'+BASE+o.img+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="emoji-fallback-grande">'+o.emoji+'</div>';}
+const datos=[
+{es:"FAMILIA",fr:"famille",img:"familia.jpg",emoji:"👨‍👩‍👧",frase_es:"Mi familia es grande.",frase_fr:"Ma famille est grande."},
+{es:"MADRE",fr:"mère",img:"madre.jpg",emoji:"👩",frase_es:"Mi madre me quiere.",frase_fr:"Ma mère m'aime."},
+{es:"PADRE",fr:"père",img:"padre.jpg",emoji:"👨",frase_es:"Mi padre trabaja.",frase_fr:"Mon père travaille."},
+{es:"HERMANO",fr:"frère",img:"hermano.jpg",emoji:"👦",frase_es:"Mi hermano juega conmigo.",frase_fr:"Mon frère joue avec moi."},
+{es:"HERMANA",fr:"soeur",img:"hermana.jpg",emoji:"👧",frase_es:"Mi hermana es simpática.",frase_fr:"Ma soeur est sympa."},
+{es:"ABUELO",fr:"grand-père",img:"abuelo.jpg",emoji:"👴",frase_es:"Mi abuelo cuenta cuentos.",frase_fr:"Mon grand-père raconte des histoires."},
+{es:"ABUELA",fr:"grand-mère",img:"abuela.jpg",emoji:"👵",frase_es:"Mi abuela cocina rico.",frase_fr:"Ma grand-mère cuisine bien."},
+{es:"TÍO",fr:"oncle",img:"tio.jpg",emoji:"👨",frase_es:"Mi tío es divertido.",frase_fr:"Mon oncle est drôle."},
+{es:"TÍA",fr:"tante",img:"tia.jpg",emoji:"👩",frase_es:"Mi tía vive cerca.",frase_fr:"Ma tante habite près."},
+{es:"PRIMO",fr:"cousin",img:"primo.jpg",emoji:"👦",frase_es:"Mi primo es mi amigo.",frase_fr:"Mon cousin est mon ami."},
+{es:"PRIMA",fr:"cousine",img:"prima.jpg",emoji:"👧",frase_es:"Mi prima juega conmigo.",frase_fr:"Ma cousine joue avec moi."},
+{es:"HIJO",fr:"fils",img:"hijo.jpg",emoji:"👦",frase_es:"Mi hijo es bueno.",frase_fr:"Mon fils est gentil."},
+{es:"HIJA",fr:"fille",img:"hija.jpg",emoji:"👧",frase_es:"Mi hija estudia.",frase_fr:"Ma fille étudie."},
+{es:"BEBÉ",fr:"bébé",img:"bebe.jpg",emoji:"👶",frase_es:"El bebé duerme.",frase_fr:"Le bébé dort."},
+{es:"NIÑO",fr:"garçon",img:"nino.jpg",emoji:"🧒",frase_es:"El niño corre.",frase_fr:"Le garçon court."},
+{es:"NIÑA",fr:"fille",img:"nina.jpg",emoji:"👧",frase_es:"La niña canta.",frase_fr:"La fille chante."},
+{es:"AMIGO",fr:"ami",img:"amigo.jpg",emoji:"🧑‍🤝‍🧑",frase_es:"Mi amigo es genial.",frase_fr:"Mon ami est génial."},
+{es:"AMIGA",fr:"amie",img:"amiga.jpg",emoji:"👭",frase_es:"Mi amiga me ayuda.",frase_fr:"Mon amie m'aide."},
+{es:"VECINO",fr:"voisin",img:"vecino.jpg",emoji:"🏠",frase_es:"Mi vecino es amable.",frase_fr:"Mon voisin est aimable."},
+{es:"VECINA",fr:"voisine",img:"vecina.jpg",emoji:"🏠",frase_es:"Mi vecina es amable.",frase_fr:"Ma voisine est aimable."},
+{es:"MARIDO",fr:"mari",img:"marido.jpg",emoji:"🤵",frase_es:"Mi marido trabaja.",frase_fr:"Mon mari travaille."},
+{es:"MUJER",fr:"femme",img:"mujer.jpg",emoji:"👩",frase_es:"La mujer sonríe.",frase_fr:"La femme sourit."},
+{es:"HOMBRE",fr:"homme",img:"hombre.jpg",emoji:"👨",frase_es:"El hombre corre.",frase_fr:"L'homme court."},
+{es:"CUMPLEAÑOS",fr:"anniversaire",img:"cumpleanos.jpg",emoji:"🎂",frase_es:"Hoy es mi cumpleaños.",frase_fr:"Aujourd'hui c'est mon anniversaire."},
+{es:"CASA",fr:"maison",img:"casa.jpg",emoji:"🏠",frase_es:"Mi casa es bonita.",frase_fr:"Ma maison est jolie."},
+{es:"ABRAZO",fr:"câlin",img:"abrazo.jpg",emoji:"🤗",frase_es:"Te doy un abrazo.",frase_fr:"Je te fais un câlin."},
+{es:"BESO",fr:"bisou",img:"beso.jpg",emoji:"😘",frase_es:"Te doy un beso.",frase_fr:"Je te fais un bisou."},
+{es:"AMOR",fr:"amour",img:"amor.jpg",emoji:"❤️",frase_es:"Te quiero con amor.",frase_fr:"Je t'aime avec amour."},
+{es:"FELIZ",fr:"heureux",img:"feliz.jpg",emoji:"😊",frase_es:"Estoy feliz.",frase_fr:"Je suis heureux."},
+{es:"TRISTE",fr:"triste",img:"triste.jpg",emoji:"😢",frase_es:"Estoy triste.",frase_fr:"Je suis triste."}
 ];
-const grid=document.getElementById('grid');
-PALABRAS.forEach(p=>{const d=document.createElement('div');d.className='card'+(p.icon?' icon':'');const backupAttr=p.backup?`onerror="respaldo(this,'${p.backup}')"`:'';
-d.innerHTML=`<img src="${p.img}" alt="${p.es}" ${backupAttr}><h2>${p.es}</h2><div class="fr">${p.fr}</div><div class="btns"><button onclick="hablar('${p.es.toLowerCase()}','es-ES')">🔊 ES</button><button class="fr-btn" onclick="hablar('${p.fr.toLowerCase()}','fr-FR')">🔊 FR</button></div>`;grid.appendChild(d);});
-let escuchaCorrecta=null;
-function nuevaEscucha(lang){const mezcladas=[...PALABRAS].sort(()=>Math.random()-0.5).slice(0,4);escuchaCorrecta=mezcladas[0];const texto=lang==='fr-FR'?escuchaCorrecta.fr:escuchaCorrecta.es;hablar(texto.toLowerCase(),lang);const cont=document.getElementById('escucha-opciones');cont.innerHTML='';document.getElementById('escucha-resultado').textContent='';mezcladas.forEach(p=>{const b=document.createElement('button');b.innerHTML=`<img src="${p.img}" style="width:80px;height:70px;object-fit:cover;border-radius:10px;display:block;margin:0 auto 4px" onerror="respaldo(this,'${p.backup||'1f46a'}')"><span>${p.es} / ${p.fr}</span>`;b.onclick=()=>{if(p===escuchaCorrecta){document.getElementById('escucha-resultado').textContent='✅ ¡Muy bien! / Très bien !';hablar('Muy bien','es-ES');}else{document.getElementById('escucha-resultado').textContent='❌ Inténtalo otra vez / Essaie encore';}};cont.appendChild(b);});}
-let quizCorrecta=null;
-function nuevoQuiz(){const mezcladas=[...PALABRAS].sort(()=>Math.random()-0.5).slice(0,4);quizCorrecta=mezcladas[0];const img=document.getElementById('quiz-img');img.src=quizCorrecta.img;if(quizCorrecta.backup)img.onerror=()=>respaldo(img,quizCorrecta.backup);else img.onerror=null;const cont=document.getElementById('quiz-opciones');cont.innerHTML='';document.getElementById('quiz-resultado').textContent='';mezcladas.sort(()=>Math.random()-0.5).forEach(p=>{const b=document.createElement('button');b.textContent=p.es+' / '+p.fr;b.onclick=()=>{if(p===quizCorrecta){document.getElementById('quiz-resultado').textContent='✅ ¡Correcto! / Correct !';hablar(quizCorrecta.es.toLowerCase(),'es-ES');}else{document.getElementById('quiz-resultado').textContent='❌ No, es otra persona / Non, c’est une autre personne';}};cont.appendChild(b);});}
-nuevoQuiz();
-let memoriaPrimera=null, memoriaBloqueo=false, aciertos=0;
-function nuevaMemoria(){const elegidas=[...PALABRAS].sort(()=>Math.random()-0.5).slice(0,4);const parejas=[...elegidas,...elegidas].sort(()=>Math.random()-0.5);const cont=document.getElementById('memoria');cont.innerHTML='';document.getElementById('memoria-resultado').textContent='';memoriaPrimera=null;aciertos=0;parejas.forEach(p=>{const b=document.createElement('button');b.textContent='❓';b.onclick=()=>{if(memoriaBloqueo||b.classList.contains('destapada'))return;b.innerHTML=`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;border-radius:10px" onerror="respaldo(this,'${p.backup||'1f46a'}')">`;b.classList.add('destapada');if(!memoriaPrimera){memoriaPrimera={btn:b,palabra:p};}else{if(memoriaPrimera.palabra===p){b.classList.add('acertada');memoriaPrimera.btn.classList.add('acertada');aciertos++;hablar(p.es.toLowerCase(),'es-ES');if(aciertos===4)document.getElementById('memoria-resultado').textContent='🎉 ¡Has ganado! / Tu as gagné !';memoriaPrimera=null;}else{memoriaBloqueo=true;const anterior=memoriaPrimera.btn;setTimeout(()=>{b.textContent='❓';b.classList.remove('destapada');anterior.textContent='❓';anterior.classList.remove('destapada');memoriaBloqueo=false;},900);memoriaPrimera=null;}}};cont.appendChild(b);});}
-nuevaMemoria();
+function pintarVocab(){const g=document.getElementById('vocab');g.innerHTML="";datos.forEach(o=>{let d=document.createElement('div');d.className='tarjeta';d.innerHTML=imgVocab(o)+'<div class="es-box">ES: '+o.es+'</div><div class="fr-box">FR: '+o.fr+'</div><div style="font-size:12px;color:#666">'+o.frase_es+'<br><b style="color:#be185d">'+o.frase_fr+'</b></div><button class="btn-juego" onclick="hablar(\''+o.es+'\',\'es\')">🔊 ES</button> <button class="btn-juego" onclick="hablar(\''+o.fr+'\',\'fr\')">🔊 FR</button>';g.appendChild(d);});}
+pintarVocab();
+let actual=null;
+function aleatorio(a){return a[Math.floor(Math.random()*a.length)];}
+function hablar(t,lang){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=(lang==='fr'?'fr-FR':'es-ES');u.rate=0.9;speechSynthesis.speak(u);}
+function iniciarJuego(t){window.tipoJuego=t;document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('activo'));document.getElementById('b'+t).classList.add('activo');siguiente();}
+function siguiente(){actual=aleatorio(datos);let d=document.getElementById('juego');let pal=getPalabra(actual);if(window.tipoJuego==1){let ops=[actual];while(ops.length<4){let o=aleatorio(datos);if(!ops.includes(o))ops.push(o);}ops=ops.sort(()=>Math.random()-0.5);d.innerHTML=imgJuego(actual)+'<p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><div class="opciones">'+ops.map(o=>'<button onclick="comprobar(\''+getPalabra(o)+'\')">'+getPalabra(o)+'<br><small>'+(idiomaJuego==='fr'?o.es:o.fr)+'</small></button>').join('')+'</div><p><button class="btn-juego" onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')">🔊 Escuchar</button> <button class="btn-juego" onclick="siguiente()">Siguiente ➡️</button></p>';}else if(window.tipoJuego==2){d.innerHTML=imgJuego(actual)+'<p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><p><input id="inputRespuesta" placeholder="Escribe" onkeydown="if(event.key===\'Enter\') comprobarTexto()"></p><button class="btn-juego" onclick="comprobarTexto()">Comprobar</button> <button class="btn-juego" onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')">🔊</button><p style="color:#666;font-size:13px">Pista: '+pal.charAt(0)+'... ('+pal.length+' letras)</p>';}else if(window.tipoJuego==3){let ops=[actual];while(ops.length<4){let o=aleatorio(datos);if(!ops.includes(o))ops.push(o);}ops=ops.sort(()=>Math.random()-0.5);d.innerHTML='<h2>🔊 Escucha</h2><button onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')" style="font-size:30px;padding:20px;">🔊 Reproducir</button><div class="opciones" style="margin-top:20px;">'+ops.map(o=>'<button onclick="comprobar(\''+getPalabra(o)+'\')">'+getPalabra(o)+'</button>').join('')+'</div><p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p>';setTimeout(()=>hablar(pal,idiomaJuego),500);}else{d.innerHTML=imgJuego(actual)+'<p id="palMem" style="display:none;font-size:28px;font-weight:bold;"><span class="es-box">ES: '+actual.es+'</span><span class="fr-box">FR: '+actual.fr+'</span></p><p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><button class="btn-juego" onclick="document.getElementById(\'palMem\').style.display=\'block\'">Mostrar palabra</button><br><br><button class="btn-juego" onclick="siguiente()">Siguiente ➡️</button>';}}
+function comprobar(r){let pal=getPalabra(actual);if(r.toLowerCase().trim()===pal.toLowerCase().trim()){alert('¡Correcto! ✅ '+pal);siguiente();}else{alert('Era: '+pal);}}
+function comprobarTexto(){comprobar(document.getElementById('inputRespuesta').value);}
 </script>
 </body>
 </html>
