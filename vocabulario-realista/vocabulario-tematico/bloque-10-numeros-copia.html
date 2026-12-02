@@ -3,184 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Caveat:wght@700&display=swap" rel="stylesheet">
-<title>Bloque 10 - Los Números / Bloc 10 - Les Nombres</title>
+<title>Bloque 10 - Números / Bloc 10 - Nombres</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}body{background:#fdf2f8;padding-bottom:40px}
-h1{text-align:center;color:#9d174d;margin:14px 0 4px;font-size:22px}.sub{text-align:center;font-weight:bold;color:#333;margin-bottom:10px}
-.barra{background:#9d174d;color:white;font-weight:900;padding:10px 14px;border-radius:8px;margin:14px 1% 8px;font-size:15px}.barra.sub{font-size:13px;background:#fce7f3;color:#9d174d}.barra.grupo{font-size:12px;background:#fbcfe8;color:#9d174d;margin:10px 1% 6px;border-left:4px solid #db2777}
-.barra.decena{font-size:11px;background:#fff;color:#9d174d;margin:6px 1% 4px;border:1px dashed #f9a8d4;padding:6px 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:0 1% 10px}
-.grid.decena{grid-template-columns:repeat(10,1fr)}
-@media(max-width:1200px){.grid.decena{grid-template-columns:repeat(5,1fr)}}
-.tarjeta{background:white;border-radius:12px;padding:8px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.06);min-height:190px;position:relative;border:2px solid #fbcfe8}
-.num-img{width:100%;height:56px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;color:#9d174d;background:#fdf2f8;border-radius:10px;margin-bottom:5px}
-.tarjeta .es{background:#e0f2fe;font-weight:900;font-size:12px;padding:4px;border-radius:6px;text-transform:uppercase;min-height:28px}
-.tarjeta .fr{background:#fef9c3 !important;font-weight:900 !important;font-size:13px !important;color:#000 !important;padding:5px;border-radius:6px;margin:4px 0;display:block !important}
-.sep{font-family:'Dancing Script','Caveat',cursive;font-size:17px;color:#1e3a8a;font-weight:700;line-height:18px}
-.sep-fr{font-family:'Dancing Script','Caveat',cursive;font-size:17px;color:#9d174d;font-weight:700;line-height:18px}
-.def{font-size:10px;color:#fff;background:#9d174d;padding:3px 5px;border-radius:6px;margin-top:4px;font-weight:800}.audio{position:absolute;top:4px;right:4px;background:#ffcc00;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:10px}
-.juego{background:white;margin:18px 1%;padding:16px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.08)}.juego h3{color:#9d174d;margin-bottom:12px}.opciones{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.opcion{border:2px solid #e2e8f0;border-radius:12px;padding:10px;cursor:pointer;background:#f8fafc;text-align:center;font-weight:800}.opcion.correcta{border-color:#22c55e;background:#dcfce7}.opcion.error{border-color:#ef4444;background:#fee2e2}.btn-juego{background:#9d174d;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin-top:12px}.btn-juego.activo{background:#111827}
+body{font-family:sans-serif;background:#fffbeb;margin:0;padding:20px;text-align:center}
+h1{color:#d97706}.sub{font-weight:bold}
+.menu button{margin:5px;padding:12px 20px;font-size:16px;border-radius:12px;border:0;background:#d97706;color:white;cursor:pointer}
+.menu button.activo{background:#111827}
+.card{background:white;border-radius:16px;padding:20px;margin:20px auto;max-width:700px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+img.juego-img{max-width:100%;max-height:320px;border-radius:12px}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.opciones button{padding:14px;font-size:18px;border-radius:10px;border:2px solid #d97706;background:white;cursor:pointer}
+.opciones button small{color:#666;font-size:12px}
+#inputRespuesta{padding:12px;font-size:20px;width:80%;border-radius:8px;border:2px solid #d97706;text-align:center}
+.frase{font-style:italic;color:#555;margin-top:10px}.frase-fr{font-style:italic;color:#d97706;margin-top:4px;font-weight:bold}
+.es-box{background:#e0f2fe;font-weight:900;padding:6px;border-radius:8px;margin:6px 0}
+.fr-box{background:#fef9c3 !important;font-weight:900 !important;font-size:18px !important;color:#000 !important;padding:6px;border-radius:8px;margin:6px 0;display:block !important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:1000px;margin:0 auto}
+.tarjeta{background:#fff;border-radius:14px;padding:10px;border:2px solid #fde68a;text-align:center}
+.tarjeta img{width:100%;height:100px;object-fit:contain}
+.btn-juego{background:#d97706;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin:4px}
+.btn-juego.activo{background:#111827}
+.emoji-fallback{display:none;font-size:80px;padding:10px}.emoji-fallback-grande{display:none;font-size:100px;padding:10px}
 </style>
 </head>
 <body>
-<h1>🔢 BLOQUE 10 - LOS NÚMEROS / BLOC 10 - LES NOMBRES</h1>
-<p class="sub">146 números - Español y Francés - Con letra ligada</p>
-<div style="text-align:center"><button class="btn-juego activo" id="btn-es" onclick="setIdioma('es')">Español</button> <button class="btn-juego" id="btn-fr" onclick="setIdioma('fr')">Français</button></div>
-
-<div class="barra">10. BLOQUE 10 - LOS NÚMEROS / BLOC 10 - LES NOMBRES - 146 números</div>
-<div class="barra sub">A) 0 al 100 / 0 à 100</div>
-<div class="barra grupo">🔢 A1) 0 al 20 / 0 à 20</div><div class="grid" id="grid0_20"></div>
-<div class="barra grupo">🔢 A2) 21 al 100 - Por decenas / 21 à 100 - Par dizaines</div>
-<div class="barra decena">📍 21 al 30 / 21 à 30</div><div class="grid decena" id="grid21_30"></div>
-<div class="barra decena">📍 31 al 40 / 31 à 40</div><div class="grid decena" id="grid31_40"></div>
-<div class="barra decena">📍 41 al 50 / 41 à 50</div><div class="grid decena" id="grid41_50"></div>
-<div class="barra decena">📍 51 al 60 / 51 à 60</div><div class="grid decena" id="grid51_60"></div>
-<div class="barra decena">📍 61 al 70 / 61 à 70</div><div class="grid decena" id="grid61_70"></div>
-<div class="barra decena">📍 71 al 80 / 71 à 80</div><div class="grid decena" id="grid71_80"></div>
-<div class="barra decena">📍 81 al 90 / 81 à 90</div><div class="grid decena" id="grid81_90"></div>
-<div class="barra decena">📍 91 al 100 / 91 à 100</div><div class="grid decena" id="grid91_100"></div>
-<div class="barra sub">B) Grandes números / Grands nombres</div>
-<div class="barra grupo">💯 B1) 100 - 900 / 100 - 900</div><div class="grid" id="gridCent"></div>
-<div class="barra grupo">💰 B2) 1.000 - 9.000 / 1.000 - 9.000</div><div class="grid" id="gridMil"></div>
-<div class="barra grupo">🏦 B3) 10.000 - 90.000 / 10.000 - 90.000</div><div class="grid" id="grid10Mil"></div>
-<div class="barra grupo">🏛️ B4) 100.000 - 900.000 / 100.000 - 900.000</div><div class="grid" id="grid100Mil"></div>
-<div class="barra grupo">🌍 B5) 1.000.000 - 9.000.000 / 1.000.000 - 9.000.000</div><div class="grid" id="gridMillon"></div>
-
-<div class="juego"><h3>🎮 JUEGO 1: Escucha la PALABRA y elige el NÚMERO / Écoute le MOT et choisis le NOMBRE</h3><div id="pregunta1" style="font-size:22px;font-weight:900;color:#9d174d;text-align:center;margin-bottom:10px"></div><div class="opciones" id="opciones1"></div><div style="text-align:center"><button class="btn-juego" onclick="nuevoJuego1()">Siguiente / Suivant ▶️</button> <span id="puntos1"></span></div></div>
-<div class="juego"><h3>🎮 JUEGO 2: Ves el NÚMERO, elige la PALABRA / Tu vois le NOMBRE, choisis le MOT</h3><div id="pregunta2" style="text-align:center"></div><div class="opciones" id="opciones2"></div><div style="text-align:center"><button class="btn-juego" onclick="nuevoJuego2()">Siguiente / Suivant ▶️</button> <span id="puntos2"></span></div></div>
-
+<h1>🔢 BLOQUE 10 - NÚMEROS / BLOC 10 - NOMBRES</h1>
+<p class="sub">30 palabras - Español y Francés</p>
+<div><button class="btn-juego activo" id="btn-es" onclick="setIdioma('es')">Español</button> <button class="btn-juego" id="btn-fr" onclick="setIdioma('fr')">Français</button></div>
+<h2 style="color:#d97706">👀 Vocabulario / Vocabulaire</h2>
+<div class="grid" id="vocab"></div>
+<div class="menu">
+<button id="b1" onclick="iniciarJuego(1)">1️⃣ Imagen → Palabra</button>
+<button id="b2" onclick="iniciarJuego(2)">2️⃣ Escribe</button>
+<button id="b3" onclick="iniciarJuego(3)">3️⃣ Escucha 🔊</button>
+<button id="b4" onclick="iniciarJuego(4)">4️⃣ Memoria 🧠</button>
+</div>
+<div id="juego" class="card"><p>Elige un juego / Choisis un jeu</p></div>
 <script>
+const BASE="https://raw.githack.com/E-R-F12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-10-numeros/";
 let idiomaJuego='es';
-function setIdioma(i){idiomaJuego=i;document.getElementById('btn-es').classList.toggle('activo',i==='es');document.getElementById('btn-fr').classList.toggle('activo',i==='fr');nuevoJuego1();nuevoJuego2();}
-function hablar(t,lang){
-  speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=(lang==='fr'?'fr-FR':'es-ES');u.rate=0.85;speechSynthesis.speak(u);
-}
-function getTexto(n){return idiomaJuego==='fr'?nombreEnFrances(n):numeroALetras(n);}
-
-// --- ESPAÑOL (igual que tu original) ---
-function numeroALetras(n){
-  if(n===0) return "cero";
-  const unidades=["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve"];
-  const especiales=["diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
-  const decenas=["","diez","veinte","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"];
-  const centenasL=["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
-  function menor1000(num){
-    if(num===0) return "";
-    if(num===100) return "cien";
-    if(num<10) return unidades[num];
-    if(num>=10 && num<30) return especiales[num-10];
-    if(num<100){let d=Math.floor(num/10), u=num%10;if(u===0) return decenas[d];return decenas[d]+" y "+unidades[u];}
-    let c=Math.floor(num/100), resto=num%100;let txt=centenasL[c];if(resto===0) return txt;return txt+" "+menor1000(resto);
-  }
-  if(n<1000) return menor1000(n);
-  if(n<1000000){let miles=Math.floor(n/1000), resto=n%1000;let txtMiles=miles===1?"mil":menor1000(miles)+" mil";if(resto===0) return txtMiles;return txtMiles+" "+menor1000(resto);}
-  if(n<10000000){let millones=Math.floor(n/1000000), resto=n%1000000;let txtMill=millones===1?"un millón":menor1000(millones)+" millones";if(resto===0) return txtMill;return txtMill+" "+numeroALetras(resto);}
-  return n.toString();
-}
-
-// --- FRANCÉS ---
-function nombreEnFrances(n){
-  const u=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize"];
-  const diz=["","dix","vingt","trente","quarante","cinquante","soixante"];
-  function moins100(num){
-    if(num<17) return u[num];
-    if(num<20) return "dix-"+u[num-10];
-    if(num<70){
-      let d=Math.floor(num/10), r=num%10;
-      if(r===0) return diz[d];
-      if(r===1) return diz[d]+"-et-un";
-      return diz[d]+"-"+u[r];
-    }
-    if(num<80){
-      if(num===71) return "soixante-et-onze";
-      return "soixante-"+moins100(num-60);
-    }
-    if(num===80) return "quatre-vingts";
-    return "quatre-vingt-"+moins100(num-80);
-  }
-  function moins1000(num){
-    if(num===0) return "";
-    if(num<100) return moins100(num);
-    if(num===100) return "cent";
-    let c=Math.floor(num/100), r=num%100;
-    let txtCent = c===1 ? "cent" : u[c]+" cent";
-    if(r===0 && c>1) txtCent += "s";
-    if(r===0) return txtCent;
-    return txtCent+" "+moins100(r);
-  }
-  if(n<1000) return moins1000(n);
-  if(n<1000000){
-    let m=Math.floor(n/1000), r=n%1000;
-    let txt = m===1 ? "mille" : moins1000(m)+" mille";
-    if(r===0) return txt;
-    return txt+" "+moins1000(r);
-  }
-  let mi=Math.floor(n/1000000), r=n%1000000;
-  let txtM = mi===1 ? "un million" : moins1000(mi)+" millions";
-  if(r===0) return txtM;
-  return txtM+" "+nombreEnFrances(r);
-}
-
-const numeros=[]; for(let i=0;i<=100;i++) numeros.push(i);
-const centenas=[100,200,300,400,500,600,700,800,900];
-const millares=[1000,2000,3000,4000,5000,6000,7000,8000,9000];
-const dMillares=[10000,20000,30000,40000,50000,60000,70000,80000,90000];
-const cMillares=[100000,200000,300000,400000,500000,600000,700000,800000,900000];
-const millones=[1000000,2000000,3000000,4000000,5000000,6000000,7000000,8000000,9000000];
-const todas=[...numeros,...centenas,...millares,...dMillares,...cMillares,...millones];
-
-function crearTarjetas(lista,id){
- const g=document.getElementById(id);
- lista.forEach(n=>{
-  let es=numeroALetras(n);
-  let fr=nombreEnFrances(n);
-  let d=document.createElement("div");d.className="tarjeta";
-  d.innerHTML=`<button class="audio" onclick="hablar('${es}','es')">🔊</button>
-  <div class="num-img">${n.toLocaleString('es-ES')}</div>
-  <div class="es">ES: ${es.toUpperCase()}</div>
-  <div class="fr">FR: ${fr}</div>
-  <div class="sep">${es}</div>
-  <div class="sep-fr">${fr}</div>
-  <div class="def">${n.toLocaleString('es-ES')} - <button onclick="hablar('${fr}','fr')" style="background:#fff;color:#9d174d;border:none;border-radius:10px;padding:2px 8px;font-weight:900;cursor:pointer">🔊 FR</button></div>`;
-  g.appendChild(d);
- });
-}
-crearTarjetas(numeros.slice(0,21),"grid0_20");
-crearTarjetas(numeros.slice(21,31),"grid21_30");
-crearTarjetas(numeros.slice(31,41),"grid31_40");
-crearTarjetas(numeros.slice(41,51),"grid41_50");
-crearTarjetas(numeros.slice(51,61),"grid51_60");
-crearTarjetas(numeros.slice(61,71),"grid61_70");
-crearTarjetas(numeros.slice(71,81),"grid71_80");
-crearTarjetas(numeros.slice(81,91),"grid81_90");
-crearTarjetas(numeros.slice(91,101),"grid91_100");
-crearTarjetas(centenas,"gridCent");
-crearTarjetas(millares,"gridMil");
-crearTarjetas(dMillares,"grid10Mil");
-crearTarjetas(cMillares,"grid100Mil");
-crearTarjetas(millones,"gridMillon");
-
-let puntos1=0,c1=null;
-function nuevoJuego1(){
- document.getElementById("opciones1").innerHTML="";
- let e=todas[Math.floor(Math.random()*todas.length)];c1=e;
- let pal=getTexto(e);
- document.getElementById("pregunta1").innerText=(idiomaJuego==='fr'?'Où est "'+pal+'"?':'¿Dónde está "'+pal+'"?');
- hablar(pal, idiomaJuego);
- let ops=[e];while(ops.length<4){let r=todas[Math.floor(Math.random()*todas.length)];if(!ops.includes(r))ops.push(r);}ops.sort(()=>0.5-Math.random()).forEach(o=>{
-  let div=document.createElement("div");div.className="opcion";div.innerHTML=`<div style="font-size:22px">${o.toLocaleString('es-ES')}</div><div style="font-size:11px;font-family:'Dancing Script',cursive">${getTexto(o)}</div>`;div.onclick=()=>{if(o===c1){div.classList.add("correcta");puntos1++;}else{div.classList.add("error");}document.getElementById("puntos1").innerText="⭐ "+puntos1;};document.getElementById("opciones1").appendChild(div);
- });
-}
-let puntos2=0,c2=null;
-function nuevoJuego2(){
- document.getElementById("opciones2").innerHTML="";
- let e=todas[Math.floor(Math.random()*todas.length)];c2=e;
- document.getElementById("pregunta2").innerHTML=`<div style="font-size:44px;font-weight:900;color:#9d174d;background:white;padding:14px;border-radius:16px;display:inline-block;min-width:160px">${e.toLocaleString('es-ES')}</div>`;
- let ops=[e];while(ops.length<4){let r=todas[Math.floor(Math.random()*todas.length)];if(!ops.includes(r))ops.push(r);}ops.sort(()=>0.5-Math.random()).forEach(o=>{
-  let pal=getTexto(o);
-  let div=document.createElement("div");div.className="opcion";div.innerHTML=`<div style="font-family:'Dancing Script',cursive;font-size:18px">${pal}</div><div style="font-size:11px">${pal.toUpperCase()}</div>`;div.onclick=()=>{if(o===c2){div.classList.add("correcta");puntos2++;}else{div.classList.add("error");}document.getElementById("puntos2").innerText="⭐ "+puntos2;};document.getElementById("opciones2").appendChild(div);
- });
-}
-nuevoJuego1();nuevoJuego2();
-</script></body></html>
+function setIdioma(i){idiomaJuego=i;document.getElementById('btn-es').classList.toggle('activo',i==='es');document.getElementById('btn-fr').classList.toggle('activo',i==='fr');pintarVocab();if(window.tipoJuego) siguiente();}
+function getPalabra(o){return idiomaJuego==='fr'?o.fr:o.es;}
+function imgVocab(o){return '<img src="'+BASE+o.img+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="emoji-fallback">'+o.emoji+'</div>';}
+function imgJuego(o){return '<img class="juego-img" src="'+BASE+o.img+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="emoji-fallback-grande">'+o.emoji+'</div>';}
+const datos=[
+{es:"CERO - 0",fr:"zéro",img:"0.jpg",emoji:"0️⃣",frase_es:"Tengo cero euros.",frase_fr:"J'ai zéro euro."},
+{es:"UNO - 1",fr:"un",img:"1.jpg",emoji:"1️⃣",frase_es:"Tengo un lápiz.",frase_fr:"J'ai un crayon."},
+{es:"DOS - 2",fr:"deux",img:"2.jpg",emoji:"2️⃣",frase_es:"Tengo dos manos.",frase_fr:"J'ai deux mains."},
+{es:"TRES - 3",fr:"trois",img:"3.jpg",emoji:"3️⃣",frase_es:"Tengo tres libros.",frase_fr:"J'ai trois livres."},
+{es:"CUATRO - 4",fr:"quatre",img:"4.jpg",emoji:"4️⃣",frase_es:"Tengo cuatro amigos.",frase_fr:"J'ai quatre amis."},
+{es:"CINCO - 5",fr:"cinq",img:"5.jpg",emoji:"5️⃣",frase_es:"Tengo cinco dedos.",frase_fr:"J'ai cinq doigts."},
+{es:"SEIS - 6",fr:"six",img:"6.jpg",emoji:"6️⃣",frase_es:"Tengo seis años.",frase_fr:"J'ai six ans."},
+{es:"SIETE - 7",fr:"sept",img:"7.jpg",emoji:"7️⃣",frase_es:"Tengo siete años.",frase_fr:"J'ai sept ans."},
+{es:"OCHO - 8",fr:"huit",img:"8.jpg",emoji:"8️⃣",frase_es:"Tengo ocho años.",frase_fr:"J'ai huit ans."},
+{es:"NUEVE - 9",fr:"neuf",img:"9.jpg",emoji:"9️⃣",frase_es:"Tengo nueve años.",frase_fr:"J'ai neuf ans."},
+{es:"DIEZ - 10",fr:"dix",img:"10.jpg",emoji:"🔟",frase_es:"Tengo diez dedos.",frase_fr:"J'ai dix doigts."},
+{es:"ONCE - 11",fr:"onze",img:"11.jpg",emoji:"1️⃣1️⃣",frase_es:"Tengo once años.",frase_fr:"J'ai onze ans."},
+{es:"DOCE - 12",fr:"douze",img:"12.jpg",emoji:"1️⃣2️⃣",frase_es:"Tengo doce años.",frase_fr:"J'ai douze ans."},
+{es:"TRECE - 13",fr:"treize",img:"13.jpg",emoji:"1️⃣3️⃣",frase_es:"Tengo trece años.",frase_fr:"J'ai treize ans."},
+{es:"CATORCE - 14",fr:"quatorze",img:"14.jpg",emoji:"1️⃣4️⃣",frase_es:"Tengo catorce años.",frase_fr:"J'ai quatorze ans."},
+{es:"QUINCE - 15",fr:"quinze",img:"15.jpg",emoji:"1️⃣5️⃣",frase_es:"Tengo quince años.",frase_fr:"J'ai quinze ans."},
+{es:"DIECISÉIS - 16",fr:"seize",img:"16.jpg",emoji:"1️⃣6️⃣",frase_es:"Tengo dieciséis años.",frase_fr:"J'ai seize ans."},
+{es:"DIECISIETE - 17",fr:"dix-sept",img:"17.jpg",emoji:"1️⃣7️⃣",frase_es:"Tengo diecisiete años.",frase_fr:"J'ai dix-sept ans."},
+{es:"DIECIOCHO - 18",fr:"dix-huit",img:"18.jpg",emoji:"1️⃣8️⃣",frase_es:"Tengo dieciocho años.",frase_fr:"J'ai dix-huit ans."},
+{es:"DIECINUEVE - 19",fr:"dix-neuf",img:"19.jpg",emoji:"1️⃣9️⃣",frase_es:"Tengo diecinueve años.",frase_fr:"J'ai dix-neuf ans."},
+{es:"VEINTE - 20",fr:"vingt",img:"20.jpg",emoji:"2️⃣0️⃣",frase_es:"Tengo veinte euros.",frase_fr:"J'ai vingt euros."},
+{es:"TREINTA - 30",fr:"trente",img:"30.jpg",emoji:"3️⃣0️⃣",frase_es:"Tengo treinta euros.",frase_fr:"J'ai trente euros."},
+{es:"CUARENTA - 40",fr:"quarante",img:"40.jpg",emoji:"4️⃣0️⃣",frase_es:"Tengo cuarenta euros.",frase_fr:"J'ai quarante euros."},
+{es:"CINCUENTA - 50",fr:"cinquante",img:"50.jpg",emoji:"5️⃣0️⃣",frase_es:"Tengo cincuenta euros.",frase_fr:"J'ai cinquante euros."},
+{es:"SESENTA - 60",fr:"soixante",img:"60.jpg",emoji:"6️⃣0️⃣",frase_es:"Tengo sesenta euros.",frase_fr:"J'ai soixante euros."},
+{es:"SETENTA - 70",fr:"soixante-dix",img:"70.jpg",emoji:"7️⃣0️⃣",frase_es:"Tengo setenta euros.",frase_fr:"J'ai soixante-dix euros."},
+{es:"OCHENTA - 80",fr:"quatre-vingts",img:"80.jpg",emoji:"8️⃣0️⃣",frase_es:"Tengo ochenta euros.",frase_fr:"J'ai quatre-vingts euros."},
+{es:"NOVENTA - 90",fr:"quatre-vingt-dix",img:"90.jpg",emoji:"9️⃣0️⃣",frase_es:"Tengo noventa euros.",frase_fr:"J'ai quatre-vingt-dix euros."},
+{es:"CIEN - 100",fr:"cent",img:"100.jpg",emoji:"💯",frase_es:"Tengo cien euros.",frase_fr:"J'ai cent euros."},
+{es:"MIL - 1000",fr:"mille",img:"1000.jpg",emoji:"🔢",frase_es:"Tengo mil euros.",frase_fr:"J'ai mille euros."}
+];
+function pintarVocab(){const g=document.getElementById('vocab');g.innerHTML="";datos.forEach(o=>{let d=document.createElement('div');d.className='tarjeta';d.innerHTML=imgVocab(o)+'<div class="es-box">ES: '+o.es+'</div><div class="fr-box">FR: '+o.fr+'</div><div style="font-size:12px;color:#666">'+o.frase_es+'<br><b style="color:#d97706">'+o.frase_fr+'</b></div><button class="btn-juego" onclick="hablar(\''+o.es+'\',\'es\')">🔊 ES</button> <button class="btn-juego" onclick="hablar(\''+o.fr+'\',\'fr\')">🔊 FR</button>';g.appendChild(d);});}
+pintarVocab();
+let actual=null;
+function aleatorio(a){return a[Math.floor(Math.random()*a.length)];}
+function hablar(t,lang){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=(lang==='fr'?'fr-FR':'es-ES');u.rate=0.9;speechSynthesis.speak(u);}
+function iniciarJuego(t){window.tipoJuego=t;document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('activo'));document.getElementById('b'+t).classList.add('activo');siguiente();}
+function siguiente(){actual=aleatorio(datos);let d=document.getElementById('juego');let pal=getPalabra(actual);if(window.tipoJuego==1){let ops=[actual];while(ops.length<4){let o=aleatorio(datos);if(!ops.includes(o))ops.push(o);}ops=ops.sort(()=>Math.random()-0.5);d.innerHTML=imgJuego(actual)+'<p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><div class="opciones">'+ops.map(o=>'<button onclick="comprobar(\''+getPalabra(o)+'\')">'+getPalabra(o)+'<br><small>'+(idiomaJuego==='fr'?o.es:o.fr)+'</small></button>').join('')+'</div><p><button class="btn-juego" onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')">🔊 Escuchar</button> <button class="btn-juego" onclick="siguiente()">Siguiente ➡️</button></p>';}else if(window.tipoJuego==2){d.innerHTML=imgJuego(actual)+'<p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><p><input id="inputRespuesta" placeholder="Escribe" onkeydown="if(event.key===\'Enter\') comprobarTexto()"></p><button class="btn-juego" onclick="comprobarTexto()">Comprobar</button> <button class="btn-juego" onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')">🔊</button><p style="color:#666;font-size:13px">Pista: '+pal.charAt(0)+'... ('+pal.length+' letras)</p>';}else if(window.tipoJuego==3){let ops=[actual];while(ops.length<4){let o=aleatorio(datos);if(!ops.includes(o))ops.push(o);}ops=ops.sort(()=>Math.random()-0.5);d.innerHTML='<h2>🔊 Escucha</h2><button onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')" style="font-size:30px;padding:20px;">🔊 Reproducir</button><div class="opciones" style="margin-top:20px;">'+ops.map(o=>'<button onclick="comprobar(\''+getPalabra(o)+'\')">'+getPalabra(o)+'</button>').join('')+'</div><p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p>';setTimeout(()=>hablar(pal,idiomaJuego),500);}else{d.innerHTML=imgJuego(actual)+'<p id="palMem" style="display:none;font-size:28px;font-weight:bold;"><span class="es-box">ES: '+actual.es+'</span><span class="fr-box">FR: '+actual.fr+'</span></p><p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><button class="btn-juego" onclick="document.getElementById(\'palMem\').style.display=\'block\'">Mostrar palabra</button><br><br><button class="btn-juego" onclick="siguiente()">Siguiente ➡️</button>';}}
+function comprobar(r){let pal=getPalabra(actual);if(r.toLowerCase().trim()===pal.toLowerCase().trim()){alert('¡Correcto! ✅ '+pal);siguiente();}else{alert('Era: '+pal);}}
+function comprobarTexto(){comprobar(document.getElementById('inputRespuesta').value);}
+</script>
+</body>
+</html>
