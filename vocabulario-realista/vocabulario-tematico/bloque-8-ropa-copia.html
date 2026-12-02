@@ -1,92 +1,34 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bloque 8 - Ropa / Bloc 8 - Vêtements</title>
-<style>
-body{font-family:sans-serif;background:#eff6ff;margin:0;padding:20px;text-align:center}
-h1{color:#1d4ed8}.sub{font-weight:bold}
-.menu button{margin:5px;padding:12px 20px;font-size:16px;border-radius:12px;border:0;background:#1d4ed8;color:white;cursor:pointer}
-.menu button.activo{background:#111827}
-.card{background:white;border-radius:16px;padding:20px;margin:20px auto;max-width:700px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
-img.juego-img{max-width:100%;max-height:320px;border-radius:12px}
-.opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.opciones button{padding:14px;font-size:18px;border-radius:10px;border:2px solid #1d4ed8;background:white;cursor:pointer}
-.opciones button small{color:#666;font-size:12px}
-#inputRespuesta{padding:12px;font-size:20px;width:80%;border-radius:8px;border:2px solid #1d4ed8;text-align:center}
-.frase{font-style:italic;color:#555;margin-top:10px}.frase-fr{font-style:italic;color:#1d4ed8;margin-top:4px;font-weight:bold}
-.es-box{background:#e0f2fe;font-weight:900;padding:6px;border-radius:8px;margin:6px 0}
-.fr-box{background:#fef9c3 !important;font-weight:900 !important;font-size:18px !important;color:#000 !important;padding:6px;border-radius:8px;margin:6px 0;display:block !important}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:1000px;margin:0 auto}
-.tarjeta{background:#fff;border-radius:14px;padding:10px;border:2px solid #bfdbfe;text-align:center}
-.tarjeta img{width:100%;height:100px;object-fit:contain}
-.btn-juego{background:#1d4ed8;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin:4px}
-.btn-juego.activo{background:#111827}
-.emoji-fallback{display:none;font-size:80px;padding:10px}.emoji-fallback-grande{display:none;font-size:100px;padding:10px}
-</style>
-</head>
-<body>
-<h1>👕 BLOQUE 8 - ROPA / BLOC 8 - VÊTEMENTS</h1>
-<p class="sub">30 palabras - Español y Francés</p>
-<div><button class="btn-juego activo" id="btn-es" onclick="setIdioma('es')">Español</button> <button class="btn-juego" id="btn-fr" onclick="setIdioma('fr')">Français</button></div>
-<h2 style="color:#1d4ed8">👀 Vocabulario / Vocabulaire</h2>
-<div class="grid" id="vocab"></div>
-<div class="menu">
-<button id="b1" onclick="iniciarJuego(1)">1️⃣ Imagen → Palabra</button>
-<button id="b2" onclick="iniciarJuego(2)">2️⃣ Escribe</button>
-<button id="b3" onclick="iniciarJuego(3)">3️⃣ Escucha 🔊</button>
-<button id="b4" onclick="iniciarJuego(4)">4️⃣ Memoria 🧠</button>
-</div>
-<div id="juego" class="card"><p>Elige un juego / Choisis un jeu</p></div>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloque 8 - Ropa</title>
+<style>body{font-family:Arial,sans-serif;background:#fef9e7;margin:0;padding:16px}h1{text-align:center}h2{text-align:center;color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.card{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px #0002}.card img{width:100%;height:130px;object-fit:cover;border-radius:10px}.emoji{font-size:70px}.es{font-weight:bold;font-size:18px}.fr{color:#555}button{margin:4px;padding:8px 10px;border:0;border-radius:20px;background:#f1c40f;cursor:pointer}a{display:block;text-align:center;margin-top:20px}</style></head>
+<body><h1>BLOQUE 8 - ROPA / BLOC 8 - VÊTEMENTS</h1><h2>ES + FR + 🔊</h2><div class="grid" id="g"></div><a href="https://e-r-f12.github.io/LEO-Y-APRENDO/">⬅ Volver</a>
 <script>
 const BASE="https://e-r-f12.github.io/LEO-Y-APRENDO/vocabulario-realista/imagenes/bloque-8-ropa/";
-let idiomaJuego='es';
-function setIdioma(i){idiomaJuego=i;document.getElementById('btn-es').classList.toggle('activo',i==='es');document.getElementById('btn-fr').classList.toggle('activo',i==='fr');pintarVocab();if(window.tipoJuego) siguiente();}
-function getPalabra(o){return idiomaJuego==='fr'?o.fr:o.es;}
-function imgVocab(o){return '<img src="'+BASE+o.img+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="emoji-fallback">'+o.emoji+'</div>';}
-function imgJuego(o){return '<img class="juego-img" src="'+BASE+o.img+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><div class="emoji-fallback-grande">'+o.emoji+'</div>';}
-const datos=[
-{es:"CAMISETA",fr:"t-shirt",img:"camiseta.jpg",emoji:"👕",frase_es:"Llevo una camiseta roja.",frase_fr:"Je porte un t-shirt rouge."},
-{es:"CAMISA",fr:"chemise",img:"camisa.jpg",emoji:"👔",frase_es:"Llevo una camisa blanca.",frase_fr:"Je porte une chemise blanche."},
-{es:"PANTALÓN",fr:"pantalon",img:"pantalon.jpg",emoji:"👖",frase_es:"Llevo un pantalón azul.",frase_fr:"Je porte un pantalon bleu."},
-{es:"VESTIDO",fr:"robe",img:"vestido.jpg",emoji:"👗",frase_es:"Llevo un vestido bonito.",frase_fr:"Je porte une jolie robe."},
-{es:"FALDA",fr:"jupe",img:"falda.jpg",emoji:"👗",frase_es:"Llevo una falda.",frase_fr:"Je porte une jupe."},
-{es:"CHAQUETA",fr:"veste",img:"chaqueta.jpg",emoji:"🧥",frase_es:"Llevo una chaqueta.",frase_fr:"Je porte une veste."},
-{es:"ABRIGO",fr:"manteau",img:"abrigo.jpg",emoji:"🧥",frase_es:"Llevo un abrigo de invierno.",frase_fr:"Je porte un manteau d'hiver."},
-{es:"JERSEY",fr:"pull",img:"jersey.jpg",emoji:"� sweater",frase_es:"Llevo un jersey.",frase_fr:"Je porte un pull."},
-{es:"ZAPATOS",fr:"chaussures",img:"zapatos.jpg",emoji:"👟",frase_es:"Llevo zapatos nuevos.",frase_fr:"Je porte des chaussures neuves."},
-{es:"ZAPATILLAS",fr:"baskets",img:"zapatillas.jpg",emoji:"👟",frase_es:"Llevo zapatillas de deporte.",frase_fr:"Je porte des baskets."},
-{es:"BOTAS",fr:"bottes",img:"botas.jpg",emoji:"🥾",frase_es:"Llevo botas.",frase_fr:"Je porte des bottes."},
-{es:"SANDALIAS",fr:"sandales",img:"sandalias.jpg",emoji:"🩴",frase_es:"Llevo sandalias.",frase_fr:"Je porte des sandales."},
-{es:"CALCETINES",fr:"chaussettes",img:"calcetines.jpg",emoji:"🧦",frase_es:"Llevo calcetines blancos.",frase_fr:"Je porte des chaussettes blanches."},
-{es:"GORRA",fr:"casquette",img:"gorra.jpg",emoji:"🧢",frase_es:"Llevo una gorra.",frase_fr:"Je porte une casquette."},
-{es:"SOMBRERO",fr:"chapeau",img:"sombrero.jpg",emoji:"🎩",frase_es:"Llevo un sombrero.",frase_fr:"Je porte un chapeau."},
-{es:"BUFANDA",fr:"écharpe",img:"bufanda.jpg",emoji:"🧣",frase_es:"Llevo una bufanda.",frase_fr:"Je porte une écharpe."},
-{es:"GUANTES",fr:"gants",img:"guantes.jpg",emoji:"🧤",frase_es:"Llevo guantes.",frase_fr:"Je porte des gants."},
-{es:"GORRO",fr:"bonnet",img:"gorro.jpg",emoji:"🧢",frase_es:"Llevo un gorro.",frase_fr:"Je porte un bonnet."},
-{es:"PIJAMA",fr:"pyjama",img:"pijama.jpg",emoji:"👕",frase_es:"Duermo con pijama.",frase_fr:"Je dors en pyjama."},
-{es:"BAÑADOR",fr:"maillot",img:"banador.jpg",emoji:"🩱",frase_es:"Llevo bañador.",frase_fr:"Je porte un maillot."},
-{es:"CORBATA",fr:"cravate",img:"corbata.jpg",emoji:"👔",frase_es:"Llevo corbata.",frase_fr:"Je porte une cravate."},
-{es:"CINTURÓN",fr:"ceinture",img:"cinturon.jpg",emoji:"� belts",frase_es:"Llevo cinturón.",frase_fr:"Je porte une ceinture."},
-{es:"GAFAS",fr:"lunettes",img:"gafas.jpg",emoji:"👓",frase_es:"Llevo gafas.",frase_fr:"Je porte des lunettes."},
-{es:"RELOJ",fr:"montre",img:"reloj.jpg",emoji:"⌚",frase_es:"Llevo un reloj.",frase_fr:"Je porte une montre."},
-{es:"ANILLO",fr:"bague",img:"anillo.jpg",emoji:"💍",frase_es:"Llevo un anillo.",frase_fr:"Je porte une bague."},
-{es:"PENDIENTES",fr:"boucles d'oreilles",img:"pendientes.jpg",emoji:"💎",frase_es:"Llevo pendientes.",frase_fr:"Je porte des boucles d'oreilles."},
-{es:"COLLAR",fr:"collier",img:"collar.jpg",emoji:"📿",frase_es:"Llevo un collar.",frase_fr:"Je porte un collier."},
-{es:"BOLSO",fr:"sac",img:"bolso.jpg",emoji:"👜",frase_es:"Llevo un bolso.",frase_fr:"Je porte un sac."},
-{es:"MOCHILA",fr:"sac à dos",img:"mochila.jpg",emoji:"🎒",frase_es:"Llevo la mochila.",frase_fr:"Je porte le sac à dos."},
-{es:"PARAGUAS",fr:"parapluie",img:"paraguas.jpg",emoji:"☂️",frase_es:"Llevo paraguas.",frase_fr:"Je porte un parapluie."}
+const D=[
+["camiseta","t-shirt","camiseta","👕"],
+["pantalón","pantalon","pantalon","👖"],
+["vestido","robe","vestido","👗"],
+["chaqueta","veste","chaqueta","🧥"],
+["zapatos","chaussures","zapatos","👟"],
+["gorra","casquette","gorra","🧢"],
+["bufanda","écharpe","bufanda","🧣"],
+["guantes","gants","guantes","🧤"],
+["falda","jupe","falda","👗"],
+["camisa","chemise","camisa","👔"],
+["calcetines","chaussettes","calcetines","🧦"],
+["abrigo","manteau","abrigo","🧥"]
 ];
-function pintarVocab(){const g=document.getElementById('vocab');g.innerHTML="";datos.forEach(o=>{let d=document.createElement('div');d.className='tarjeta';d.innerHTML=imgVocab(o)+'<div class="es-box">ES: '+o.es+'</div><div class="fr-box">FR: '+o.fr+'</div><div style="font-size:12px;color:#666">'+o.frase_es+'<br><b style="color:#1d4ed8">'+o.frase_fr+'</b></div><button class="btn-juego" onclick="hablar(\''+o.es+'\',\'es\')">🔊 ES</button> <button class="btn-juego" onclick="hablar(\''+o.fr+'\',\'fr\')">🔊 FR</button>';g.appendChild(d);});}
-pintarVocab();
-let actual=null;
-function aleatorio(a){return a[Math.floor(Math.random()*a.length)];}
-function hablar(t,lang){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=(lang==='fr'?'fr-FR':'es-ES');u.rate=0.9;speechSynthesis.speak(u);}
-function iniciarJuego(t){window.tipoJuego=t;document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('activo'));document.getElementById('b'+t).classList.add('activo');siguiente();}
-function siguiente(){actual=aleatorio(datos);let d=document.getElementById('juego');let pal=getPalabra(actual);if(window.tipoJuego==1){let ops=[actual];while(ops.length<4){let o=aleatorio(datos);if(!ops.includes(o))ops.push(o);}ops=ops.sort(()=>Math.random()-0.5);d.innerHTML=imgJuego(actual)+'<p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><div class="opciones">'+ops.map(o=>'<button onclick="comprobar(\''+getPalabra(o)+'\')">'+getPalabra(o)+'<br><small>'+(idiomaJuego==='fr'?o.es:o.fr)+'</small></button>').join('')+'</div><p><button class="btn-juego" onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')">🔊 Escuchar</button> <button class="btn-juego" onclick="siguiente()">Siguiente ➡️</button></p>';}else if(window.tipoJuego==2){d.innerHTML=imgJuego(actual)+'<p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><p><input id="inputRespuesta" placeholder="Escribe" onkeydown="if(event.key===\'Enter\') comprobarTexto()"></p><button class="btn-juego" onclick="comprobarTexto()">Comprobar</button> <button class="btn-juego" onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')">🔊</button><p style="color:#666;font-size:13px">Pista: '+pal.charAt(0)+'... ('+pal.length+' letras)</p>';}else if(window.tipoJuego==3){let ops=[actual];while(ops.length<4){let o=aleatorio(datos);if(!ops.includes(o))ops.push(o);}ops=ops.sort(()=>Math.random()-0.5);d.innerHTML='<h2>🔊 Escucha</h2><button onclick="hablar(\''+pal+'\',\''+idiomaJuego+'\')" style="font-size:30px;padding:20px;">🔊 Reproducir</button><div class="opciones" style="margin-top:20px;">'+ops.map(o=>'<button onclick="comprobar(\''+getPalabra(o)+'\')">'+getPalabra(o)+'</button>').join('')+'</div><p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p>';setTimeout(()=>hablar(pal,idiomaJuego),500);}else{d.innerHTML=imgJuego(actual)+'<p id="palMem" style="display:none;font-size:28px;font-weight:bold;"><span class="es-box">ES: '+actual.es+'</span><span class="fr-box">FR: '+actual.fr+'</span></p><p class="frase">'+actual.frase_es+'</p><p class="frase-fr">'+actual.frase_fr+'</p><button class="btn-juego" onclick="document.getElementById(\'palMem\').style.display=\'block\'">Mostrar palabra</button><br><br><button class="btn-juego" onclick="siguiente()">Siguiente ➡️</button>';}}
-function comprobar(r){let pal=getPalabra(actual);if(r.toLowerCase().trim()===pal.toLowerCase().trim()){alert('¡Correcto! ✅ '+pal);siguiente();}else{alert('Era: '+pal);}}
-function comprobarTexto(){comprobar(document.getElementById('inputRespuesta').value);}
-</script>
-</body>
-</html>
+const g=document.getElementById('g');
+D.forEach(d=>{
+const c=document.createElement('div');c.className='card';
+c.innerHTML=`<img src="${BASE+d[2]}.jpg" onerror="probar(this,'${d[2]}')"><div class="emoji">${d[3]}</div><div class="es">ES: ${d[0]}</div><div class="fr">FR: ${d[1]}</div><button onclick="hablar('${d[0]}','es-ES')">🔊 ES</button><button onclick="hablar('${d[1]}','fr-FR')">🔊 FR</button>`;
+g.appendChild(c);});
+function probar(img,nombre){
+  const exts=['png','jpeg','webp','JPG','PNG'];
+  let i=0; img.onerror=null;
+  function sig(){ if(i>=exts.length){img.style.display='none';return;} img.src=BASE+nombre+'.'+exts[i++]; img.onerror=sig; }
+  sig();
+}
+function hablar(t,l){const u=new SpeechSynthesisUtterance(t);u.lang=l;speechSynthesis.speak(u);}
+</script></body></html>
