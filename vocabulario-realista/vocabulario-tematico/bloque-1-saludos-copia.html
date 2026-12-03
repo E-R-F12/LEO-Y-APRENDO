@@ -1,27 +1,134 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bloque 1 - Saludos</title>
-<style>body{font-family:Arial,sans-serif;background:#fef9e7;margin:0;padding:16px}h1{text-align:center}h2{text-align:center;color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.card{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px #0002}.emoji{font-size:70px}.es{font-weight:bold;font-size:18px}.fr{color:#555}button{margin:4px;padding:8px 10px;border:0;border-radius:20px;background:#f1c40f;cursor:pointer}a{display:block;text-align:center;margin-top:20px}</style></head>
-<body><h1>BLOQUE 1 - SALUDOS / BLOC 1 - SALUTATIONS</h1><h2>ES + FR + 🔊</h2><div class="grid" id="g"></div><a href="https://e-r-f12.github.io/LEO-Y-APRENDO/">⬅ Volver</a>
+<style>
+body{font-family:Arial,sans-serif;background:#e3f2fd;margin:0;padding:10px}
+h1{text-align:center;color:#0d47a1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;max-width:1100px;margin:15px auto}
+.card{background:#fff;border-radius:12px;padding:8px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.15);min-height:210px}
+.card img{width:100%;height:110px;object-fit:contain;border-radius:8px;background:#f5f5f5;display:block}
+.emoji{font-size:42px;line-height:1;margin:4px 0}
+.card p{margin:4px 0;font-weight:bold;text-transform:uppercase;font-size:13px}
+.card .fr{font-weight:normal;color:#555;text-transform:none;font-size:13px}
+.card button{background:#1565c0;color:#fff;border:none;border-radius:20px;padding:5px 10px;cursor:pointer;margin:2px}
+.card button.fr-btn{background:#7b1fa2}
+.seccion{max-width:1100px;margin:30px auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.1)}
+.btn-juego{background:#0d47a1;color:#fff;border:none;padding:10px 18px;border-radius:8px;margin:5px;cursor:pointer}
+.opcion{display:inline-block;margin:6px;padding:8px 12px;background:#e3f2fd;border-radius:8px;cursor:pointer;border:2px solid transparent;vertical-align:top}
+.opcion.correcta{border-color:#2e7d32;background:#c8e6c9}
+.opcion.incorrecta{border-color:#c62828;background:#ffcdd2}
+</style>
+</head>
+<body>
+<h1>👋 BLOQUE 1 - SALUDOS / BLOC 1 - SALUTATIONS</h1>
+<div class="grid" id="grid"></div>
+
+<div class="seccion">
+<h2>🎧 Juego 1: Escucha en ESPAÑOL y elige</h2>
+<div id="j1" style="text-align:center"></div>
+<button class="btn-juego" onclick="juegoEscucha('es')">▶️ Nuevo audio ES</button>
+</div>
+
+<div class="seccion">
+<h2>🎧 Juego 2: Escucha en FRANCÉS y elige</h2>
+<div id="j2" style="text-align:center"></div>
+<button class="btn-juego" onclick="juegoEscucha('fr')">▶️ Nuevo audio FR</button>
+</div>
+
+<div class="seccion">
+<h2>🧠 Juego 3: ¿Qué saludo es?</h2>
+<div id="j3" style="text-align:center"></div>
+<button class="btn-juego" onclick="juegoTest()">Siguiente ➡️</button>
+</div>
+
 <script>
-const D=[
-["hola","bonjour","👋"],
-["adiós","au revoir","👋"],
-["buenos días","bonjour","🌅"],
-["buenas tardes","bon après-midi","🌇"],
-["buenas noches","bonne nuit","🌙"],
-["por favor","s'il vous plaît","🙏"],
-["gracias","merci","😊"],
-["de nada","de rien","😊"],
-["perdón","pardon","🙏"],
-["¿cómo estás?","comment ça va ?","🙂"],
-["muy bien","très bien","😃"],
-["hasta luego","à plus tard","👋"]
+const palabras=[
+{id:'hola',nombre:'hola',fr:'salut',emoji:'👋',alts:['hola']},
+{id:'adios',nombre:'adiós',fr:'au revoir',emoji:'👋',alts:['adios','adiós']},
+{id:'buenos-dias',nombre:'buenos días',fr:'bonjour',emoji:'🌅',alts:['buenos-dias','buenos dias','buenos_dias','buenos días','buenos_días']},
+{id:'buenas-tardes',nombre:'buenas tardes',fr:'bon après-midi',emoji:'🌇',alts:['buenas-tardes','buenas tardes','buenas_tardes']},
+{id:'buenas-noches',nombre:'buenas noches',fr:'bonne nuit',emoji:'🌙',alts:['buenas-noches','buenas noches']},
+{id:'por-favor',nombre:'por favor',fr:"s'il vous plaît",emoji:'🙏',alts:['por-favor','por favor','por_favor']},
+{id:'gracias',nombre:'gracias',fr:'merci',emoji:'😊',alts:['gracias']},
+{id:'de-nada',nombre:'de nada',fr:'de rien',emoji:'😊',alts:['de-nada','de nada']},
+{id:'perdon',nombre:'perdón',fr:'pardon',emoji:'🙏',alts:['perdon','perdón']},
+{id:'lo-siento',nombre:'lo siento',fr:'je suis désolé',emoji:'😔',alts:['lo-siento','lo siento']},
+{id:'como-estas',nombre:'¿cómo estás?',fr:'comment ça va ?',emoji:'❓',alts:['como-estas','como estas','cómo estás','como_estás','como estas']},
+{id:'muy-bien',nombre:'muy bien',fr:'très bien',emoji:'👍',alts:['muy-bien','muy bien']},
+{id:'hasta-luego',nombre:'hasta luego',fr:'à plus tard',emoji:'👋',alts:['hasta-luego','hasta luego']},
+{id:'hasta-manana',nombre:'hasta mañana',fr:'à demain',emoji:'🌅',alts:['hasta-manana','hasta mañana','hasta-mañana']},
+{id:'bienvenido',nombre:'bienvenido',fr:'bienvenue',emoji:'🤗',alts:['bienvenido']},
+{id:'encantado',nombre:'encantado',fr:'enchanté',emoji:'😊',alts:['encantado']}
 ];
-const g=document.getElementById('g');
-D.forEach(d=>{
-const c=document.createElement('div');c.className='card';
-c.innerHTML=`<div class="emoji">${d[2]}</div><div class="es">ES: ${d[0]}</div><div class="fr">FR: ${d[1]}</div><button onclick="hablar('${d[0]}','es-ES')">🔊 ES</button><button onclick="hablar('${d[1]}','fr-FR')">🔊 FR</button>`;
-g.appendChild(c);});
-function hablar(t,l){const u=new SpeechSynthesisUtterance(t);u.lang=l;speechSynthesis.speak(u);}
-</script></body></html>
+
+function hablar(t,lang='es-ES'){const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=0.85;speechSynthesis.speak(u);}
+
+function crearImg(p, width='100%'){
+  let intentos=[];
+  p.alts.forEach(a=>{
+    intentos.push(`../imagenes/bloque-1-saludos/${a}.jpg`);
+    intentos.push(`../imagenes/bloque-1-saludos/${a}.png`);
+    intentos.push(`../imagenes/bloque-1-saludos/${a}.jpeg`);
+    intentos.push(`../imagenes/bloque-1-saludos/${a}.webp`);
+  });
+  const img=document.createElement('img');
+  img.alt=p.nombre; img.style.width=width;
+  img.style.height=width==='100%'?'110px':'60px'; img.style.objectFit='contain';
+  let idx=0; img.src=intentos[0];
+  img.onerror=()=>{ idx++; if(idx<intentos.length){img.src=intentos[idx];} else{img.style.display='none';} };
+  return img;
+}
+
+const grid=document.getElementById('grid');
+palabras.forEach(p=>{
+  const card=document.createElement('div'); card.className='card';
+  card.appendChild(crearImg(p));
+  const em=document.createElement('div'); em.className='emoji'; em.textContent=p.emoji; card.appendChild(em);
+  const pp=document.createElement('p'); pp.textContent='ES: '+p.nombre; card.appendChild(pp);
+  const pf=document.createElement('p'); pf.className='fr'; pf.textContent='FR: '+p.fr; card.appendChild(pf);
+  const b1=document.createElement('button'); b1.textContent='🔊 ES'; b1.onclick=()=>hablar(p.nombre,'es-ES'); card.appendChild(b1);
+  const b2=document.createElement('button'); b2.className='fr-btn'; b2.textContent='🔊 FR'; b2.onclick=()=>hablar(p.fr,'fr-FR'); card.appendChild(b2);
+  grid.appendChild(card);
+});
+
+let actual=null;
+function juegoEscucha(idioma){
+ const esEspanol = idioma==='es';
+ actual=palabras[Math.floor(Math.random()*palabras.length)];
+ const texto = esEspanol ? actual.nombre : actual.fr;
+ hablar(texto, esEspanol?'es-ES':'fr-FR');
+ const area=document.getElementById(esEspanol?'j1':'j2'); area.innerHTML='';
+ const titulo=document.createElement('p'); titulo.innerHTML=`<b>¿Qué escuchaste?</b> <button onclick="hablar('${texto.replace(/'/g,"\\'")}', '${esEspanol?'es-ES':'fr-FR'}')">🔊 Repetir</button>`; area.appendChild(titulo);
+ let ops=[...palabras].sort(()=>0.5-Math.random()).slice(0,6);
+ if(!ops.find(x=>x.id===actual.id)){ops[0]=actual;ops.sort(()=>0.5-Math.random())}
+ ops.forEach(o=>{
+   const div=document.createElement('div'); div.className='opcion';
+   div.appendChild(crearImg(o,'70px'));
+   const sm=document.createElement('small'); sm.textContent= esEspanol? o.nombre : o.fr; sm.style.display='block'; div.appendChild(sm);
+   div.onclick=()=>{ if(o.id===actual.id){div.classList.add('correcta'); hablar('¡Muy bien!','es-ES'); setTimeout(()=>juegoEscucha(idioma),1000)} else{div.classList.add('incorrecta')} };
+   area.appendChild(div);
+ });
+}
+function juegoTest(){
+ const cor=palabras[Math.floor(Math.random()*palabras.length)];
+ const area=document.getElementById('j3'); area.innerHTML='';
+ const p=document.createElement('p'); p.textContent='¿Cómo se dice en francés?'; area.appendChild(p);
+ const im=crearImg(cor,'180px'); im.style.height='120px'; im.style.borderRadius='10px'; area.appendChild(im);
+ area.appendChild(document.createElement('br'));
+ const emo=document.createElement('div'); emo.style.fontSize='50px'; emo.textContent=cor.emoji; area.appendChild(emo);
+ let ops=[...palabras].sort(()=>0.5-Math.random()).slice(0,4);
+ if(!ops.find(x=>x.id===cor.id)){ops[0]=cor;ops.sort(()=>0.5-Math.random())}
+ ops.forEach(o=>{
+   const div=document.createElement('div'); div.className='opcion'; div.textContent=o.fr;
+   div.onclick=()=>{ if(o.id===cor.id){div.classList.add('correcta'); hablar('¡Correcto!','es-ES')} else{div.classList.add('incorrecta'); hablar(cor.fr,'fr-FR')} };
+   area.appendChild(div);
+ });
+ const b=document.createElement('div'); b.innerHTML=`<br><button class="btn-juego" onclick="hablar('${cor.nombre}','es-ES')">🔊 Escuchar ES: ${cor.nombre}</button> <button class="btn-juego" onclick="hablar('${cor.fr}','fr-FR')">🔊 Escuchar FR</button>`; area.appendChild(b);
+}
+juegoEscucha('es'); juegoEscucha('fr'); juegoTest();
+</script>
+</body>
+</html>
