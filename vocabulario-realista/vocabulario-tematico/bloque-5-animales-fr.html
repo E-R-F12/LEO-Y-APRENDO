@@ -1,28 +1,145 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bloque 5 - Animales</title>
-<style>body{font-family:Arial,sans-serif;background:#fef9e7;margin:0;padding:16px}h1{text-align:center}h2{text-align:center;color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.card{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px #0002}.card img{width:100%;height:130px;object-fit:cover;border-radius:10px}.emoji{font-size:70px;display:none}.es{font-weight:bold;font-size:18px}.fr{color:#555}button{margin:4px;padding:8px 10px;border:0;border-radius:20px;background:#f1c40f;cursor:pointer}a{display:block;text-align:center;margin-top:20px}</style></head>
-<body><h1>BLOQUE 5 - ANIMALES / BLOC 5 - ANIMAUX</h1><h2>ES + FR + 🔊</h2><div class="grid" id="g"></div><a href="https://e-r-f12.github.io/LEO-Y-APRENDO/">⬅ Volver</a>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloque 5 - Los Animales | LEO Y APRENDO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#ECFDF5;padding:16px}
+a{color:#059669;text-decoration:none;font-weight:bold}
+header{text-align:center;padding:20px 10px}
+header h1{font-size:32px;color:#065F46}
+header p{color:#666;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;max-width:1000px;margin:20px auto}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.1);text-align:center}
+.card img{width:100%;height:130px;object-fit:cover;background:#fff;padding:8px}
+.card h2{font-size:19px;padding:10px 6px 0;text-transform:lowercase}
+.card h2::first-letter{text-transform:uppercase}
+.card .fr{font-size:15px;color:#0E7490;font-style:italic;text-transform:lowercase}
+.card .fr::first-letter{text-transform:uppercase}
+.btns{display:flex;gap:6px;justify-content:center;padding:8px 0 14px}
+.btns button{background:#059669;color:#fff;border:0;padding:7px 10px;border-radius:20px;cursor:pointer;font-size:13px}
+.btns button.fr-btn{background:#0E7490}
+.seccion{max-width:1000px;margin:30px auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.1);text-align:center}
+.btn-juego{background:#065F46;color:#fff;border:none;padding:10px 18px;border-radius:8px;margin:5px;cursor:pointer}
+.opcion{display:inline-block;margin:6px;padding:8px 12px;background:#ECFDF5;border-radius:8px;cursor:pointer;border:2px solid transparent;vertical-align:top;max-width:140px}
+.opcion img{width:70px;height:60px;object-fit:cover;border-radius:8px;display:block;margin:0 auto 4px}
+.opcion.correcta{border-color:#2e7d32;background:#c8e6c9}
+.opcion.incorrecta{border-color:#c62828;background:#ffcdd2}
+</style>
+</head>
+<body>
+<a href="../">← Volver</a>
+<header>
+<h1>🐶 Bloque 5 - Los Animales / BLOC 5 - LES ANIMAUX</h1>
+<p>Toca para escuchar en español y en francés. 30 palabras.</p>
+</header>
+<div class="grid" id="grid"></div>
+
+<div class="seccion">
+<h2>🎧 Juego 1: Escucha en ESPAÑOL y elige</h2>
+<div id="j1"></div>
+<button class="btn-juego" onclick="juegoEscucha('es')">▶️ Nuevo audio ES</button>
+</div>
+
+<div class="seccion">
+<h2>🎧 Juego 2: Escucha en FRANCÉS y elige</h2>
+<div id="j2"></div>
+<button class="btn-juego" onclick="juegoEscucha('fr')">▶️ Nuevo audio FR</button>
+</div>
+
+<div class="seccion">
+<h2>🧠 Juego 3: ¿Qué animal es en francés?</h2>
+<div id="j3"></div>
+<button class="btn-juego" onclick="juegoTest()">Siguiente ➡️</button>
+</div>
+
 <script>
-const BASE="https://e-r-f12.github.io/LEO-Y-APRENDO/vocabulario-realista/imagenes/bloque-5-animales/";
-const D=[
-["perro","chien","perro.jpg","🐶"],
-["gato","chat","gato.jpg","🐱"],
-["caballo","cheval","caballo.jpg","🐴"],
-["vaca","vache","vaca.jpg","🐮"],
-["cerdo","cochon","cerdo.jpg","🐷"],
-["oveja","mouton","oveja.jpg","🐑"],
-["gallina","poule","gallina.jpg","🐔"],
-["pato","canard","pato.jpg","🦆"],
-["conejo","lapin","conejo.jpg","🐰"],
-["pájaro","oiseau","pajaro.jpg","🐦"],
-["pez","poisson","pez.jpg","🐟"],
-["león","lion","leon.jpg","🦁"]
+function hablar(texto, lang){
+  const u = new SpeechSynthesisUtterance(texto);
+  u.lang = lang; u.rate = 0.85;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function respaldo(img, emojiCode){
+  img.onerror = null;
+  img.src = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/"+emojiCode+".png";
+  img.style.objectFit = "contain"; img.style.padding = "18px";
+}
+function esc(s){return s.replace(/'/g,"\\'");}
+const PALABRAS = [
+{es:"PERRO", fr:"Chien", emoji:"🐶", img:"https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600&q=80"},
+{es:"GATO", fr:"Chat", emoji:"🐱", img:"https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&q=80"},
+{es:"CABALLO", fr:"Cheval", emoji:"🐴", img:"https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=600&q=80"},
+{es:"VACA", fr:"Vache", emoji:"🐮", img:"https://img.icons8.com/color/240/cow.png", backup:"1f404"},
+{es:"CERDO", fr:"Cochon", emoji:"🐷", img:"https://img.icons8.com/color/240/pig.png", backup:"1f437"},
+{es:"OVEJA", fr:"Mouton", emoji:"🐑", img:"https://img.icons8.com/color/240/sheep.png", backup:"1f411"},
+{es:"CABRA", fr:"Chèvre", emoji:"🐐", img:"https://img.icons8.com/color/240/goat.png", backup:"1f410"},
+{es:"GALLINA", fr:"Poule", emoji:"🐔", img:"https://img.icons8.com/color/240/hen.png", backup:"1f414"},
+{es:"GALLO", fr:"Coq", emoji:"🐓", img:"https://img.icons8.com/color/240/rooster.png", backup:"1f413"},
+{es:"PATO", fr:"Canard", emoji:"🦆", img:"https://img.icons8.com/color/240/duck.png", backup:"1f986"},
+{es:"CONEJO", fr:"Lapin", emoji:"🐰", img:"https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=600&q=80"},
+{es:"RATÓN", fr:"Souris", emoji:"🐭", img:"https://img.icons8.com/color/240/mouse.png", backup:"1f42d"},
+{es:"PÁJARO", fr:"Oiseau", emoji:"🐦", img:"https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&q=80"},
+{es:"PEZ", fr:"Poisson", emoji:"🐟", img:"https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=600&q=80"},
+{es:"TORTUGA", fr:"Tortue", emoji:"🐢", img:"https://img.icons8.com/color/240/turtle.png", backup:"1f422"},
+{es:"SERPIENTE", fr:"Serpent", emoji:"🐍", img:"https://img.icons8.com/color/240/snake.png", backup:"1f40d"},
+{es:"LEÓN", fr:"Lion", emoji:"🦁", img:"https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600&q=80"},
+{es:"TIGRE", fr:"Tigre", emoji:"🐯", img:"https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=600&q=80"},
+{es:"ELEFANTE", fr:"Éléphant", emoji:"🐘", img:"https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=600&q=80"},
+{es:"MONO", fr:"Singe", emoji:"🐵", img:"https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80"},
+{es:"OSO", fr:"Ours", emoji:"🐻", img:"https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=600&q=80"},
+{es:"LOBO", fr:"Loup", emoji:"🐺", img:"https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=600&q=80"},
+{es:"ZORRO", fr:"Renard", emoji:"🦊", img:"https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=600&q=80"},
+{es:"CIERVO", fr:"Cerf", emoji:"🦌", img:"https://images.unsplash.com/photo-1484406566174-9da000fda645?w=600&q=80"},
+{es:"RANA", fr:"Grenouille", emoji:"🐸", img:"https://img.icons8.com/color/240/frog.png", backup:"1f438"},
+{es:"MARIPOSA", fr:"Papillon", emoji:"🦋", img:"https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=600&q=80"},
+{es:"ABEJA", fr:"Abeille", emoji:"🐝", img:"https://img.icons8.com/color/240/bee.png", backup:"1f41d"},
+{es:"ARAÑA", fr:"Araignée", emoji:"🕷️", img:"https://img.icons8.com/color/240/spider.png", backup:"1f577"},
+{es:"POLLITO", fr:"Poussin", emoji:"🐥", img:"https://img.icons8.com/color/240/chick.png", backup:"1f424"},
+{es:"BURRO", fr:"Âne", emoji:"🫏", img:"https://img.icons8.com/color/240/donkey.png", backup:"1f40e"},
 ];
-const g=document.getElementById('g');
-D.forEach(d=>{
-const c=document.createElement('div');c.className='card';
-c.innerHTML=`<img src="${BASE+d[2]}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="emoji">${d[3]}</div><div class="es">ES: ${d[0]}</div><div class="fr">FR: ${d[1]}</div><button onclick="hablar('${d[0]}','es-ES')">🔊 ES</button><button onclick="hablar('${d[1]}','fr-FR')">🔊 FR</button>`;
-g.appendChild(c);});
-function hablar(t,l){const u=new SpeechSynthesisUtterance(t);u.lang=l;speechSynthesis.speak(u);}
-</script></body></html>
+const grid = document.getElementById('grid');
+PALABRAS.forEach(p => {
+  const d = document.createElement('div');
+  d.className = 'card';
+  const backupAttr = p.backup ? `onerror="respaldo(this,'${p.backup}')"` : '';
+  d.innerHTML = `<img src="${p.img}" alt="${p.es}" ${backupAttr}><h2>ES: ${p.es}</h2><div class="fr">FR: ${p.fr}</div><div class="btns"><button onclick="hablar('${esc(p.es.toLowerCase())}','es-ES')">🔊 ES</button><button class="fr-btn" onclick="hablar('${esc(p.fr.toLowerCase())}','fr-FR')">🔊 FR</button></div>`;
+  grid.appendChild(d);
+});
+let actual=null;
+function juegoEscucha(idioma){
+ const esEspanol = idioma==='es';
+ actual=PALABRAS[Math.floor(Math.random()*PALABRAS.length)];
+ const texto = esEspanol ? actual.es.toLowerCase() : actual.fr.toLowerCase();
+ hablar(texto, esEspanol?'es-ES':'fr-FR');
+ const area=document.getElementById(esEspanol?'j1':'j2'); area.innerHTML='';
+ const titulo=document.createElement('p'); titulo.innerHTML=`<b>¿Qué escuchaste?</b> <button class="btn-juego" onclick="hablar('${esc(texto)}','${esEspanol?'es-ES':'fr-FR'}')">🔊 Repetir</button>`; area.appendChild(titulo);
+ let ops=[...PALABRAS].sort(()=>0.5-Math.random()).slice(0,6);
+ if(!ops.find(x=>x.es===actual.es)){ops[0]=actual;ops.sort(()=>0.5-Math.random())}
+ ops.forEach(o=>{
+   const div=document.createElement('div'); div.className='opcion';
+   div.innerHTML=`<img src="${o.img}" onerror="this.style.display='none'"><div style="font-size:28px">${o.emoji}</div><small>${esEspanol?o.es:o.fr}</small>`;
+   div.onclick=()=>{ if(o.es===actual.es){div.classList.add('correcta'); hablar('¡Muy bien!','es-ES'); setTimeout(()=>juegoEscucha(idioma),1000)} else{div.classList.add('incorrecta')} };
+   area.appendChild(div);
+ });
+}
+function juegoTest(){
+ const cor=PALABRAS[Math.floor(Math.random()*PALABRAS.length)];
+ const area=document.getElementById('j3'); area.innerHTML='';
+ const p=document.createElement('p'); p.innerHTML=`¿Cómo se dice <b>${cor.es.toLowerCase()}</b> en francés?`; area.appendChild(p);
+ const im=document.createElement('img'); im.src=cor.img; im.style.width='180px'; im.style.height='120px'; im.style.objectFit='cover'; im.style.borderRadius='10px'; if(cor.backup) im.onerror=()=>respaldo(im,cor.backup); area.appendChild(im);
+ const emo=document.createElement('div'); emo.style.fontSize='50px'; emo.textContent=cor.emoji; area.appendChild(emo);
+ let ops=[...PALABRAS].sort(()=>0.5-Math.random()).slice(0,4);
+ if(!ops.find(x=>x.es===cor.es)){ops[0]=cor;ops.sort(()=>0.5-Math.random())}
+ ops.forEach(o=>{
+   const div=document.createElement('div'); div.className='opcion'; div.textContent=o.fr;
+   div.onclick=()=>{ if(o.es===cor.es){div.classList.add('correcta'); hablar('¡Correcto!','es-ES')} else{div.classList.add('incorrecta'); hablar(cor.fr.toLowerCase(),'fr-FR')} };
+   area.appendChild(div);
+ });
+ const b=document.createElement('div'); b.innerHTML=`<br><button class="btn-juego" onclick="hablar('${esc(cor.es.toLowerCase())}','es-ES')">🔊 Escuchar ES</button> <button class="btn-juego" onclick="hablar('${esc(cor.fr.toLowerCase())}','fr-FR')">🔊 Escuchar FR</button>`; area.appendChild(b);
+}
+juegoEscucha('es'); juegoEscucha('fr'); juegoTest();
+</script>
+</body>
+</html>
