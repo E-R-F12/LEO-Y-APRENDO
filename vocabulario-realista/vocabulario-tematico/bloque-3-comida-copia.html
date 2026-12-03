@@ -6,8 +6,9 @@
 <style>
 body{font-family:Segoe UI,Arial;background:#fef9f2;margin:0;padding:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:1100px;margin:20px auto}
-.card{background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.1);text-align:center;padding:12px;cursor:pointer;position:relative}
-.card img{width:110px;height:110px;object-fit:contain;background:#e6f0ff;border-radius:50%;padding:10px;margin:0 auto 6px;display:block}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.1);text-align:center;padding:12px}
+.card img{width:110px;height:110px;object-fit:cover;background:#e6f0ff;border-radius:50%;padding:6px;margin:0 auto 6px;display:block}
+.emoji{font-size:52px}
 .palabra{font-weight:bold;text-transform:uppercase;font-size:13px}
 .fr{font-size:13px;color:#0E7490;font-style:italic;text-transform:lowercase}
 .fr::first-letter{text-transform:uppercase}
@@ -17,8 +18,8 @@ body{font-family:Segoe UI,Arial;background:#fef9f2;margin:0;padding:15px}
 .juegos{max-width:900px;margin:40px auto;background:#fff;padding:20px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .juego{margin:20px 0;padding:15px;border:2px dashed #ff8c42;border-radius:12px;text-align:center}
 .opciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
-.opciones img{cursor:pointer;border-radius:12px;width:90px;height:90px;object-fit:contain;background:#eef6ff;padding:8px;border:3px solid transparent}
-.opciones img.sel{border-color:#27ae60}
+.opciones div{cursor:pointer;border-radius:12px;background:#eef6ff;padding:8px;border:3px solid transparent;text-align:center;min-width:90px}
+.opciones img{width:70px;height:70px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 4px}
 .opciones button{padding:10px 14px;border:none;background:#eee;border-radius:8px;font-weight:bold;cursor:pointer}
 .opciones button.ok{background:#27ae60;color:#fff}
 .opciones button.bad{background:#e74c3c;color:#fff}
@@ -26,126 +27,88 @@ body{font-family:Segoe UI,Arial;background:#fef9f2;margin:0;padding:15px}
 </style>
 </head>
 <body>
-<h1 style="text-align:center;color:#d35400">🍎 BLOQUE 3 - COMIDA / BLOC 3 - NOURRITURE</h1>
+<h1 style="text-align:center;color:#d35400">🍎 BLOQUE 3 - COMIDA / BLOC 3 - NOURRITURE - 30 PALABRAS</h1>
 <p style="text-align:center"><a href="../../index.html">← Volver</a></p>
-<p id="contador" style="text-align:center;color:gray">Cargando...</p>
 <div class="grid" id="grid"></div>
 
 <div class="juegos">
-<h2 style="text-align:center">🎮 Juegos finales</h2>
-
-<div class="juego">
-<h3>1️⃣ 🔊 Adivina por el AUDIO en ESPAÑOL</h3>
-<button onclick="nuevoAudio('es')" class="btn-grande">🔊 Escuchar ES</button>
-<div class="opciones" id="optAudioES"></div>
-<p id="resAudioES"></p>
-</div>
-
-<div class="juego">
-<h3>2️⃣ 🔊 Adivina por el AUDIO en FRANCÉS</h3>
-<button onclick="nuevoAudio('fr')" class="btn-grande">🔊 Escuchar FR</button>
-<div class="opciones" id="optAudioFR"></div>
-<p id="resAudioFR"></p>
-</div>
-
-<div class="juego">
-<h3>3️⃣ 🖼️ Adivina por la IMAGEN - ¿Cómo se dice en francés?</h3>
-<div id="imgGrande" style="text-align:center"></div>
-<div class="opciones" id="optImagen"></div>
-<p id="resImagen"></p>
-<button onclick="nuevaImagen()" class="btn-grande">Siguiente ▶️</button>
-</div>
-
-<div style="text-align:center;margin-top:15px">
-<button onclick="location.reload()">🔄 Mezclar todo</button>
-</div>
+<h2>🎮 Juegos finales</h2>
+<div class="juego"><h3>1️⃣ 🔊 Adivina por el AUDIO en ESPAÑOL</h3><button onclick="nuevoAudio('es')" class="btn-grande">🔊 Escuchar ES</button><div class="opciones" id="optAudioES"></div><p id="resAudioES"></p></div>
+<div class="juego"><h3>2️⃣ 🔊 Adivina por el AUDIO en FRANCÉS</h3><button onclick="nuevoAudio('fr')" class="btn-grande">🔊 Escuchar FR</button><div class="opciones" id="optAudioFR"></div><p id="resAudioFR"></p></div>
+<div class="juego"><h3>3️⃣ 🖼️ ¿Cómo se dice en francés?</h3><div id="imgGrande"></div><div class="opciones" id="optImagen"></div><p id="resImagen"></p><button onclick="nuevaImagen()" class="btn-grande">Siguiente ▶️</button></div>
 </div>
 
 <script>
 const RAW="https://raw.githubusercontent.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-3-comida/";
-const API="https://api.github.com/repos/e-r-f12/LEO-Y-APRENDO/contents/vocabulario-realista/imagenes/bloque-3-comida";
-
-// DICCIONARIO ES -> FR - si tu foto tiene otro nombre, se muestra igual en FR
-const FR={
-"agua":"eau","arroz":"riz","pan":"pain","leche":"lait","queso":"fromage","huevo":"œuf","huevos":"œufs",
-"pollo":"poulet","pescado":"poisson","carne":"viande","fruta":"fruit","verdura":"légume","verduras":"légumes",
-"manzana":"pomme","platano":"banane","plátano":"banane","banana":"banane","naranja":"orange","fresa":"fraise","fresas":"fraises",
-"uva":"raisin","uvas":"raisins","limon":"citron","limón":"citron","patata":"pomme de terre","patatas":"pommes de terre",
-"tomate":"tomate","zanahoria":"carotte","cebolla":"oignon","lechuga":"salade","chocolate":"chocolat","helado":"glace",
-"galleta":"biscuit","galletas":"biscuits","zumo":"jus","jugo":"jus","cafe":"café","café":"café","te":"thé","té":"thé",
-"azucar":"sucre","azúcar":"sucre","sal":"sel","mantequilla":"beurre","yogur":"yaourt","yogurt":"yaourt",
-"pera":"poire","melon":"melon","sandia":"pastèque","sandía":"pastèque","melocoton":"pêche","melocotón":"pêche",
-"cereza":"cerise","cerezas":"cerises","pina":"ananas","piña":"ananas","mango":"mangue","kiwi":"kiwi",
-"pan tostado":"pain grillé","bocadillo":"sandwich","pizza":"pizza","pasta":"pâtes","sopa":"soupe","ensalada":"salade",
-"pastel":"gâteau","tarta":"tarte","caramelo":"bonbon","caramelos":"bonbons","palomitas":"pop-corn","miel":"miel",
-"aceite":"huile","vinagre":"vinaigre","pimienta":"poivre","harina":"farine","tortilla":"omelette","jamon":"jambon","jamón":"jambon",
-"salchicha":"saucisse","hamburguesa":"hamburger","croissant":"croissant","mermelada":"confiture","cereales":"céréales",
-"maiz":"maïs","maíz":"maïs","guisantes":"petits pois","judias":"haricots","judías":"haricots","ajo":"ail","pepino":"concombre",
-"pimiento":"poivron","calabaza":"citrouille","brocoli":"brocoli","brocoli":"brocoli","coliflor":"chou-fleur","apio":"céleri",
-"limonada":"limonade","refresco":"soda","cerveza":"bière","vino":"vin","desayuno":"petit-déjeuner","comida":"repas","cena":"dîner"
-};
-function traducir(t){
-  const k=t.toLowerCase().trim();
-  return FR[k] || k;
-}
 function hablar(t,lang='es-ES'){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang=lang;u.rate=0.85;speechSynthesis.speak(u);}
 function esc(s){return s.replace(/'/g,"\\'");}
-let listaGlobal=[]; let actualAudioES=null, actualAudioFR=null, actualImagen=null;
+const PALABRAS=[
+{es:"manzana",fr:"pomme",emoji:"🍎",file:"manzana",web:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80"},
+{es:"pan",fr:"pain",emoji:"🍞",file:"pan",web:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80"},
+{es:"leche",fr:"lait",emoji:"🥛",file:"leche",web:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&q=80"},
+{es:"queso",fr:"fromage",emoji:"🧀",file:"queso",web:"https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400&q=80"},
+{es:"huevo",fr:"œuf",emoji:"🥚",file:"huevo",web:"https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&q=80"},
+{es:"plátano",fr:"banane",emoji:"🍌",file:"platano",web:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&q=80"},
+{es:"naranja",fr:"orange",emoji:"🍊",file:"naranja",web:"https://images.unsplash.com/photo-1547514701-42782101795e?w=400&q=80"},
+{es:"fresa",fr:"fraise",emoji:"🍓",file:"fresa",web:"https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=400&q=80"},
+{es:"zanahoria",fr:"carotte",emoji:"🥕",file:"zanahoria",web:"https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&q=80"},
+{es:"tomate",fr:"tomate",emoji:"🍅",file:"tomate",web:"https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&q=80"},
+{es:"patata",fr:"pomme de terre",emoji:"🥔",file:"patata",web:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&q=80"},
+{es:"agua",fr:"eau",emoji:"💧",file:"agua",web:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&q=80"},
+{es:"pollo",fr:"poulet",emoji:"🍗",file:"pollo",web:"https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400&q=80"},
+{es:"pescado",fr:"poisson",emoji:"🐟",file:"pescado",web:"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&q=80"},
+{es:"arroz",fr:"riz",emoji:"🍚",file:"arroz",web:"https://images.unsplash.com/photo-1516684732162-798a0062be99?w=400&q=80"},
+{es:"chocolate",fr:"chocolat",emoji:"🍫",file:"chocolate",web:"https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&q=80"},
+{es:"helado",fr:"glace",emoji:"🍦",file:"helado",web:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80"},
+{es:"galleta",fr:"biscuit",emoji:"🍪",file:"galleta",web:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&q=80"},
+{es:"zumo",fr:"jus",emoji:"🧃",file:"zumo",web:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&q=80"},
+{es:"café",fr:"café",emoji:"☕",file:"cafe",web:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80"},
+{es:"yogur",fr:"yaourt",emoji:"🥄",file:"yogur",web:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=80"},
+{es:"pera",fr:"poire",emoji:"🍐",file:"pera",web:"https://images.unsplash.com/photo-1514756331096-242023c07a26?w=400&q=80"},
+{es:"limón",fr:"citron",emoji:"🍋",file:"limon",web:"https://images.unsplash.com/photo-1590502590147-a996d3c9bb04?w=400&q=80"},
+{es:"cebolla",fr:"oignon",emoji:"🧅",file:"cebolla",web:"https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?w=400&q=80"},
+{es:"lechuga",fr:"salade",emoji:"🥬",file:"lechuga",web:"https://images.unsplash.com/photo-1622206151226-18ca2c9ab4ed?w=400&q=80"},
+{es:"pizza",fr:"pizza",emoji:"🍕",file:"pizza",web:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80"},
+{es:"pasta",fr:"pâtes",emoji:"🍝",file:"pasta",web:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80"},
+{es:"sopa",fr:"soupe",emoji:"🍲",file:"sopa",web:"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&q=80"},
+{es:"pastel",fr:"gâteau",emoji:"🍰",file:"pastel",web:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80"},
+{es:"caramelo",fr:"bonbon",emoji:"🍬",file:"caramelo",web:"https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=400&q=80"}
+];
 
-fetch(API).then(r=>r.json()).then(files=>{
-  let lista=files.filter(f=>f.type==='file' && /\.(jpe?g|png|webp)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name));
-  listaGlobal=lista.map(f=>{
-    const texto=f.name.replace(/\.[^/.]+$/,'').replace(/[-_]/g,' ');
-    return {file:f.name, texto:texto, fr:traducir(texto)};
-  });
-  document.getElementById('contador').textContent=`¡Perfecto! ${lista.length} fotos encontradas`;
-  const grid=document.getElementById('grid');
-  listaGlobal.forEach(o=>{
-    let div=document.createElement('div');div.className='card';
-    div.innerHTML=`<img src="${RAW+encodeURI(o.file)}" loading="lazy"><div class="palabra">ES: ${o.texto}</div><div class="fr">FR: ${o.fr}</div><div class="btns"><button class="btn-es" onclick="event.stopPropagation();hablar('${esc(o.texto)}','es-ES')">🔊 ES</button><button class="btn-fr" onclick="event.stopPropagation();hablar('${esc(o.fr)}','fr-FR')">🔊 FR</button></div>`;
-    div.onclick=()=>hablar(o.texto,'es-ES');
-    grid.appendChild(div);
-  });
-  nuevoAudio('es'); nuevoAudio('fr'); nuevaImagen();
+const grid=document.getElementById('grid');
+PALABRAS.forEach(p=>{
+  const div=document.createElement('div');div.className='card';
+  div.innerHTML=`<img src="${RAW}${p.file}.jpg" onerror="this.onerror=null;this.src='${RAW}${p.file}.png';this.onerror=()=>{this.onerror=null;this.src='${p.web}';this.onerror=()=>{this.style.display='none'}}"><div class="emoji">${p.emoji}</div><div class="palabra">ES: ${p.es}</div><div class="fr">FR: ${p.fr}</div><div class="btns"><button class="btn-es" onclick="hablar('${esc(p.es)}','es-ES')">🔊 ES</button><button class="btn-fr" onclick="hablar('${esc(p.fr)}','fr-FR')">🔊 FR</button></div>`;
+  grid.appendChild(div);
 });
-
 function mezclar(a){return a.sort(()=>Math.random()-0.5)}
-
 function nuevoAudio(idioma){
-  if(!listaGlobal.length) return;
-  const esEspanol = idioma==='es';
-  let opciones=mezclar([...listaGlobal]).slice(0,4);
-  let actual=opciones[Math.floor(Math.random()*4)];
-  if(esEspanol) actualAudioES=actual; else actualAudioFR=actual;
-  const texto = esEspanol? actual.texto : actual.fr;
-  hablar(texto, esEspanol?'es-ES':'fr-FR');
-  let cont=document.getElementById(esEspanol?'optAudioES':'optAudioFR'); cont.innerHTML='';
+  const esEspanol=idioma==='es';
+  let ops=mezclar([...PALABRAS]).slice(0,4);
+  let actual=ops[Math.floor(Math.random()*4)];
+  const texto=esEspanol?actual.es:actual.fr;
+  hablar(texto,esEspanol?'es-ES':'fr-FR');
+  const cont=document.getElementById(esEspanol?'optAudioES':'optAudioFR');cont.innerHTML='';
   document.getElementById(esEspanol?'resAudioES':'resAudioFR').textContent='';
-  opciones.forEach(o=>{
-    let img=document.createElement('img'); img.src=RAW+encodeURI(o.file);
-    img.onclick=()=>{
-      if(o.file===actual.file){document.getElementById(esEspanol?'resAudioES':'resAudioFR').textContent='✅ ¡Correcto! Es '+texto; hablar('correcto '+texto, esEspanol?'es-ES':'fr-FR'); setTimeout(()=>nuevoAudio(idioma),1500)}
-      else{document.getElementById(esEspanol?'resAudioES':'resAudioFR').textContent='❌ Prueba otra'; hablar('intenta de nuevo','es-ES')}
-    };
-    cont.appendChild(img);
+  ops.forEach(o=>{
+    const d=document.createElement('div');
+    d.innerHTML=`<img src="${RAW}${o.file}.jpg" onerror="this.onerror=null;this.src='${o.web}'"><div style="font-size:24px">${o.emoji}</div><small>${esEspanol?o.es:o.fr}</small>`;
+    d.onclick=()=>{if(o.es===actual.es){document.getElementById(esEspanol?'resAudioES':'resAudioFR').textContent='✅ ¡Correcto! Es '+texto;hablar('correcto','es-ES');setTimeout(()=>nuevoAudio(idioma),1200)}else{document.getElementById(esEspanol?'resAudioES':'resAudioFR').textContent='❌ Prueba otra'}};
+    cont.appendChild(d);
   });
 }
-
 function nuevaImagen(){
-  if(!listaGlobal.length) return;
-  let opciones=mezclar([...listaGlobal]).slice(0,4);
-  actualImagen=opciones[Math.floor(Math.random()*4)];
-  document.getElementById('imgGrande').innerHTML=`<img src="${RAW+encodeURI(actualImagen.file)}" style="width:140px;height:140px;background:#e6f0ff;border-radius:50%;padding:10px"><p>ES: <b>${actualImagen.texto}</b></p><p><button onclick="hablar('${esc(actualImagen.texto)}','es-ES')" class="btn-grande">🔊 Escuchar ES</button> <button onclick="hablar('${esc(actualImagen.fr)}','fr-FR')" class="btn-grande" style="background:#0E7490">🔊 Escuchar FR</button></p>`;
-  let cont=document.getElementById('optImagen'); cont.innerHTML=''; document.getElementById('resImagen').textContent='';
-  mezclar(opciones).forEach(o=>{
-    let btn=document.createElement('button'); btn.textContent=o.fr.toUpperCase();
-    btn.onclick=()=>{
-      if(o.file===actualImagen.file){btn.classList.add('ok'); document.getElementById('resImagen').textContent='✅ ¡Muy bien!'; hablar('muy bien','es-ES')}
-      else{btn.classList.add('bad'); document.getElementById('resImagen').textContent='❌ Era '+actualImagen.fr.toUpperCase()}
-    };
-    cont.appendChild(btn);
+  let ops=mezclar([...PALABRAS]).slice(0,4);
+  let cor=ops[Math.floor(Math.random()*4)];
+  document.getElementById('imgGrande').innerHTML=`<img src="${RAW}${cor.file}.jpg" onerror="this.onerror=null;this.src='${cor.web}'" style="width:140px;height:140px;border-radius:50%;background:#e6f0ff;padding:10px"><div style="font-size:50px">${cor.emoji}</div><p>ES: <b>${cor.es}</b></p><p><button onclick="hablar('${esc(cor.es)}','es-ES')" class="btn-grande">🔊 ES</button> <button onclick="hablar('${esc(cor.fr)}','fr-FR')" class="btn-grande" style="background:#0E7490">🔊 FR</button></p>`;
+  const cont=document.getElementById('optImagen');cont.innerHTML='';document.getElementById('resImagen').textContent='';
+  mezclar(ops).forEach(o=>{
+    const b=document.createElement('button');b.textContent=o.fr.toUpperCase();
+    b.onclick=()=>{if(o.es===cor.es){b.classList.add('ok');document.getElementById('resImagen').textContent='✅ ¡Muy bien!';hablar('muy bien','es-ES')}else{b.classList.add('bad');document.getElementById('resImagen').textContent='❌ Era '+cor.fr.toUpperCase()}};
+    cont.appendChild(b);
   });
 }
+nuevoAudio('es');nuevoAudio('fr');nuevaImagen();
 </script>
 </body>
 </html>
