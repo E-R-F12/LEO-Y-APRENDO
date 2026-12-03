@@ -1,34 +1,126 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bloque 12 - Ciudad</title>
-<style>body{font-family:Arial,sans-serif;background:#fef9e7;margin:0;padding:16px}h1{text-align:center}h2{text-align:center;color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.card{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px #0002}.card img{width:100%;height:130px;object-fit:cover;border-radius:10px}.emoji{font-size:70px}.es{font-weight:bold;font-size:18px}.fr{color:#555}button{margin:4px;padding:8px 10px;border:0;border-radius:20px;background:#f1c40f;cursor:pointer}a{display:block;text-align:center;margin-top:20px}</style></head>
-<body><h1>BLOQUE 12 - CIUDAD / BLOC 12 - VILLE</h1><h2>ES + FR + 🔊</h2><div class="grid" id="g"></div><a href="https://e-r-f12.github.io/LEO-Y-APRENDO/">⬅ Volver</a>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloque 12 - La Ciudad / La Ville</title>
+<style>
+body{font-family:sans-serif;background:#f0f7ff;margin:0;padding:20px;text-align:center}
+h1{color:#1a5fb4}
+.menu button{margin:5px;padding:12px 20px;font-size:16px;border-radius:12px;border:0;background:#1a5fb4;color:white;cursor:pointer}
+.menu button.fr-btn{background:#0E7490}
+.card{background:white;border-radius:16px;padding:20px;margin:20px auto;max-width:700px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+img.juego-img{max-width:100%;max-height:320px;border-radius:12px}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.opciones button{padding:14px;font-size:18px;border-radius:10px;border:2px solid #1a5fb4;background:white;cursor:pointer}
+#inputRespuesta{padding:12px;font-size:20px;width:80%;border-radius:8px;border:2px solid #1a5fb4;text-align:center}
+.frase{font-style:italic;color:#555;margin-top:10px}
+.fr{color:#0E7490;font-style:italic;font-weight:bold}
+.btn-es{background:#1a5fb4;color:#fff;border:0;padding:12px 20px;border-radius:12px;cursor:pointer;font-size:16px;margin:4px}
+.btn-fr{background:#0E7490;color:#fff;border:0;padding:12px 20px;border-radius:12px;cursor:pointer;font-size:16px;margin:4px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;max-width:900px;margin:20px auto}
+.vocab div{background:#fff;padding:10px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.1);cursor:pointer}
+.vocab img{width:100%;height:90px;object-fit:cover;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>🏙️ Bloque 12 - La Ciudad / La Ville</h1>
+<p>Primero mira el vocabulario abajo, luego juega en ES o en FR</p>
+<div class="menu">
+<button onclick="iniciarJuego(1)">1️⃣ Imagen → Palabra ES</button>
+<button onclick="iniciarJuego(2)">2️⃣ Escribe ES</button>
+<button onclick="iniciarJuego(3)">3️⃣ Escucha ES 🔊</button>
+<button onclick="iniciarJuego(4)">4️⃣ Memoria 🧠</button>
+<button class="fr-btn" onclick="iniciarJuego(5)">5️⃣ Imagen → Palabra FR 🇫🇷</button>
+<button class="fr-btn" onclick="iniciarJuego(6)">6️⃣ Escucha FR 🔊🇫🇷</button>
+<button class="fr-btn" onclick="iniciarJuego(7)">7️⃣ Escribe FR 🇫🇷</button>
+</div>
+<div id="juego" class="card"><p>Elige un juego</p></div>
+<h2 style="color:#1a5fb4">📖 Vocabulario - Toca para escuchar ES + FR</h2>
+<div class="vocab" id="vocab"></div>
 <script>
-const BASE="https://e-r-f12.github.io/LEO-Y-APRENDO/vocabulario-realista/imagenes/bloque-12-ciudad/";
-const D=[
-["ciudad","ville","ciudad","🏙️"],
-["edificio","bâtiment","edificio","🏢"],
-["metro","métro","metro","🚇"],
-["taxi","taxi","taxi","🚕"],
-["semáforo","feu","semaforo","🚦"],
-["hospital","hôpital","hospital","🏥"],
-["banco","banque","banco","🏦"],
-["cine","cinéma","cine","🎬"],
-["biblioteca","bibliothèque","biblioteca","📚"],
-["museo","musée","museo","🏛️"],
-["mercado","marché","mercado","🛒"],
-["estación","gare","estacion","🚉"]
-];
-const g=document.getElementById('g');
-D.forEach(d=>{
-const c=document.createElement('div');c.className='card';
-c.innerHTML=`<img src="${BASE+d[2]}.jpg" onerror="probar(this,'${d[2]}')"><div class="emoji">${d[3]}</div><div class="es">ES: ${d[0]}</div><div class="fr">FR: ${d[1]}</div><button onclick="hablar('${d[0]}','es-ES')">🔊 ES</button><button onclick="hablar('${d[1]}','fr-FR')">🔊 FR</button>`;
-g.appendChild(c);});
-function probar(img,nombre){
-  const exts=['png','jpeg','webp','JPG','PNG'];
-  let i=0; img.onerror=null;
-  function sig(){ if(i>=exts.length){img.style.display='none';return;} img.src=BASE+nombre+'.'+exts[i++]; img.onerror=sig; }
-  sig();
+let datos=[]; let actual=null;
+// Diccionario FR por si el JSON no trae FR
+const FR_DIC={
+"ayuntamiento":"Mairie","banco":"Banque","biblioteca":"Bibliothèque","calle":"Rue","cine":"Cinéma","colegio":"École","escuela":"École","farmacia":"Pharmacie","hospital":"Hôpital","iglesia":"Église","mercado":"Marché","museo":"Musée","parque":"Parc","plaza":"Place","puente":"Pont","tienda":"Magasin","panadería":"Boulangerie","restaurante":"Restaurant","cafetería":"Café","cafeteria":"Café","estación":"Gare","tren":"Train","autobús":"Bus","autobus":"Bus","taxi":"Taxi","semáforo":"Feu tricolore","semaforo":"Feu tricolore","fuente":"Fontaine","jardín":"Jardin","jardin":"Jardin","castillo":"Château","casa":"Maison","edificio":"Immeuble","hotel":"Hôtel","correos":"Poste","policía":"Police","policia":"Police","bomberos":"Pompiers","teatro":"Théâtre","piscina":"Piscine","playa":"Plage","puerto":"Port","aeropuerto":"Aéroport","campo":"Campagne","pueblo":"Village","ciudad":"Ville","barrio":"Quartier","acera":"Trottoir","cruce":"Carrefour","esquina":"Coin de la rue","farola":"Lampadaire","papelera":"Poubelle","buzón":"Boîte aux lettres","buzon":"Boîte aux lettres","kiosco":"Kiosque","peluquería":"Salon de coiffure","peluqueria":"Salon de coiffure","carnicería":"Boucherie","carniceria":"Boucherie","pescadería":"Poissonnerie","pescaderia":"Poissonnerie","floristería":"Fleuriste","floristeria":"Fleuriste","zapatería":"Magasin de chaussures","zapateria":"Magasin de chaussures","supermercado":"Supermarché","quiosco":"Kiosque"
+};
+function getFR(item){
+  if(item.fr) return item.fr;
+  if(item.frances) return item.frances;
+  if(item.français) return item.français;
+  let k=(item.palabra||"").toLowerCase().trim();
+  if(FR_DIC[k]) return FR_DIC[k];
+  if(FR_DIC[item.palabra]) return FR_DIC[item.palabra];
+  return item.palabra;
 }
-function hablar(t,l){const u=new SpeechSynthesisUtterance(t);u.lang=l;speechSynthesis.speak(u);}
-</script></body></html>
+function getImg(item){ return item.imagen ? "../"+item.imagen.replace(/^(\.\.\/)+/,"") : ""; }
+function getFrase(item){ return item.frase||""; }
+function esc(s){ return String(s).replace(/'/g,"\\'"); }
+
+// Si no carga el JSON, usamos lista de emergencia para que no se quede en blanco
+const EMERGENCIA=[
+{palabra:"Ayuntamiento",imagen:"imagenes/bloque-12-ciudad/ayuntamiento.jpg",frase:"Voy al ayuntamiento"},
+{palabra:"Banco",imagen:"imagenes/bloque-12-ciudad/banco.jpg",frase:"Voy al banco"},
+{palabra:"Biblioteca",imagen:"imagenes/bloque-12-ciudad/biblioteca.jpg",frase:"Leo en la biblioteca"},
+{palabra:"Cine",imagen:"imagenes/bloque-12-ciudad/cine.jpg",frase:"Voy al cine"},
+{palabra:"Escuela",imagen:"imagenes/bloque-12-ciudad/escuela.jpg",frase:"Voy a la escuela"},
+{palabra:"Farmacia",imagen:"imagenes/bloque-12-ciudad/farmacia.jpg",frase:"Voy a la farmacia"},
+{palabra:"Hospital",imagen:"imagenes/bloque-12-ciudad/hospital.jpg",frase:"Voy al hospital"},
+{palabra:"Iglesia",imagen:"imagenes/bloque-12-ciudad/iglesia.jpg",frase:"Voy a la iglesia"},
+{palabra:"Mercado",imagen:"imagenes/bloque-12-ciudad/mercado.jpg",frase:"Compro en el mercado"},
+{palabra:"Museo",imagen:"imagenes/bloque-12-ciudad/museo.jpg",frase:"Visito el museo"},
+{palabra:"Parque",imagen:"imagenes/bloque-12-ciudad/parque.jpg",frase:"Juego en el parque"},
+{palabra:"Plaza",imagen:"imagenes/bloque-12-ciudad/plaza.jpg",frase:"Estoy en la plaza"},
+{palabra:"Tienda",imagen:"imagenes/bloque-12-ciudad/tienda.jpg",frase:"Compro en la tienda"},
+{palabra:"Panadería",imagen:"imagenes/bloque-12-ciudad/panaderia.jpg",frase:"Compro pan"},
+{palabra:"Estación",imagen:"imagenes/bloque-12-ciudad/estacion.jpg",frase:"Espero en la estación"},
+{palabra:"Teatro",imagen:"imagenes/bloque-12-ciudad/teatro.jpg",frase:"Voy al teatro"}
+];
+function pintarVocab(){
+  let v=document.getElementById('vocab'); v.innerHTML="";
+  datos.forEach(item=>{
+    let fr=getFR(item);
+    let d=document.createElement('div');
+    d.innerHTML=`<img src="${getImg(item)}" onerror="this.style.display='none'"><div><b>ES: ${item.palabra}</b></div><div class="fr">FR: ${fr}</div><div style="margin-top:6px"><button class="btn-es" onclick="event.stopPropagation();hablar('${esc(item.palabra)}','es-ES')">🔊 ES</button><button class="btn-fr" onclick="event.stopPropagation();hablar('${esc(fr.toLowerCase())}','fr-FR')">🔊 FR</button></div>`;
+    d.onclick=()=>{hablar(item.palabra,'es-ES'); setTimeout(()=>hablar(fr.toLowerCase(),'fr-FR'),900);};
+    v.appendChild(d);
+  });
+}
+fetch('../datos-bloque-12-ciudad.json').then(r=>r.json()).then(j=>{datos=j; pintarVocab();}).catch(()=>{datos=EMERGENCIA; pintarVocab();});
+setTimeout(()=>{ if(datos.length===0){datos=EMERGENCIA; pintarVocab();} },2000);
+
+function aleatorio(a){return a[Math.floor(Math.random()*a.length)];}
+function iniciarJuego(t){window.tipoJuego=t; siguiente();}
+function siguiente(){
+ if(!datos.length){document.getElementById('juego').innerHTML="<p>Cargando vocabulario...</p>"; return;}
+ actual=aleatorio(datos);
+ let fr=getFR(actual);
+ let d=document.getElementById('juego');
+ if(window.tipoJuego==1){
+  let ops=[actual.palabra]; while(ops.length<4){let o=aleatorio(datos).palabra; if(!ops.includes(o)) ops.push(o);} ops=ops.sort(()=>Math.random()-0.5);
+  d.innerHTML=`<img class="juego-img" src="${getImg(actual)}"><p class="frase">${getFrase(actual)}</p><p class="fr">FR: ${fr}</p><div class="opciones">${ops.map(o=>`<button onclick="comprobar('${esc(o)}')">${o}</button>`).join('')}</div><p><button class="btn-es" onclick="hablar('${esc(actual.palabra)}','es-ES')">🔊 Escuchar ES</button> <button class="btn-fr" onclick="hablar('${esc(fr.toLowerCase())}','fr-FR')">🔊 Écouter FR</button></p>`;
+ } else if(window.tipoJuego==2){
+  d.innerHTML=`<img class="juego-img" src="${getImg(actual)}"><p class="frase">${getFrase(actual)}</p><p>Escribe en <b>ESPAÑOL</b></p><p><input id="inputRespuesta" placeholder="Escribe en español" onkeydown="if(event.key==='Enter') comprobarTexto()"></p><button class="btn-es" onclick="comprobarTexto()">Comprobar</button> <button class="btn-es" onclick="hablar('${esc(actual.palabra)}','es-ES')">🔊</button>`;
+ } else if(window.tipoJuego==3){
+  let ops=[actual.palabra]; while(ops.length<4){let o=aleatorio(datos).palabra; if(!ops.includes(o)) ops.push(o);} ops=ops.sort(()=>Math.random()-0.5);
+  d.innerHTML=`<h2>🔊 Escucha ES</h2><button onclick="hablar('${esc(actual.palabra)}','es-ES')" style="font-size:30px;padding:20px;">🔊 Reproducir ES</button><div class="opciones" style="margin-top:20px;">${ops.map(o=>`<button onclick="comprobar('${esc(o)}')">${o}</button>`).join('')}</div><p class="frase">${getFrase(actual)}</p>`; setTimeout(()=>hablar(actual.palabra,'es-ES'),500);
+ } else if(window.tipoJuego==4){
+  d.innerHTML=`<img class="juego-img" src="${getImg(actual)}" id="imgMem"><p id="palMem" style="display:none;font-size:28px;font-weight:bold;">${actual.palabra} / ${fr}</p><p class="frase">${getFrase(actual)}</p><button class="btn-es" onclick="document.getElementById('palMem').style.display='block'">Mostrar palabra ES + FR</button><br><br><button class="btn-es" onclick="siguiente()">Siguiente ➡️</button>`;
+ } else if(window.tipoJuego==5){
+  let ops=[fr]; let usados=[actual.palabra]; while(ops.length<4){let cand=aleatorio(datos); let f=getFR(cand); if(!usados.includes(cand.palabra)){ops.push(f); usados.push(cand.palabra);} } ops=ops.sort(()=>Math.random()-0.5);
+  d.innerHTML=`<img class="juego-img" src="${getImg(actual)}"><p class="frase">${getFrase(actual)}</p><p>¿Cómo se dice <b>${actual.palabra}</b> en francés ?</p><div class="opciones">${ops.map(o=>`<button onclick="comprobarFR('${esc(o)}')">${o}</button>`).join('')}</div><p><button class="btn-fr" onclick="hablar('${esc(fr.toLowerCase())}','fr-FR')">🔊 Écouter FR</button></p>`;
+ } else if(window.tipoJuego==6){
+  let ops=[fr]; let usados=[actual.palabra]; while(ops.length<4){let cand=aleatorio(datos); let f=getFR(cand); if(!usados.includes(cand.palabra)){ops.push(f); usados.push(cand.palabra);} } ops=ops.sort(()=>Math.random()-0.5);
+  d.innerHTML=`<h2>🔊 Écoute FR 🇫🇷</h2><button onclick="hablar('${esc(fr.toLowerCase())}','fr-FR')" style="font-size:30px;padding:20px;">🔊 Reproducir FR</button><div class="opciones" style="margin-top:20px;">${ops.map(o=>`<button onclick="comprobarFR('${esc(o)}')">${o}</button>`).join('')}</div><p class="frase">${getFrase(actual)}</p>`; setTimeout(()=>hablar(fr.toLowerCase(),'fr-FR'),500);
+ } else if(window.tipoJuego==7){
+  d.innerHTML=`<img class="juego-img" src="${getImg(actual)}"><p class="frase">${getFrase(actual)}</p><p>Escribe en <b>FRANCÉS</b>: ¿Cómo se dice <b>${actual.palabra}</b> ?</p><p><input id="inputRespuesta" placeholder="Écris en français" onkeydown="if(event.key==='Enter') comprobarTextoFR()"></p><button class="btn-fr" onclick="comprobarTextoFR()">Comprobar</button> <button class="btn-fr" onclick="hablar('${esc(fr.toLowerCase())}','fr-FR')">🔊 FR</button>`;
+ }
+}
+function comprobar(r){ if(r.toLowerCase().trim()===actual.palabra.toLowerCase().trim()){ alert('¡Correcto! ✅ '+actual.palabra); siguiente(); } else { alert('Era: '+actual.palabra); } }
+function comprobarFR(r){ let fr=getFR(actual); if(r.toLowerCase().trim()===fr.toLowerCase().trim()){ alert('¡Correcto! ✅ '+actual.palabra+' = '+fr); siguiente(); } else { alert('Era: '+fr+' ('+actual.palabra+')'); } }
+function comprobarTexto(){ comprobar(document.getElementById('inputRespuesta').value); }
+function comprobarTextoFR(){ comprobarFR(document.getElementById('inputRespuesta').value); }
+function hablar(t,lang){ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang=lang||'es-ES'; u.rate=0.9; speechSynthesis.speak(u); }
+</script>
+</body>
+</html>
