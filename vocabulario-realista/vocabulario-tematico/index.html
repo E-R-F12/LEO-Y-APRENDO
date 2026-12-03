@@ -3,38 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vocabulario Temático - LEO Y APRENDO</title>
+<title>LEO Y APRENDO - Vocabulario Realista ES + FR</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-  body{background:#f1f5f9;color:#1e293b;padding:20px}
-  h1{text-align:center;font-size:2rem}
-  p.sub{text-align:center;color:#64748b;margin:8px 0 22px}
-  .grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .bloque{background:white;border-radius:14px;overflow:hidden;text-decoration:none;color:#1e293b;box-shadow:0 4px 14px rgba(0,0,0,.08);text-align:center;display:block}
-  .bloque img{width:100%;height:140px;object-fit:cover;display:block}
-  .bloque h2{color:#0284c7;font-size:1.2rem;padding:12px 8px 2px}
-  .bloque span{display:block;color:#64748b;padding-bottom:14px}
-  .bloque:nth-child(5){border:2px solid #22c55e}
-  .bloque:nth-child(5) h2{color:#16a34a}
-  @media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.bloque img{height:100px}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#fffdf7;color:#1e293b;padding:12px;padding-bottom:40px}
+a.volver{display:inline-block;margin:8px 0 10px;text-decoration:none;background:white;padding:10px 18px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.08);color:#ea580c;font-weight:bold}
+header{text-align:center;margin:10px 0 18px}
+header h1{font-size:2.2rem;color:#1e3a8a}
+header p{color:#64748b;margin-top:6px;font-size:1.1rem}
+header .fr{color:#0E7490;font-weight:bold}
+.buscador{max-width:700px;margin:0 auto 16px;text-align:center}
+.buscador input{width:90%;max-width:500px;padding:14px;border-radius:20px;border:3px solid #fde68a;font-size:1.1rem;text-align:center}
+.grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:white;border-radius:20px;padding:16px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.08);text-decoration:none;color:#1e293b;border:4px solid #fde68a;display:block}
+.card:hover{transform:scale(1.02);border-color:#ea580c}
+.card .emoji{font-size:3rem}
+.card h2{font-size:1.3rem;margin:8px 0 4px;color:#1e3a8a}
+.card p{color:#64748b;font-size:.95rem}
+.card .fr{color:#0E7490;font-weight:bold;font-style:italic}
+.card .tag{display:inline-block;margin-top:10px;background:#ea580c;color:#fff;padding:8px 18px;border-radius:20px;font-weight:bold;font-size:.95rem}
+.card .tag-fr{display:inline-block;margin-top:6px;background:#0E7490;color:#fff;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:.85rem}
+footer{text-align:center;color:#94a3b8;margin-top:24px;font-size:.9rem}
 </style>
 </head>
 <body>
-<h1>📚 LEO Y APRENDO</h1>
-<p class="sub">Vocabulario Temático - Elige un bloque</p>
-<div class="grid">
-<a class="bloque" href="bloque-1-saludos.html"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80"><h2>Bloque 1</h2><span>Saludos</span></a>
-<a class="bloque" href="bloque-2-casa.html"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80"><h2>Bloque 2</h2><span>Casa</span></a>
-<a class="bloque" href="bloque-3-comida.html"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80"><h2>Bloque 3</h2><span>Comida</span></a>
-<a class="bloque" href="bloque-4-escuela.html"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80"><h2>Bloque 4</h2><span>Escuela</span></a>
-<a class="bloque" href="bloque-5-animales.html"><img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=800&q=80"><h2>Bloque 5 ✨</h2><span>Animales (30) - ¡NUEVO!</span></a>
-<a class="bloque" href="bloque-6-familia.html"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80"><h2>Bloque 6</h2><span>Familia</span></a>
-<a class="bloque" href="bloque-7-pueblo.html"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80"><h2>Bloque 7</h2><span>Pueblo</span></a>
-<a class="bloque" href="bloque-8-ropa.html"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=800&q=80"><h2>Bloque 8</h2><span>Ropa</span></a>
-<a class="bloque" href="bloque-9-cuerpo.html"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80"><h2>Bloque 9</h2><span>Cuerpo</span></a>
-<a class="bloque" href="bloque-10-numeros.html"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=800&q=80"><h2>🔢 Bloque 10 - Los Números</h2><span>Los números</span></a>
-<a class="bloque" href="bloque-11-horas.html"><img src="../imagenes/bloque-11-horas/las-horas.jpg"><h2>🕐 Bloque 11 - Las Horas</h2><span>Las horas</span></a>
-<a class="bloque" href="bloque-12-ciudad.html"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80"><h2>🏙️ Bloque 12 - La Ciudad</h2><span>La ciudad</span></a>
+<a class="volver" href="../../index.html">⬅️ Volver a LEO Y APRENDO</a>
+<header>
+<h1>📚 VOCABULARIO REALISTA</h1>
+<p>Español + Francés - Pulsa en cada bloque para jugar y escuchar</p>
+<p class="fr">Espagnol + Français - Clique sur chaque bloc pour jouer et écouter 🔊 ES / 🔊 FR</p>
+</header>
+
+<div class="buscador">
+<input id="busca" placeholder="🔍 Busca: animales, ropa, cuerpo, números..." oninput="filtrar()">
 </div>
+
+<div class="grid" id="grid">
+
+<a class="card" href="bloque-1-saludos-copia.html" data-txt="saludos bonjour">
+<div class="emoji">👋</div><h2>1. SALUDOS</h2><p class="fr">1. SALUTATIONS</p><p>Hola, adiós, gracias...</p><span class="tag">Entrar ▶️</span><br><span class="tag-fr">🔊 ES + FR</span>
+</a>
+
+<a class="card" href="bloque-2-casa-copia.html" data-txt="casa maison">
+<div class="emoji">🏠</div><h2>2. CASA</h2><p class="fr">2. MAISON</p><p>Cocina, baño, dormitorio...</p><span class="tag">Entrar ▶️</span><br><span class="tag-fr">🔊 ES + FR</span>
+</a>
+
+<a class="card" href="bloque-3-comida-copia.html" data-txt="comida nourriture">
+<div class="emoji">🍎</div><h2>3. COMIDA</h2><p class="fr">3. NOURRITURE</p><p>Frutas, verduras, pan...</p><span class="tag">Entrar ▶️</span><br><span class="tag-fr">🔊 ES + FR</span>
+</a>
+
+<a class="card" href="bloque-4-escuela-copia.html" data-txt="escuela école">
+<div class="emoji">🏫</div><h2>4. ESCUELA</h2><p class="fr">4. ÉCOLE</p><p>Lápiz, libro, mesa...</p><span class="tag">Entrar ▶️</span><br><span class="tag-fr">🔊 ES + FR</span>
+</a>
+
+<a class="card" href="bloque-5-animales-copia.html" data-txt="animales animaux">
+<div class="emoji">🐶</div><h2>5. ANIMALES - 30</h2><p class="fr">5. ANIMAUX - 30</p><p>Perro, gato, león...</p><span class="tag">Entrar ▶️</span><br><span class="tag-fr">🔊 ES + FR</span>
+</a>
+
+<a class="card" href="bloque-6-familia-copia.html" data-txt="familia famille árbol genealógico">
+<div class="emoji">👨‍👩‍👧</div><h2>6. FAMILIA</h2><p class="fr">6. FAMILLE</p><p>Abuelo, mamá, primo...</p><span class="tag">Entrar ▶️</span><br><span class="tag-fr">🔊 ES + FR</span>
+</a>
+
+<a class="card" href="bloque-7-pueblo-copia.html" data-txt="pueblo village">
+<div class="emoji">🏘️</div><h2>7. PUEBLO - 30</h2><p class="fr">7. VILLAGE - 30</p><p>Casa, plaza, mercado...</p><span class="tag">Entrar ▶️</span><br><span class="tag-fr">🔊 ES + FR</span>
+</a>
+
+<a class="card" href="bloque-8-ropa-copia.html" data-txt="ropa vêtements">
+<div class="emoji">👕</div><h2>8. ROPA - 32</h2><p class="fr">8. VÊTEMENTS - 32</p><p>Camisa, pantalón, zapato...</p><span class="tag">Entrar ▶️</span><br><span class="tag-fr">🔊 ES + FR</span>
+</a>
+
+<a class="card" href="bloque-9-cuerpo-copia.html" data-txt="cuerpo corps">
+<div class="emoji">🧍</div><h2>9. CUERPO - 55</h2><p class="fr">9. CORPS - 55</p><p>Cabeza, mano, ojo...</p><span class="tag">Entrar ▶️</span><br><span class="tag-fr">🔊 ES + FR</span>
+</a>
+
+<a class="card" href="bloque-10-numeros-copia.html" data-txt="números nombres">
+<div class="emoji">🔢</div><h2>10. NÚMEROS - 146</h2><p class="fr">10. NOMBRES - 146</p><p>0 al 9.000.000</p><span class="tag">Entrar ▶️</span><br><span class="tag-fr">🔊 ES + FR</span>
+</a>
+
+<a class="card" href="bloque-11-horas-copia.html" data-txt="horas heures reloj">
+<div class="emoji">🕐</div><h2>11. HORAS 24H</h2><p class="fr">11. HEURES 24H</p><p>En punto, y media, menos cuarto...</p><span class="tag">Entrar ▶️</span><br><span class="tag-fr">🔊 ES + FR</span>
+</a>
+
+<a class="card" href="bloque-12-ciudad-copia.html" data-txt="ciudad ville">
+<div class="emoji">🏙️</div><h2>12. CIUDAD</h2><p class="fr">12. VILLE</p><p>Banco, museo, parque...</p><span class="tag">Entrar ▶️</span><br><span class="tag-fr">🔊 ES + FR</span>
+</a>
+
+</div>
+
+<footer>LEO Y APRENDO - Vocabulario Realista ES + FR 🇪🇸 🇫🇷</footer>
+
+<script>
+function filtrar(){
+  let q=document.getElementById('busca').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display = c.dataset.txt.includes(q) || c.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+  });
+}
+</script>
 </body>
 </html>
