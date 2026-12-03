@@ -1,34 +1,190 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bloque 10 - Números</title>
-<style>body{font-family:Arial,sans-serif;background:#fef9e7;margin:0;padding:16px}h1{text-align:center}h2{text-align:center;color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.card{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px #0002}.card img{width:100%;height:130px;object-fit:cover;border-radius:10px}.emoji{font-size:70px}.es{font-weight:bold;font-size:18px}.fr{color:#555}button{margin:4px;padding:8px 10px;border:0;border-radius:20px;background:#f1c40f;cursor:pointer}a{display:block;text-align:center;margin-top:20px}</style></head>
-<body><h1>BLOQUE 10 - NÚMEROS / BLOC 10 - NOMBRES</h1><h2>ES + FR + 🔊</h2><div class="grid" id="g"></div><a href="https://e-r-f12.github.io/LEO-Y-APRENDO/">⬅ Volver</a>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<title>BLOQUE 10 - NÚMEROS / NOMBRES</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}body{background:#f6f8fb;padding-bottom:40px}
+.header{background:white;padding:12px 3%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08);position:sticky;top:0;z-index:11;flex-wrap:wrap;gap:8px}.logo{font-weight:900;font-size:18px;color:#1e3a8a}nav{display:flex;flex-wrap:wrap;gap:6px}nav a{background:#f1f5f9;color:#1e3a8a;text-decoration:none;font-weight:800;font-size:11px;padding:7px 11px;border-radius:20px;border:1px solid #e2e8f0}nav a.active{background:#ffcc00;color:#000;border-color:#ffcc00}
+.barra{background:#0ea5e9;color:white;font-weight:900;padding:10px 14px;border-radius:8px;margin:14px 1% 8px;font-size:15px}.barra.sub{font-size:13px;background:#e0f2fe;color:#0c4a6e;margin-top:18px}.barra.grupo{font-size:12px;background:#fef3c7;color:#92400e;margin:10px 1% 6px;border-left:4px solid #f59e0b}
+.barra.decena{font-size:11px;background:#fff;color:#0c4a6e;margin:6px 1% 4px;border:1px dashed #7dd3fc;padding:6px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;padding:0 1% 10px}
+.grid.decena{grid-template-columns:repeat(10,1fr)}
+@media(max-width:1200px){.grid.decena{grid-template-columns:repeat(5,1fr)}}
+.tarjeta{background:white;border-radius:12px;padding:8px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.06);min-height:185px;position:relative}
+.num-img{width:100%;height:60px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;color:#0c4a6e;background:#f0f9ff;border-radius:10px;margin-bottom:5px}
+.tarjeta b{color:#b02a5c;text-transform:uppercase;font-size:11px;display:block;min-height:28px;line-height:12px}
+.tarjeta .fr{color:#0E7490;font-style:italic;font-size:12px;font-weight:bold;text-transform:lowercase}
+.tarjeta .fr::first-letter{text-transform:uppercase}
+.sep{font-family:'Dancing Script','Caveat',cursive;font-size:19px;color:#1e3a8a;font-weight:700;line-height:18px;letter-spacing:0.5px}
+.def{font-size:10px;color:#fff;background:#0ea5e9;padding:3px 5px;border-radius:6px;margin-top:4px;font-weight:800}.audio{position:absolute;top:4px;right:4px;background:#ffcc00;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:10px}.audio-fr{position:absolute;top:30px;right:4px;background:#0E7490;color:#fff;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:10px}
+.juego{background:white;margin:18px 1%;padding:16px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.08)}.juego h3{color:#0c4a6e;margin-bottom:12px}.opciones{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.opcion{border:2px solid #e2e8f0;border-radius:12px;padding:10px;cursor:pointer;background:#f8fafc;text-align:center;font-weight:800}.opcion.correcta{border-color:#22c55e;background:#dcfce7}.opcion.error{border-color:#ef4444;background:#fee2e2}.btn{background:#0c4a6e;color:white;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin-top:12px}
+</style></head><body>
+<div class="header"><div class="logo">📚 VOCABULARIO REALISTA</div><nav><a href="bloque-9-cuerpo-copia.html">9 CUERPO</a><a href="bloque-10-numeros-copia.html" class="active">10 NÚMEROS</a></nav></div>
+<div class="barra">10. BLOQUE 10 - NÚMEROS / NOMBRES - 146 números con letra ligada - ES + FR</div>
+<div class="barra sub">A) 0 al 100 / 0 à 100</div>
+<div class="barra grupo">🔢 A1) 0 al 20 / 0 à 20</div><div class="grid" id="grid0_20"></div>
+<div class="barra grupo">🔢 A2) 21 al 100 - Por decenas</div>
+<div class="barra decena">📍 21 al 30</div><div class="grid decena" id="grid21_30"></div>
+<div class="barra decena">📍 31 al 40</div><div class="grid decena" id="grid31_40"></div>
+<div class="barra decena">📍 41 al 50</div><div class="grid decena" id="grid41_50"></div>
+<div class="barra decena">📍 51 al 60</div><div class="grid decena" id="grid51_60"></div>
+<div class="barra decena">📍 61 al 70</div><div class="grid decena" id="grid61_70"></div>
+<div class="barra decena">📍 71 al 80</div><div class="grid decena" id="grid71_80"></div>
+<div class="barra decena">📍 81 al 90</div><div class="grid decena" id="grid81_90"></div>
+<div class="barra decena">📍 91 al 100</div><div class="grid decena" id="grid91_100"></div>
+<div class="barra sub">B) Grandes números / Grands nombres</div>
+<div class="barra grupo">💯 B1) 100 - 900</div><div class="grid" id="gridCent"></div>
+<div class="barra grupo">💰 B2) 1.000 - 9.000</div><div class="grid" id="gridMil"></div>
+<div class="barra grupo">🏦 B3) 10.000 - 90.000</div><div class="grid" id="grid10Mil"></div>
+<div class="barra grupo">🏛️ B4) 100.000 - 900.000</div><div class="grid" id="grid100Mil"></div>
+<div class="barra grupo">🌍 B5) 1.000.000 - 9.000.000</div><div class="grid" id="gridMillon"></div>
+<div class="juego"><h3>🎮 JUEGO 1: Escucha la PALABRA ES y elige el NÚMERO</h3><div id="pregunta1" style="font-size:22px;font-weight:900;color:#0c4a6e;text-align:center;margin-bottom:10px"></div><div class="opciones" id="opciones1"></div><div style="text-align:center"><button class="btn" onclick="nuevoJuego1()">Siguiente ▶️</button> <span id="puntos1"></span></div></div>
+<div class="juego"><h3>🎮 JUEGO 2: Ves el NÚMERO, elige la PALABRA ES</h3><div id="pregunta2" style="text-align:center"></div><div class="opciones" id="opciones2"></div><div style="text-align:center"><button class="btn" onclick="nuevoJuego2()">Siguiente ▶️</button> <span id="puntos2"></span></div></div>
+<div class="juego" style="background:#ecfeff;border:2px dashed #0E7490"><h3>🎮 JUEGO 3: Écoute le MOT FR et choisis le NOMBRE 🇫🇷</h3><div id="pregunta1fr" style="font-size:22px;font-weight:900;color:#0E7490;text-align:center;margin-bottom:10px"></div><div class="opciones" id="opciones1fr"></div><div style="text-align:center"><button class="btn" style="background:#0E7490" onclick="nuevoJuego1FR()">Suivant ▶️</button> <span id="puntos1fr"></span></div></div>
+<div class="juego" style="background:#ecfeff;border:2px dashed #0E7490"><h3>🎮 JUEGO 4: Ves el NÚMERO, elige la PALABRA FR 🇫🇷</h3><div id="pregunta2fr" style="text-align:center"></div><div class="opciones" id="opciones2fr"></div><div style="text-align:center"><button class="btn" style="background:#0E7490" onclick="nuevoJuego2FR()">Suivant ▶️</button> <span id="puntos2fr"></span></div></div>
 <script>
-const BASE="https://e-r-f12.github.io/LEO-Y-APRENDO/vocabulario-realista/imagenes/bloque-10-numeros/";
-const D=[
-["uno","un","uno","1️⃣"],
-["dos","deux","dos","2️⃣"],
-["tres","trois","tres","3️⃣"],
-["cuatro","quatre","cuatro","4️⃣"],
-["cinco","cinq","cinco","5️⃣"],
-["seis","six","seis","6️⃣"],
-["siete","sept","siete","7️⃣"],
-["ocho","huit","ocho","8️⃣"],
-["nueve","neuf","nueve","9️⃣"],
-["diez","dix","diez","🔟"],
-["once","onze","once","1️⃣1️⃣"],
-["doce","douze","doce","1️⃣2️⃣"]
-];
-const g=document.getElementById('g');
-D.forEach(d=>{
-const c=document.createElement('div');c.className='card';
-c.innerHTML=`<img src="${BASE+d[2]}.jpg" onerror="probar(this,'${d[2]}')"><div class="emoji">${d[3]}</div><div class="es">ES: ${d[0]}</div><div class="fr">FR: ${d[1]}</div><button onclick="hablar('${d[0]}','es-ES')">🔊 ES</button><button onclick="hablar('${d[1]}','fr-FR')">🔊 FR</button>`;
-g.appendChild(c);});
-function probar(img,nombre){
-  const exts=['png','jpeg','webp','JPG','PNG'];
-  let i=0; img.onerror=null;
-  function sig(){ if(i>=exts.length){img.style.display='none';return;} img.src=BASE+nombre+'.'+exts[i++]; img.onerror=sig; }
-  sig();
+function hablar(t,lang){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=lang||"es-ES";u.rate=0.85;speechSynthesis.speak(u);}
+function esc(s){return s.replace(/'/g,"\\'");}
+function numeroALetras(n){
+  if(n===0) return "cero";
+  const unidades=["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve"];
+  const especiales=["diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+  const decenas=["","diez","veinte","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"];
+  const centenasL=["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
+  function menor1000(num){
+    if(num===0) return "";
+    if(num===100) return "cien";
+    if(num<10) return unidades[num];
+    if(num>=10 && num<30) return especiales[num-10];
+    if(num<100){let d=Math.floor(num/10), u=num%10;if(u===0) return decenas[d];return decenas[d]+" y "+unidades[u];}
+    let c=Math.floor(num/100), resto=num%100;let txt=centenasL[c];if(resto===0) return txt;return txt+" "+menor1000(resto);
+  }
+  if(n<1000) return menor1000(n);
+  if(n<1000000){let miles=Math.floor(n/1000), resto=n%1000;let txtMiles=miles===1?"mil":menor1000(miles)+" mil";if(resto===0) return txtMiles;return txtMiles+" "+menor1000(resto);}
+  if(n<10000000){let millones=Math.floor(n/1000000), resto=n%1000000;let txtMill=millones===1?"un millón":menor1000(millones)+" millones";if(resto===0) return txtMill;return txtMill+" "+numeroALetras(resto);}
+  return n.toString();
 }
-function hablar(t,l){const u=new SpeechSynthesisUtterance(t);u.lang=l;speechSynthesis.speak(u);}
+// --- FRANCÉS ---
+function numeroFR(n){
+  if(n===0) return "zéro";
+  const u=["","un","deux","trois","quatre","cinq","six","sept","huit","neuf"];
+  const dizaine=["","dix","vingt","trente","quarante","cinquante","soixante"];
+  function moins100(num){
+    if(num<17) return ["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize"][num];
+    if(num<20) return "dix-"+u[num-10];
+    if(num<70){
+      let d=Math.floor(num/10), r=num%10;
+      if(r===0) return dizaine[d];
+      if(r===1) return dizaine[d]+" et un";
+      return dizaine[d]+"-"+u[r];
+    }
+    if(num<80){
+      if(num===71) return "soixante et onze";
+      return "soixante-"+moins100(num-60);
+    }
+    if(num<90){
+      if(num===80) return "quatre-vingts";
+      if(num===81) return "quatre-vingt-un";
+      return "quatre-vingt-"+u[num-80];
+    }
+    return "quatre-vingt-"+moins100(num-80);
+  }
+  function moins1000(num){
+    if(num<100) return moins100(num);
+    if(num===100) return "cent";
+    let c=Math.floor(num/100), r=num%100;
+    let txt = c===1 ? "cent" : u[c]+" cent"+(r===0?"s":"");
+    if(r===0) return txt;
+    return txt+" "+moins100(r);
+  }
+  if(n<1000) return moins1000(n);
+  if(n<1000000){
+    let m=Math.floor(n/1000), r=n%1000;
+    let txt = m===1 ? "mille" : moins1000(m)+" mille";
+    if(r===0) return txt;
+    return txt+" "+moins1000(r);
+  }
+  let mil=Math.floor(n/1000000), r=n%1000000;
+  let txt = mil===1 ? "un million" : moins1000(mil)+" millions";
+  if(r===0) return txt;
+  return txt+" "+numeroFR(r);
+}
+const numeros=[]; for(let i=0;i<=100;i++) numeros.push(i);
+const centenas=[100,200,300,400,500,600,700,800,900];
+const millares=[1000,2000,3000,4000,5000,6000,7000,8000,9000];
+const dMillares=[10000,20000,30000,40000,50000,60000,70000,80000,90000];
+const cMillares=[100000,200000,300000,400000,500000,600000,700000,800000,900000];
+const millones=[1000000,2000000,3000000,4000000,5000000,6000000,7000000,8000000,9000000];
+const todas=[...numeros,...centenas,...millares,...dMillares,...cMillares,...millones];
+function crearTarjetas(lista,id){
+ const g=document.getElementById(id);
+ lista.forEach(n=>{
+  let palabra=numeroALetras(n);
+  let fr=numeroFR(n);
+  let d=document.createElement("div");d.className="tarjeta";
+  d.innerHTML=`<button class="audio" onclick="hablar('${esc(palabra)}','es-ES')">🔊</button><button class="audio-fr" onclick="hablar('${esc(fr)}','fr-FR')">🔊</button>
+  <div class="num-img">${n.toLocaleString('es-ES')}</div>
+  <b>ES: ${palabra.toUpperCase()}</b>
+  <div class="fr">FR: ${fr}</div>
+  <div class="sep">${palabra}</div>
+  <div class="def">${n.toLocaleString('es-ES')}</div>`;
+  g.appendChild(d);
+ });
+}
+crearTarjetas(numeros.slice(0,21),"grid0_20");
+crearTarjetas(numeros.slice(21,31),"grid21_30");
+crearTarjetas(numeros.slice(31,41),"grid31_40");
+crearTarjetas(numeros.slice(41,51),"grid41_50");
+crearTarjetas(numeros.slice(51,61),"grid51_60");
+crearTarjetas(numeros.slice(61,71),"grid61_70");
+crearTarjetas(numeros.slice(71,81),"grid71_80");
+crearTarjetas(numeros.slice(81,91),"grid81_90");
+crearTarjetas(numeros.slice(91,101),"grid91_100");
+crearTarjetas(centenas,"gridCent");
+crearTarjetas(millares,"gridMil");
+crearTarjetas(dMillares,"grid10Mil");
+crearTarjetas(cMillares,"grid100Mil");
+crearTarjetas(millones,"gridMillon");
+let puntos1=0,c1=null;
+function nuevoJuego1(){
+ document.getElementById("opciones1").innerHTML="";
+ let e=todas[Math.floor(Math.random()*todas.length)];c1=e;
+ let pal=numeroALetras(e);
+ document.getElementById("pregunta1").innerText=`¿Dónde está "${pal}"?`;hablar(pal,'es-ES');
+ let ops=[e];while(ops.length<4){let r=todas[Math.floor(Math.random()*todas.length)];if(!ops.includes(r))ops.push(r);}ops.sort(()=>0.5-Math.random()).forEach(o=>{
+  let div=document.createElement("div");div.className="opcion";div.innerHTML=`<div style="font-size:22px">${o.toLocaleString('es-ES')}</div><div style="font-size:11px;font-family:'Dancing Script',cursive">${numeroALetras(o)}</div>`;div.onclick=()=>{if(o===c1){div.classList.add("correcta");puntos1++;}else{div.classList.add("error");}document.getElementById("puntos1").innerText="⭐ "+puntos1;};document.getElementById("opciones1").appendChild(div);
+ });
+}
+let puntos2=0,c2=null;
+function nuevoJuego2(){
+ document.getElementById("opciones2").innerHTML="";
+ let e=todas[Math.floor(Math.random()*todas.length)];c2=e;
+ document.getElementById("pregunta2").innerHTML=`<div style="font-size:44px;font-weight:900;color:#0c4a6e;background:white;padding:14px;border-radius:16px;display:inline-block;min-width:160px">${e.toLocaleString('es-ES')}</div>`;
+ let ops=[e];while(ops.length<4){let r=todas[Math.floor(Math.random()*todas.length)];if(!ops.includes(r))ops.push(r);}ops.sort(()=>0.5-Math.random()).forEach(o=>{
+  let pal=numeroALetras(o);
+  let div=document.createElement("div");div.className="opcion";div.innerHTML=`<div style="font-family:'Dancing Script',cursive;font-size:18px">${pal}</div><div style="font-size:11px">${pal.toUpperCase()}</div>`;div.onclick=()=>{if(o===c2){div.classList.add("correcta");puntos2++;}else{div.classList.add("error");}document.getElementById("puntos2").innerText="⭐ "+puntos2;};document.getElementById("opciones2").appendChild(div);
+ });
+}
+nuevoJuego1();nuevoJuego2();
+let puntos1fr=0,c1fr=null;
+function nuevoJuego1FR(){
+ document.getElementById("opciones1fr").innerHTML="";
+ let e=todas[Math.floor(Math.random()*todas.length)];c1fr=e;
+ let pal=numeroFR(e);
+ document.getElementById("pregunta1fr").innerText=`Où est "${pal}" ?`;hablar(pal,'fr-FR');
+ let ops=[e];while(ops.length<4){let r=todas[Math.floor(Math.random()*todas.length)];if(!ops.includes(r))ops.push(r);}ops.sort(()=>0.5-Math.random()).forEach(o=>{
+  let div=document.createElement("div");div.className="opcion";div.innerHTML=`<div style="font-size:22px">${o.toLocaleString('es-ES')}</div><div style="font-size:11px;font-family:'Dancing Script',cursive">${numeroFR(o)}</div>`;div.onclick=()=>{if(o===c1fr){div.classList.add("correcta");puntos1fr++;}else{div.classList.add("error");}document.getElementById("puntos1fr").innerText="⭐ "+puntos1fr;};document.getElementById("opciones1fr").appendChild(div);
+ });
+}
+let puntos2fr=0,c2fr=null;
+function nuevoJuego2FR(){
+ document.getElementById("opciones2fr").innerHTML="";
+ let e=todas[Math.floor(Math.random()*todas.length)];c2fr=e;
+ document.getElementById("pregunta2fr").innerHTML=`<div style="font-size:44px;font-weight:900;color:#0E7490;background:white;padding:14px;border-radius:16px;display:inline-block;min-width:160px">${e.toLocaleString('es-ES')}</div><div style="font-size:14px;margin-top:8px">Quel mot en français ?</div>`;
+ let ops=[e];while(ops.length<4){let r=todas[Math.floor(Math.random()*todas.length)];if(!ops.includes(r))ops.push(r);}ops.sort(()=>0.5-Math.random()).forEach(o=>{
+  let pal=numeroFR(o);
+  let div=document.createElement("div");div.className="opcion";div.innerHTML=`<div style="font-family:'Dancing Script',cursive;font-size:18px">${pal}</div><div style="font-size:11px">${pal.toUpperCase()}</div>`;div.onclick=()=>{if(o===c2fr){div.classList.add("correcta");puntos2fr++;}else{div.classList.add("error");}document.getElementById("puntos2fr").innerText="⭐ "+puntos2fr;};document.getElementById("opciones2fr").appendChild(div);
+ });
+}
+nuevoJuego1FR();nuevoJuego2FR();
 </script></body></html>
