@@ -1,28 +1,151 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloque 3 - Comida</title>
-<style>body{font-family:Arial,sans-serif;background:#fef9e7;margin:0;padding:16px}h1{text-align:center}h2{text-align:center;color:#666}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.card{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px #0002}.card img{width:100%;height:130px;object-fit:cover;border-radius:10px}.emoji{font-size:70px;display:none}.es{font-weight:bold;font-size:18px}.fr{color:#555}button{margin:4px;padding:8px 10px;border:0;border-radius:20px;background:#f1c40f;cursor:pointer}a{display:block;text-align:center;margin-top:20px}</style></head>
-<body><h1>BLOQUE 3 - COMIDA / BLOC 3 - NOURRITURE</h1><h2>ES + FR + 🔊</h2><div class="grid" id="g"></div><a href="https://e-r-f12.github.io/LEO-Y-APRENDO/">⬅ Volver</a>
+<style>
+body{font-family:Segoe UI,Arial;background:#fef9f2;margin:0;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:1100px;margin:20px auto}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.1);text-align:center;padding:12px;cursor:pointer;position:relative}
+.card img{width:110px;height:110px;object-fit:contain;background:#e6f0ff;border-radius:50%;padding:10px;margin:0 auto 6px;display:block}
+.palabra{font-weight:bold;text-transform:uppercase;font-size:13px}
+.fr{font-size:13px;color:#0E7490;font-style:italic;text-transform:lowercase}
+.fr::first-letter{text-transform:uppercase}
+.btns{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.btns button{border:none;padding:6px 10px;border-radius:20px;cursor:pointer;color:#fff;font-size:12px}
+.btn-es{background:#d35400}.btn-fr{background:#0E7490}
+.juegos{max-width:900px;margin:40px auto;background:#fff;padding:20px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.juego{margin:20px 0;padding:15px;border:2px dashed #ff8c42;border-radius:12px;text-align:center}
+.opciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.opciones img{cursor:pointer;border-radius:12px;width:90px;height:90px;object-fit:contain;background:#eef6ff;padding:8px;border:3px solid transparent}
+.opciones img.sel{border-color:#27ae60}
+.opciones button{padding:10px 14px;border:none;background:#eee;border-radius:8px;font-weight:bold;cursor:pointer}
+.opciones button.ok{background:#27ae60;color:#fff}
+.opciones button.bad{background:#e74c3c;color:#fff}
+.btn-grande{background:#d35400;color:#fff;padding:10px 16px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<h1 style="text-align:center;color:#d35400">🍎 BLOQUE 3 - COMIDA / BLOC 3 - NOURRITURE</h1>
+<p style="text-align:center"><a href="../../index.html">← Volver</a></p>
+<p id="contador" style="text-align:center;color:gray">Cargando...</p>
+<div class="grid" id="grid"></div>
+
+<div class="juegos">
+<h2 style="text-align:center">🎮 Juegos finales</h2>
+
+<div class="juego">
+<h3>1️⃣ 🔊 Adivina por el AUDIO en ESPAÑOL</h3>
+<button onclick="nuevoAudio('es')" class="btn-grande">🔊 Escuchar ES</button>
+<div class="opciones" id="optAudioES"></div>
+<p id="resAudioES"></p>
+</div>
+
+<div class="juego">
+<h3>2️⃣ 🔊 Adivina por el AUDIO en FRANCÉS</h3>
+<button onclick="nuevoAudio('fr')" class="btn-grande">🔊 Escuchar FR</button>
+<div class="opciones" id="optAudioFR"></div>
+<p id="resAudioFR"></p>
+</div>
+
+<div class="juego">
+<h3>3️⃣ 🖼️ Adivina por la IMAGEN - ¿Cómo se dice en francés?</h3>
+<div id="imgGrande" style="text-align:center"></div>
+<div class="opciones" id="optImagen"></div>
+<p id="resImagen"></p>
+<button onclick="nuevaImagen()" class="btn-grande">Siguiente ▶️</button>
+</div>
+
+<div style="text-align:center;margin-top:15px">
+<button onclick="location.reload()">🔄 Mezclar todo</button>
+</div>
+</div>
+
 <script>
-const BASE="https://e-r-f12.github.io/LEO-Y-APRENDO/vocabulario-realista/imagenes/bloque-3-comida/";
-const D=[
-["manzana","pomme","manzana.jpg","🍎"],
-["pan","pain","pan.jpg","🍞"],
-["leche","lait","leche.jpg","🥛"],
-["queso","fromage","queso.jpg","🧀"],
-["huevo","œuf","huevo.jpg","🥚"],
-["plátano","banane","platano.jpg","🍌"],
-["naranja","orange","naranja.jpg","🍊"],
-["fresa","fraise","fresa.jpg","🍓"],
-["zanahoria","carotte","zanahoria.jpg","🥕"],
-["tomate","tomate","tomate.jpg","🍅"],
-["patata","pomme de terre","patata.jpg","🥔"],
-["agua","eau","agua.jpg","💧"]
-];
-const g=document.getElementById('g');
-D.forEach(d=>{
-const c=document.createElement('div');c.className='card';
-c.innerHTML=`<img src="${BASE+d[2]}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="emoji">${d[3]}</div><div class="es">ES: ${d[0]}</div><div class="fr">FR: ${d[1]}</div><button onclick="hablar('${d[0]}','es-ES')">🔊 ES</button><button onclick="hablar('${d[1]}','fr-FR')">🔊 FR</button>`;
-g.appendChild(c);});
-function hablar(t,l){const u=new SpeechSynthesisUtterance(t);u.lang=l;speechSynthesis.speak(u);}
-</script></body></html>
+const RAW="https://raw.githubusercontent.com/e-r-f12/LEO-Y-APRENDO/main/vocabulario-realista/imagenes/bloque-3-comida/";
+const API="https://api.github.com/repos/e-r-f12/LEO-Y-APRENDO/contents/vocabulario-realista/imagenes/bloque-3-comida";
+
+// DICCIONARIO ES -> FR - si tu foto tiene otro nombre, se muestra igual en FR
+const FR={
+"agua":"eau","arroz":"riz","pan":"pain","leche":"lait","queso":"fromage","huevo":"œuf","huevos":"œufs",
+"pollo":"poulet","pescado":"poisson","carne":"viande","fruta":"fruit","verdura":"légume","verduras":"légumes",
+"manzana":"pomme","platano":"banane","plátano":"banane","banana":"banane","naranja":"orange","fresa":"fraise","fresas":"fraises",
+"uva":"raisin","uvas":"raisins","limon":"citron","limón":"citron","patata":"pomme de terre","patatas":"pommes de terre",
+"tomate":"tomate","zanahoria":"carotte","cebolla":"oignon","lechuga":"salade","chocolate":"chocolat","helado":"glace",
+"galleta":"biscuit","galletas":"biscuits","zumo":"jus","jugo":"jus","cafe":"café","café":"café","te":"thé","té":"thé",
+"azucar":"sucre","azúcar":"sucre","sal":"sel","mantequilla":"beurre","yogur":"yaourt","yogurt":"yaourt",
+"pera":"poire","melon":"melon","sandia":"pastèque","sandía":"pastèque","melocoton":"pêche","melocotón":"pêche",
+"cereza":"cerise","cerezas":"cerises","pina":"ananas","piña":"ananas","mango":"mangue","kiwi":"kiwi",
+"pan tostado":"pain grillé","bocadillo":"sandwich","pizza":"pizza","pasta":"pâtes","sopa":"soupe","ensalada":"salade",
+"pastel":"gâteau","tarta":"tarte","caramelo":"bonbon","caramelos":"bonbons","palomitas":"pop-corn","miel":"miel",
+"aceite":"huile","vinagre":"vinaigre","pimienta":"poivre","harina":"farine","tortilla":"omelette","jamon":"jambon","jamón":"jambon",
+"salchicha":"saucisse","hamburguesa":"hamburger","croissant":"croissant","mermelada":"confiture","cereales":"céréales",
+"maiz":"maïs","maíz":"maïs","guisantes":"petits pois","judias":"haricots","judías":"haricots","ajo":"ail","pepino":"concombre",
+"pimiento":"poivron","calabaza":"citrouille","brocoli":"brocoli","brocoli":"brocoli","coliflor":"chou-fleur","apio":"céleri",
+"limonada":"limonade","refresco":"soda","cerveza":"bière","vino":"vin","desayuno":"petit-déjeuner","comida":"repas","cena":"dîner"
+};
+function traducir(t){
+  const k=t.toLowerCase().trim();
+  return FR[k] || k;
+}
+function hablar(t,lang='es-ES'){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t.toLowerCase());u.lang=lang;u.rate=0.85;speechSynthesis.speak(u);}
+function esc(s){return s.replace(/'/g,"\\'");}
+let listaGlobal=[]; let actualAudioES=null, actualAudioFR=null, actualImagen=null;
+
+fetch(API).then(r=>r.json()).then(files=>{
+  let lista=files.filter(f=>f.type==='file' && /\.(jpe?g|png|webp)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name));
+  listaGlobal=lista.map(f=>{
+    const texto=f.name.replace(/\.[^/.]+$/,'').replace(/[-_]/g,' ');
+    return {file:f.name, texto:texto, fr:traducir(texto)};
+  });
+  document.getElementById('contador').textContent=`¡Perfecto! ${lista.length} fotos encontradas`;
+  const grid=document.getElementById('grid');
+  listaGlobal.forEach(o=>{
+    let div=document.createElement('div');div.className='card';
+    div.innerHTML=`<img src="${RAW+encodeURI(o.file)}" loading="lazy"><div class="palabra">ES: ${o.texto}</div><div class="fr">FR: ${o.fr}</div><div class="btns"><button class="btn-es" onclick="event.stopPropagation();hablar('${esc(o.texto)}','es-ES')">🔊 ES</button><button class="btn-fr" onclick="event.stopPropagation();hablar('${esc(o.fr)}','fr-FR')">🔊 FR</button></div>`;
+    div.onclick=()=>hablar(o.texto,'es-ES');
+    grid.appendChild(div);
+  });
+  nuevoAudio('es'); nuevoAudio('fr'); nuevaImagen();
+});
+
+function mezclar(a){return a.sort(()=>Math.random()-0.5)}
+
+function nuevoAudio(idioma){
+  if(!listaGlobal.length) return;
+  const esEspanol = idioma==='es';
+  let opciones=mezclar([...listaGlobal]).slice(0,4);
+  let actual=opciones[Math.floor(Math.random()*4)];
+  if(esEspanol) actualAudioES=actual; else actualAudioFR=actual;
+  const texto = esEspanol? actual.texto : actual.fr;
+  hablar(texto, esEspanol?'es-ES':'fr-FR');
+  let cont=document.getElementById(esEspanol?'optAudioES':'optAudioFR'); cont.innerHTML='';
+  document.getElementById(esEspanol?'resAudioES':'resAudioFR').textContent='';
+  opciones.forEach(o=>{
+    let img=document.createElement('img'); img.src=RAW+encodeURI(o.file);
+    img.onclick=()=>{
+      if(o.file===actual.file){document.getElementById(esEspanol?'resAudioES':'resAudioFR').textContent='✅ ¡Correcto! Es '+texto; hablar('correcto '+texto, esEspanol?'es-ES':'fr-FR'); setTimeout(()=>nuevoAudio(idioma),1500)}
+      else{document.getElementById(esEspanol?'resAudioES':'resAudioFR').textContent='❌ Prueba otra'; hablar('intenta de nuevo','es-ES')}
+    };
+    cont.appendChild(img);
+  });
+}
+
+function nuevaImagen(){
+  if(!listaGlobal.length) return;
+  let opciones=mezclar([...listaGlobal]).slice(0,4);
+  actualImagen=opciones[Math.floor(Math.random()*4)];
+  document.getElementById('imgGrande').innerHTML=`<img src="${RAW+encodeURI(actualImagen.file)}" style="width:140px;height:140px;background:#e6f0ff;border-radius:50%;padding:10px"><p>ES: <b>${actualImagen.texto}</b></p><p><button onclick="hablar('${esc(actualImagen.texto)}','es-ES')" class="btn-grande">🔊 Escuchar ES</button> <button onclick="hablar('${esc(actualImagen.fr)}','fr-FR')" class="btn-grande" style="background:#0E7490">🔊 Escuchar FR</button></p>`;
+  let cont=document.getElementById('optImagen'); cont.innerHTML=''; document.getElementById('resImagen').textContent='';
+  mezclar(opciones).forEach(o=>{
+    let btn=document.createElement('button'); btn.textContent=o.fr.toUpperCase();
+    btn.onclick=()=>{
+      if(o.file===actualImagen.file){btn.classList.add('ok'); document.getElementById('resImagen').textContent='✅ ¡Muy bien!'; hablar('muy bien','es-ES')}
+      else{btn.classList.add('bad'); document.getElementById('resImagen').textContent='❌ Era '+actualImagen.fr.toUpperCase()}
+    };
+    cont.appendChild(btn);
+  });
+}
+</script>
+</body>
+</html>
