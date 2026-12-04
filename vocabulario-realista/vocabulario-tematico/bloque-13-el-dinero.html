@@ -7,7 +7,6 @@
 <style>
 body{font-family:sans-serif;background:#fffbeb;margin:0;padding:20px;text-align:center}
 h1{color:#92400e}
-.top{max-width:900px;margin:0 auto}
 .menu button{margin:5px;padding:12px 18px;font-size:15px;border-radius:12px;border:0;background:#92400e;color:white;cursor:pointer}
 .menu button.fr-btn{background:#0E7490}
 .menu button.gold-btn{background:#B45309}
@@ -15,32 +14,23 @@ h1{color:#92400e}
 .opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
 .opciones button{padding:14px;font-size:18px;border-radius:10px;border:2px solid #92400e;background:white;cursor:pointer}
 #inputRespuesta{padding:12px;font-size:22px;width:85%;border-radius:8px;border:2px solid #92400e;text-align:center}
-.frase{font-style:italic;color:#555;margin-top:10px}
 .fr{color:#0E7490;font-style:italic;font-weight:bold}
 .btn-es{background:#92400e;color:#fff;border:0;padding:12px 20px;border-radius:12px;cursor:pointer;font-size:16px;margin:4px}
 .btn-fr{background:#0E7490;color:#fff;border:0;padding:12px 20px;border-radius:12px;cursor:pointer;font-size:16px;margin:4px}
 .vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:1000px;margin:20px auto}
 .vocab>div{background:#fff;padding:12px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.1);cursor:pointer}
-img.foto{width:100%;height:110px;object-fit:contain;border-radius:10px;background:#fff}
-img.foto-billete{width:100%;height:90px;object-fit:contain;border-radius:6px;background:#fff}
-.moneda{width:110px;height:110px;border-radius:50%;margin:0 auto 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;border:4px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
-.cobre{background:radial-gradient(circle,#FDBA74,#C2410C);color:#fff}
-.oro{background:radial-gradient(circle,#FDE68A,#D97706);color:#7C2D12}
-.bimi{background:radial-gradient(circle,#FEF3C7 0 55%,#E2E8F0 55%);color:#7C2D12}
-.billete{height:62px;border-radius:8px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#fff}
-.b5{background:#9CA3AF}.b10{background:#DC2626}.b20{background:#2563EB}.b50{background:#EA580C}.b100{background:#16A34A}.b200{background:#CA8A04}.b500{background:#7C3AED}
-.combo{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:15px 0}
-.combo img{width:90px;height:70px;object-fit:contain;background:#fff;border-radius:8px}
-.combo .moneda{width:70px;height:70px;font-size:15px;margin:0}
-.combo .billete{width:110px;height:48px;font-size:15px;margin:0}
+img.foto{width:100%;height:130px;object-fit:contain;border-radius:10px;background:#fff}
+img.foto-billete{width:100%;height:95px;object-fit:contain;border-radius:6px;background:#fff}
+.combo{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:15px 0}
+.combo img{width:95px;height:75px;object-fit:contain;background:#fff;border-radius:8px}
 .volver{display:inline-block;margin:15px;background:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;color:#92400e;font-weight:bold;border:2px solid #92400e}
 </style>
 </head>
 <body>
 <a class="volver" href="../index.html">⬅️ Volver</a>
 <h1>💶 Bloque 13 - El Dinero / L'Argent</h1>
-<p>Monedas y billetes reales de euro • Pièces et billets réels en euros</p>
-<div class="top menu">
+<p>Monedas y billetes reales de euro • Pièces et billets réels</p>
+<div class="menu">
 <button onclick="iniciarJuego(1)">1️⃣ Imagen → Palabra ES</button>
 <button onclick="iniciarJuego(2)">2️⃣ Escribe ES</button>
 <button onclick="iniciarJuego(3)">3️⃣ Escucha ES 🔊</button>
@@ -48,7 +38,7 @@ img.foto-billete{width:100%;height:90px;object-fit:contain;border-radius:6px;bac
 <button class="fr-btn" onclick="iniciarJuego(5)">5️⃣ Imagen → Palabra FR 🇫🇷</button>
 <button class="fr-btn" onclick="iniciarJuego(6)">6️⃣ Escucha FR 🔊🇫🇷</button>
 <button class="fr-btn" onclick="iniciarJuego(7)">7️⃣ Escribe FR 🇫🇷</button><br>
-<button class="gold-btn" onclick="iniciarJuego(8)">8️⃣ 💰 Combinación → ¿Cuánto hay? ES+FR</button>
+<button class="gold-btn" onclick="iniciarJuego(8)">8️⃣ 💰 Combinación → ¿Cuánto hay?</button>
 <button class="gold-btn" onclick="iniciarJuego(9)">9️⃣ 🔊 Escucha la cantidad → Elige FR</button>
 <button class="gold-btn" onclick="iniciarJuego(10)">🔟 ✍️ Escribe la cantidad en FR</button>
 </div>
@@ -57,36 +47,32 @@ img.foto-billete{width:100%;height:90px;object-fit:contain;border-radius:6px;bac
 <div class="vocab" id="vocab"></div>
 <script>
 const datos=[
-{palabra:"Un céntimo",fr:"Un centime",valor:0.01,tipo:"moneda",clase:"cobre",simbolo:"1¢",img:"https://upload.wikimedia.org/wikipedia/commons/8/8a/1_cent_euro_coin_%28common_side%29.png"},
-{palabra:"Dos céntimos",fr:"Deux centimes",valor:0.02,tipo:"moneda",clase:"cobre",simbolo:"2¢",img:"https://upload.wikimedia.org/wikipedia/commons/7/78/2_cent_euro_coin_%28common_side%29.png"},
-{palabra:"Cinco céntimos",fr:"Cinq centimes",valor:0.05,tipo:"moneda",clase:"cobre",simbolo:"5¢",img:"https://upload.wikimedia.org/wikipedia/commons/2/2b/5_cent_euro_coin_%28common_side%29.png"},
-{palabra:"Diez céntimos",fr:"Dix centimes",valor:0.10,tipo:"moneda",clase:"oro",simbolo:"10¢",img:"https://upload.wikimedia.org/wikipedia/commons/9/9f/10_cent_euro_coin_%28common_side%29.png"},
-{palabra:"Veinte céntimos",fr:"Vingt centimes",valor:0.20,tipo:"moneda",clase:"oro",simbolo:"20¢",img:"https://upload.wikimedia.org/wikipedia/commons/5/5d/20_cent_euro_coin_%28common_side%29.png"},
-{palabra:"Cincuenta céntimos",fr:"Cinquante centimes",valor:0.50,tipo:"moneda",clase:"oro",simbolo:"50¢",img:"https://upload.wikimedia.org/wikipedia/commons/5/5a/50_cent_euro_coin_%28common_side%29.png"},
-{palabra:"Un euro",fr:"Un euro",valor:1,tipo:"moneda",clase:"bimi",simbolo:"1€",img:"https://upload.wikimedia.org/wikipedia/commons/4/4e/1_euro_coin_%28common_side%29.png"},
-{palabra:"Dos euros",fr:"Deux euros",valor:2,tipo:"moneda",clase:"bimi",simbolo:"2€",img:"https://upload.wikimedia.org/wikipedia/commons/3/3d/2_euro_coin_%28common_side%29.png"},
-{palabra:"Billete de cinco euros",fr:"Billet de cinq euros",valor:5,tipo:"billete",clase:"b5",simbolo:"5€",img:"https://upload.wikimedia.org/wikipedia/commons/4/4a/5_euro_banknote_obverse.jpg"},
-{palabra:"Billete de diez euros",fr:"Billet de dix euros",valor:10,tipo:"billete",clase:"b10",simbolo:"10€",img:"https://upload.wikimedia.org/wikipedia/commons/3/33/10_euro_banknote_obverse.jpg"},
-{palabra:"Billete de veinte euros",fr:"Billet de vingt euros",valor:20,tipo:"billete",clase:"b20",simbolo:"20€",img:"https://upload.wikimedia.org/wikipedia/commons/3/3d/20_euro_banknote_obverse.jpg"},
-{palabra:"Billete de cincuenta euros",fr:"Billet de cinquante euros",valor:50,tipo:"billete",clase:"b50",simbolo:"50€",img:"https://upload.wikimedia.org/wikipedia/commons/a/a2/50_euro_banknote_obverse.jpg"},
-{palabra:"Billete de cien euros",fr:"Billet de cent euros",valor:100,tipo:"billete",clase:"b100",simbolo:"100€",img:"https://upload.wikimedia.org/wikipedia/commons/7/7b/100_euro_banknote_obverse.jpg"},
-{palabra:"Billete de doscientos euros",fr:"Billet de deux cents euros",valor:200,tipo:"billete",clase:"b200",simbolo:"200€",img:"https://upload.wikimedia.org/wikipedia/commons/5/5c/200_euro_banknote_obverse.jpg"},
-{palabra:"Billete de quinientos euros",fr:"Billet de cinq cents euros",valor:500,tipo:"billete",clase:"b500",simbolo:"500€",img:"https://upload.wikimedia.org/wikipedia/commons/d/d9/500_euro_banknote_obverse.jpg"},
-{palabra:"Monedero",fr:"Porte-monnaie",valor:null,tipo:"objeto",simbolo:"👛",img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=400"},
-{palabra:"Cartera",fr:"Portefeuille",valor:null,tipo:"objeto",simbolo:"👝",img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=400"},
-{palabra:"Tarjeta",fr:"Carte bancaire",valor:null,tipo:"objeto",simbolo:"💳",img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400"},
-{palabra:"Cambio",fr:"La monnaie",valor:null,tipo:"objeto",simbolo:"🪙",img:"https://images.unsplash.com/photo-1554672408-730436b60dde?w=400"},
-{palabra:"Precio",fr:"Le prix",valor:null,tipo:"objeto",simbolo:"🏷️",img:"https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=400"}
+{palabra:"Un céntimo",fr:"Un centime",valor:0.01,img:"https://en.wikipedia.org/wiki/Special:FilePath/1_cent_euro_coin_common_side.png?width=400"},
+{palabra:"Dos céntimos",fr:"Deux centimes",valor:0.02,img:"https://en.wikipedia.org/wiki/Special:FilePath/2_eurocent_common_1999.png?width=400"},
+{palabra:"Cinco céntimos",fr:"Cinq centimes",valor:0.05,img:"https://en.wikipedia.org/wiki/Special:FilePath/5_eurocent_common_1999.png?width=400"},
+{palabra:"Diez céntimos",fr:"Dix centimes",valor:0.10,img:"https://en.wikipedia.org/wiki/Special:FilePath/Common_face_of_10_cent_euro_coin_(first_series).jpeg?width=400"},
+{palabra:"Veinte céntimos",fr:"Vingt centimes",valor:0.20,img:"https://en.wikipedia.org/wiki/Special:FilePath/Common_face_of_20_cent_euro_coin_(first_series).jpeg?width=400"},
+{palabra:"Cincuenta céntimos",fr:"Cinquante centimes",valor:0.50,img:"https://en.wikipedia.org/wiki/Special:FilePath/Common_face_of_50_cent_euro_coin_(first_series).jpeg?width=400"},
+{palabra:"Un euro",fr:"Un euro",valor:1,img:"https://en.wikipedia.org/wiki/Special:FilePath/1_euro_coin_common_side.png?width=400"},
+{palabra:"Dos euros",fr:"Deux euros",valor:2,img:"https://en.wikipedia.org/wiki/Special:FilePath/2_euro_coin_common_side.png?width=400"},
+{palabra:"Billete de cinco euros",fr:"Billet de cinq euros",valor:5,img:"https://en.wikipedia.org/wiki/Special:FilePath/5_euro_banknote_obverse.jpg?width=600"},
+{palabra:"Billete de diez euros",fr:"Billet de dix euros",valor:10,img:"https://en.wikipedia.org/wiki/Special:FilePath/10_euro_banknote_obverse.jpg?width=600"},
+{palabra:"Billete de veinte euros",fr:"Billet de vingt euros",valor:20,img:"https://en.wikipedia.org/wiki/Special:FilePath/20_euro_banknote_obverse.jpg?width=600"},
+{palabra:"Billete de cincuenta euros",fr:"Billet de cinquante euros",valor:50,img:"https://en.wikipedia.org/wiki/Special:FilePath/50_euro_banknote_obverse.jpg?width=600"},
+{palabra:"Billete de cien euros",fr:"Billet de cent euros",valor:100,img:"https://en.wikipedia.org/wiki/Special:FilePath/100_euro_banknote_obverse.jpg?width=600"},
+{palabra:"Billete de doscientos euros",fr:"Billet de deux cents euros",valor:200,img:"https://en.wikipedia.org/wiki/Special:FilePath/200_euro_banknote_obverse.jpg?width=600"},
+{palabra:"Monedero",fr:"Porte-monnaie",valor:null,img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=400"},
+{palabra:"Cartera",fr:"Portefeuille",valor:null,img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=400"},
+{palabra:"Tarjeta",fr:"Carte bancaire",valor:null,img:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400"},
+{palabra:"Cambio",fr:"La monnaie",valor:null,img:"https://images.unsplash.com/photo-1554672408-730436b60dde?w=400"},
+{palabra:"Precio",fr:"Le prix",valor:null,img:"https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=400"}
 ];
 let actual=null, totalActual=0;
 function esc(s){return String(s).replace(/'/g,"\\'");}
-function visual(item,peq){
-  let fallback = item.tipo==="moneda" ? `<div class="moneda ${item.clase}">${item.simbolo}</div>` : item.tipo==="billete" ? `<div class="billete ${item.clase}">${item.simbolo} • EURO</div>` : `<div style="font-size:60px">${item.simbolo}</div>`;
-  if(item.img){
-    let cls = item.tipo==="billete" ? "foto-billete" : "foto";
-    return `<img class="${cls}" src="${item.img}" alt="${item.palabra}" onerror="this.outerHTML='${fallback.replace(/'/g,"\\'")}'">`;
-  }
-  return fallback;
+function visual(item){
+  let cls=(item.valor!==null && item.valor<5) ? "foto" : "foto-billete";
+  if(item.valor===null) cls="foto";
+  return `<img class="${cls}" src="${item.img}" alt="${item.palabra}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1554672408-730436b60dde?w=400'">`;
 }
 function pintarVocab(){
   let v=document.getElementById('vocab'); v.innerHTML="";
@@ -102,27 +88,25 @@ function aleatorio(a){return a[Math.floor(Math.random()*a.length)];}
 function iniciarJuego(t){window.tipoJuego=t; siguiente();}
 function crearCombo(){
   let conValor=datos.filter(d=>d.valor!==null);
-  let n=2+Math.floor(Math.random()*3);
-  let combo=[]; let total=0;
+  let n=2+Math.floor(Math.random()*3); let combo=[]; let total=0;
   for(let i=0;i<n;i++){ let p=aleatorio(conValor); combo.push(p); total+=p.valor; }
-  total=Math.round(total*100)/100;
-  return {combo,total};
+  return {combo,total:Math.round(total*100)/100};
 }
-function textoCantidad(total){ return total.toFixed(2).replace(".",",")+" euros"; }
+function textoCantidad(t){ return t.toFixed(2).replace(".",",")+" euros"; }
 function siguiente(){
   let d=document.getElementById('juego');
   if(window.tipoJuego>=8){
     let c=crearCombo(); totalActual=c.total;
-    let htmlCombo=c.combo.map(p=>visual(p,true)).join('');
+    let htmlCombo=c.combo.map(p=>visual(p)).join('');
     if(window.tipoJuego==8){
       let ops=[c.total]; while(ops.length<4){ let cc=crearCombo(); if(!ops.includes(cc.total)) ops.push(cc.total); } ops.sort((a,b)=>a-b);
-      d.innerHTML=`<h2>💰 ¿Cuánto hay?</h2><div class="combo">${htmlCombo}</div><p>¿Cuánto dinero hay en total?</p><div class="opciones">${ops.map(o=>`<button onclick="comprobarCombo(${o})">${o.toFixed(2).replace(".",",")} €</button>`).join('')}</div><p><button class="btn-es" onclick="hablar('${esc(textoCantidad(c.total))}','es-ES')">🔊 Escuchar ES</button> <button class="btn-fr" onclick="hablar('${esc(textoCantidad(c.total))}','fr-FR')">🔊 Écouter FR</button></p><p class="fr">FR: ${textoCantidad(c.total)}</p>`;
+      d.innerHTML=`<h2>💰 ¿Cuánto hay?</h2><div class="combo">${htmlCombo}</div><div class="opciones">${ops.map(o=>`<button onclick="comprobarCombo(${o})">${o.toFixed(2).replace(".",",")} €</button>`).join('')}</div><p><button class="btn-es" onclick="hablar('${esc(textoCantidad(c.total))}','es-ES')">🔊 ES</button> <button class="btn-fr" onclick="hablar('${esc(textoCantidad(c.total))}','fr-FR')">🔊 FR</button></p>`;
     } else if(window.tipoJuego==9){
       let ops=[c.total]; while(ops.length<4){ let cc=crearCombo(); if(!ops.includes(cc.total)) ops.push(cc.total); } ops.sort((a,b)=>a-b);
-      d.innerHTML=`<h2>🔊 Écoute FR - ¿Cuánto hay?</h2><button onclick="hablar('${esc(textoCantidad(c.total))}','fr-FR')" style="font-size:30px;padding:20px;">🔊 Reproducir FR</button><div class="combo">${htmlCombo}</div><p>Escucha en francés y elige la cantidad</p><div class="opciones">${ops.map(o=>`<button onclick="comprobarCombo(${o})">${o.toFixed(2).replace(".",",")} €</button>`).join('')}</div>`;
+      d.innerHTML=`<h2>🔊 Écoute FR</h2><button onclick="hablar('${esc(textoCantidad(c.total))}','fr-FR')" style="font-size:30px;padding:20px;">🔊 Reproducir FR</button><div class="combo">${htmlCombo}</div><div class="opciones">${ops.map(o=>`<button onclick="comprobarCombo(${o})">${o.toFixed(2).replace(".",",")} €</button>`).join('')}</div>`;
       setTimeout(()=>hablar(textoCantidad(c.total),'fr-FR'),500);
     } else if(window.tipoJuego==10){
-      d.innerHTML=`<h2>✍️ Escribe la cantidad en FR</h2><div class="combo">${htmlCombo}</div><p>¿Cuánto hay? Escribe con coma, ejemplo: <b>7,35 euros</b></p><p><input id="inputRespuesta" placeholder="Ej: 7,35 euros" onkeydown="if(event.key==='Enter') comprobarComboTexto()"></p><button class="btn-fr" onclick="comprobarComboTexto()">Comprobar</button> <button class="btn-fr" onclick="hablar('${esc(textoCantidad(c.total))}','fr-FR')">🔊 FR</button><p class="frase">En ES sería: ${textoCantidad(c.total)}</p>`;
+      d.innerHTML=`<h2>✍️ Escribe la cantidad en FR</h2><div class="combo">${htmlCombo}</div><p><input id="inputRespuesta" placeholder="Ej: 7,35 euros" onkeydown="if(event.key==='Enter') comprobarComboTexto()"></p><button class="btn-fr" onclick="comprobarComboTexto()">Comprobar</button> <button class="btn-fr" onclick="hablar('${esc(textoCantidad(c.total))}','fr-FR')">🔊 FR</button>`;
     }
     return;
   }
@@ -131,7 +115,7 @@ function siguiente(){
     let ops=[actual.palabra]; while(ops.length<4){let o=aleatorio(datos).palabra; if(!ops.includes(o)) ops.push(o);} ops=ops.sort(()=>Math.random()-0.5);
     d.innerHTML=visual(actual)+`<p class="fr">FR: ${actual.fr}</p><div class="opciones">${ops.map(o=>`<button onclick="comprobar('${esc(o)}')">${o}</button>`).join('')}</div><p><button class="btn-es" onclick="hablar('${esc(actual.palabra)}','es-ES')">🔊 ES</button> <button class="btn-fr" onclick="hablar('${esc(actual.fr)}','fr-FR')">🔊 FR</button></p>`;
   } else if(window.tipoJuego==2){
-    d.innerHTML=visual(actual)+`<p>Escribe en <b>ESPAÑOL</b></p><p><input id="inputRespuesta" placeholder="Escribe en español" onkeydown="if(event.key==='Enter') comprobarTexto()"></p><button class="btn-es" onclick="comprobarTexto()">Comprobar</button> <button class="btn-es" onclick="hablar('${esc(actual.palabra)}','es-ES')">🔊</button>`;
+    d.innerHTML=visual(actual)+`<p>Escribe en <b>ESPAÑOL</b></p><p><input id="inputRespuesta" placeholder="Escribe en español" onkeydown="if(event.key==='Enter') comprobarTexto()"></p><button class="btn-es" onclick="comprobarTexto()">Comprobar</button>`;
   } else if(window.tipoJuego==3){
     let ops=[actual.palabra]; while(ops.length<4){let o=aleatorio(datos).palabra; if(!ops.includes(o)) ops.push(o);} ops=ops.sort(()=>Math.random()-0.5);
     d.innerHTML=`<h2>🔊 Escucha ES</h2><button onclick="hablar('${esc(actual.palabra)}','es-ES')" style="font-size:30px;padding:20px;">🔊 Reproducir ES</button><div class="opciones" style="margin-top:20px;">${ops.map(o=>`<button onclick="comprobar('${esc(o)}')">${o}</button>`).join('')}</div>`; setTimeout(()=>hablar(actual.palabra,'es-ES'),500);
@@ -148,10 +132,10 @@ function siguiente(){
   }
 }
 function comprobar(r){ if(r.toLowerCase().trim()===actual.palabra.toLowerCase().trim()){ alert('¡Correcto! ✅ '+actual.palabra); siguiente(); } else { alert('Era: '+actual.palabra); } }
-function comprobarFR(r){ if(r.toLowerCase().trim()===actual.fr.toLowerCase().trim()){ alert('¡Correcto! ✅ '+actual.palabra+' = '+actual.fr); siguiente(); } else { alert('Era: '+actual.fr+' ('+actual.palabra+')'); } }
+function comprobarFR(r){ if(r.toLowerCase().trim()===actual.fr.toLowerCase().trim()){ alert('¡Correcto! ✅ '+actual.palabra+' = '+actual.fr); siguiente(); } else { alert('Era: '+actual.fr); } }
 function comprobarTexto(){ comprobar(document.getElementById('inputRespuesta').value); }
 function comprobarTextoFR(){ comprobarFR(document.getElementById('inputRespuesta').value); }
-function comprobarCombo(v){ if(Math.abs(v-totalActual)<0.001){ alert('¡Correcto! ✅ Total: '+totalActual.toFixed(2).replace(".",",")+' €'); siguiente(); } else { alert('Era: '+totalActual.toFixed(2).replace(".",",")+' €'); } }
+function comprobarCombo(v){ if(Math.abs(v-totalActual)<0.001){ alert('¡Correcto! ✅ '+totalActual.toFixed(2).replace(".",",")+' €'); siguiente(); } else { alert('Era: '+totalActual.toFixed(2).replace(".",",")+' €'); } }
 function comprobarComboTexto(){ let v=document.getElementById('inputRespuesta').value.toLowerCase().replace("euros","").replace("€","").trim().replace(".",","); let bueno=totalActual.toFixed(2).replace(".",","); if(v===bueno){ alert('¡Correcto! ✅ '+bueno+' euros'); siguiente(); } else { alert('Era: '+bueno+' euros'); } }
 function hablar(t,lang){ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang=lang||'es-ES'; u.rate=0.9; speechSynthesis.speak(u); }
 </script>
