@@ -40,24 +40,19 @@ img.juego-img{max-width:100%;max-height:320px;border-radius:12px}
 <div class="vocab" id="vocab"></div>
 <script>
 let datos=[]; let actual=null;
-// Diccionario FR por si el JSON no trae FR
 const FR_DIC={
-"ayuntamiento":"Mairie","banco":"Banque","biblioteca":"Bibliothèque","calle":"Rue","cine":"Cinéma","colegio":"École","escuela":"École","farmacia":"Pharmacie","hospital":"Hôpital","iglesia":"Église","mercado":"Marché","museo":"Musée","parque":"Parc","plaza":"Place","puente":"Pont","tienda":"Magasin","panadería":"Boulangerie","restaurante":"Restaurant","cafetería":"Café","cafeteria":"Café","estación":"Gare","tren":"Train","autobús":"Bus","autobus":"Bus","taxi":"Taxi","semáforo":"Feu tricolore","semaforo":"Feu tricolore","fuente":"Fontaine","jardín":"Jardin","jardin":"Jardin","castillo":"Château","casa":"Maison","edificio":"Immeuble","hotel":"Hôtel","correos":"Poste","policía":"Police","policia":"Police","bomberos":"Pompiers","teatro":"Théâtre","piscina":"Piscine","playa":"Plage","puerto":"Port","aeropuerto":"Aéroport","campo":"Campagne","pueblo":"Village","ciudad":"Ville","barrio":"Quartier","acera":"Trottoir","cruce":"Carrefour","esquina":"Coin de la rue","farola":"Lampadaire","papelera":"Poubelle","buzón":"Boîte aux lettres","buzon":"Boîte aux lettres","kiosco":"Kiosque","peluquería":"Salon de coiffure","peluqueria":"Salon de coiffure","carnicería":"Boucherie","carniceria":"Boucherie","pescadería":"Poissonnerie","pescaderia":"Poissonnerie","floristería":"Fleuriste","floristeria":"Fleuriste","zapatería":"Magasin de chaussures","zapateria":"Magasin de chaussures","supermercado":"Supermarché","quiosco":"Kiosque"
+"acera":"Trottoir","aeropuerto":"Aéroport","ático":"Attique","atico":"Attique","avenida":"Avenue","ayuntamiento":"Mairie","barrio":"Quartier","biblioteca":"Bibliothèque","bloque de pisos":"Immeuble","bulevar":"Boulevard","callejón":"Ruelle","callejon":"Ruelle","carril bici":"Piste cyclable","centro comercial":"Centre commercial","centro de salud":"Centre de santé","cine":"Cinéma","correos":"Poste","catedral":"Cathédrale","cruce":"Carrefour","cuesta":"Côte","estación de tren":"Gare","estación":"Gare","estacion":"Gare","farola":"Lampadaire","farmacia":"Pharmacie","fuente":"Fontaine","galería comercial":"Galerie commerciale","galeria comercial":"Galerie commerciale","gimnasio":"Salle de sport","hospital":"Hôpital","hotel":"Hôtel","iglesia":"Église","jardín":"Jardin","jardin":"Jardin","juguetería":"Magasin de jouets","jugueteria":"Magasin de jouets","kiosco":"Kiosque","lavandería":"Laverie","lavanderia":"Laverie","librería":"Librairie","libreria":"Librairie","mercado":"Marché","museo":"Musée","pabellón":"Pavillon","pabellon":"Pavillon","panadería":"Boulangerie","panaderia":"Boulangerie","papelera":"Poubelle","parque":"Parc","paseo":"Promenade","pastelería":"Pâtisserie","pasteleria":"Pâtisserie","peluquería":"Salon de coiffure","peluqueria":"Salon de coiffure","piscina":"Piscine","plaza":"Place","polideportivo":"Complexe sportif","puente":"Pont","banco":"Banque","calle":"Rue","colegio":"École","escuela":"École","restaurante":"Restaurant","cafetería":"Café","cafeteria":"Café","tren":"Train","autobús":"Bus","autobus":"Bus","taxi":"Taxi","semáforo":"Feu tricolore","semaforo":"Feu tricolore","castillo":"Château","casa":"Maison","edificio":"Immeuble","policía":"Police","policia":"Police","bomberos":"Pompiers","teatro":"Théâtre","playa":"Plage","puerto":"Port","campo":"Campagne","pueblo":"Village","ciudad":"Ville","esquina":"Coin de la rue","buzón":"Boîte aux lettres","buzon":"Boîte aux lettres","quiosco":"Kiosque","carnicería":"Boucherie","carniceria":"Boucherie","pescadería":"Poissonnerie","pescaderia":"Poissonnerie","floristería":"Fleuriste","floristeria":"Fleuriste","zapatería":"Magasin de chaussures","zapateria":"Magasin de chaussures","supermercado":"Supermarché","tienda":"Magasin"
 };
 function getFR(item){
   if(item.fr) return item.fr;
   if(item.frances) return item.frances;
-  if(item.français) return item.français;
   let k=(item.palabra||"").toLowerCase().trim();
   if(FR_DIC[k]) return FR_DIC[k];
-  if(FR_DIC[item.palabra]) return FR_DIC[item.palabra];
   return item.palabra;
 }
 function getImg(item){ return item.imagen ? "../"+item.imagen.replace(/^(\.\.\/)+/,"") : ""; }
 function getFrase(item){ return item.frase||""; }
 function esc(s){ return String(s).replace(/'/g,"\\'"); }
-
-// Si no carga el JSON, usamos lista de emergencia para que no se quede en blanco
 const EMERGENCIA=[
 {palabra:"Ayuntamiento",imagen:"imagenes/bloque-12-ciudad/ayuntamiento.jpg",frase:"Voy al ayuntamiento"},
 {palabra:"Banco",imagen:"imagenes/bloque-12-ciudad/banco.jpg",frase:"Voy al banco"},
@@ -81,14 +76,13 @@ function pintarVocab(){
   datos.forEach(item=>{
     let fr=getFR(item);
     let d=document.createElement('div');
-    d.innerHTML=`<img src="${getImg(item)}" onerror="this.style.display='none'"><div><b>ES: ${item.palabra}</b></div><div class="fr">FR: ${fr}</div><div style="margin-top:6px"><button class="btn-es" onclick="event.stopPropagation();hablar('${esc(item.palabra)}','es-ES')">🔊 ES</button><button class="btn-fr" onclick="event.stopPropagation();hablar('${esc(fr.toLowerCase())}','fr-FR')">🔊 FR</button></div>`;
-    d.onclick=()=>{hablar(item.palabra,'es-ES'); setTimeout(()=>hablar(fr.toLowerCase(),'fr-FR'),900);};
+    d.innerHTML=`<img src="${getImg(item)}" onerror="this.style.display='none'"><div><b>ES: ${item.palabra}</b></div><div class="fr">FR: ${fr}</div><div style="margin-top:6px"><button class="btn-es" onclick="event.stopPropagation();hablar('${esc(item.palabra)}','es-ES')">🔊 ES</button><button class="btn-fr" onclick="event.stopPropagation();hablar('${esc(fr)}','fr-FR')">🔊 FR</button></div>`;
+    d.onclick=()=>{hablar(item.palabra,'es-ES'); setTimeout(()=>hablar(fr,'fr-FR'),900);};
     v.appendChild(d);
   });
 }
 fetch('../datos-bloque-12-ciudad.json').then(r=>r.json()).then(j=>{datos=j; pintarVocab();}).catch(()=>{datos=EMERGENCIA; pintarVocab();});
 setTimeout(()=>{ if(datos.length===0){datos=EMERGENCIA; pintarVocab();} },2000);
-
 function aleatorio(a){return a[Math.floor(Math.random()*a.length)];}
 function iniciarJuego(t){window.tipoJuego=t; siguiente();}
 function siguiente(){
@@ -98,7 +92,7 @@ function siguiente(){
  let d=document.getElementById('juego');
  if(window.tipoJuego==1){
   let ops=[actual.palabra]; while(ops.length<4){let o=aleatorio(datos).palabra; if(!ops.includes(o)) ops.push(o);} ops=ops.sort(()=>Math.random()-0.5);
-  d.innerHTML=`<img class="juego-img" src="${getImg(actual)}"><p class="frase">${getFrase(actual)}</p><p class="fr">FR: ${fr}</p><div class="opciones">${ops.map(o=>`<button onclick="comprobar('${esc(o)}')">${o}</button>`).join('')}</div><p><button class="btn-es" onclick="hablar('${esc(actual.palabra)}','es-ES')">🔊 Escuchar ES</button> <button class="btn-fr" onclick="hablar('${esc(fr.toLowerCase())}','fr-FR')">🔊 Écouter FR</button></p>`;
+  d.innerHTML=`<img class="juego-img" src="${getImg(actual)}"><p class="frase">${getFrase(actual)}</p><p class="fr">FR: ${fr}</p><div class="opciones">${ops.map(o=>`<button onclick="comprobar('${esc(o)}')">${o}</button>`).join('')}</div><p><button class="btn-es" onclick="hablar('${esc(actual.palabra)}','es-ES')">🔊 Escuchar ES</button> <button class="btn-fr" onclick="hablar('${esc(fr)}','fr-FR')">🔊 Écouter FR</button></p>`;
  } else if(window.tipoJuego==2){
   d.innerHTML=`<img class="juego-img" src="${getImg(actual)}"><p class="frase">${getFrase(actual)}</p><p>Escribe en <b>ESPAÑOL</b></p><p><input id="inputRespuesta" placeholder="Escribe en español" onkeydown="if(event.key==='Enter') comprobarTexto()"></p><button class="btn-es" onclick="comprobarTexto()">Comprobar</button> <button class="btn-es" onclick="hablar('${esc(actual.palabra)}','es-ES')">🔊</button>`;
  } else if(window.tipoJuego==3){
@@ -108,12 +102,12 @@ function siguiente(){
   d.innerHTML=`<img class="juego-img" src="${getImg(actual)}" id="imgMem"><p id="palMem" style="display:none;font-size:28px;font-weight:bold;">${actual.palabra} / ${fr}</p><p class="frase">${getFrase(actual)}</p><button class="btn-es" onclick="document.getElementById('palMem').style.display='block'">Mostrar palabra ES + FR</button><br><br><button class="btn-es" onclick="siguiente()">Siguiente ➡️</button>`;
  } else if(window.tipoJuego==5){
   let ops=[fr]; let usados=[actual.palabra]; while(ops.length<4){let cand=aleatorio(datos); let f=getFR(cand); if(!usados.includes(cand.palabra)){ops.push(f); usados.push(cand.palabra);} } ops=ops.sort(()=>Math.random()-0.5);
-  d.innerHTML=`<img class="juego-img" src="${getImg(actual)}"><p class="frase">${getFrase(actual)}</p><p>¿Cómo se dice <b>${actual.palabra}</b> en francés ?</p><div class="opciones">${ops.map(o=>`<button onclick="comprobarFR('${esc(o)}')">${o}</button>`).join('')}</div><p><button class="btn-fr" onclick="hablar('${esc(fr.toLowerCase())}','fr-FR')">🔊 Écouter FR</button></p>`;
+  d.innerHTML=`<img class="juego-img" src="${getImg(actual)}"><p class="frase">${getFrase(actual)}</p><p>¿Cómo se dice <b>${actual.palabra}</b> en francés ?</p><div class="opciones">${ops.map(o=>`<button onclick="comprobarFR('${esc(o)}')">${o}</button>`).join('')}</div><p><button class="btn-fr" onclick="hablar('${esc(fr)}','fr-FR')">🔊 Écouter FR</button></p>`;
  } else if(window.tipoJuego==6){
   let ops=[fr]; let usados=[actual.palabra]; while(ops.length<4){let cand=aleatorio(datos); let f=getFR(cand); if(!usados.includes(cand.palabra)){ops.push(f); usados.push(cand.palabra);} } ops=ops.sort(()=>Math.random()-0.5);
-  d.innerHTML=`<h2>🔊 Écoute FR 🇫🇷</h2><button onclick="hablar('${esc(fr.toLowerCase())}','fr-FR')" style="font-size:30px;padding:20px;">🔊 Reproducir FR</button><div class="opciones" style="margin-top:20px;">${ops.map(o=>`<button onclick="comprobarFR('${esc(o)}')">${o}</button>`).join('')}</div><p class="frase">${getFrase(actual)}</p>`; setTimeout(()=>hablar(fr.toLowerCase(),'fr-FR'),500);
+  d.innerHTML=`<h2>🔊 Écoute FR 🇫🇷</h2><button onclick="hablar('${esc(fr)}','fr-FR')" style="font-size:30px;padding:20px;">🔊 Reproducir FR</button><div class="opciones" style="margin-top:20px;">${ops.map(o=>`<button onclick="comprobarFR('${esc(o)}')">${o}</button>`).join('')}</div><p class="frase">${getFrase(actual)}</p>`; setTimeout(()=>hablar(fr,'fr-FR'),500);
  } else if(window.tipoJuego==7){
-  d.innerHTML=`<img class="juego-img" src="${getImg(actual)}"><p class="frase">${getFrase(actual)}</p><p>Escribe en <b>FRANCÉS</b>: ¿Cómo se dice <b>${actual.palabra}</b> ?</p><p><input id="inputRespuesta" placeholder="Écris en français" onkeydown="if(event.key==='Enter') comprobarTextoFR()"></p><button class="btn-fr" onclick="comprobarTextoFR()">Comprobar</button> <button class="btn-fr" onclick="hablar('${esc(fr.toLowerCase())}','fr-FR')">🔊 FR</button>`;
+  d.innerHTML=`<img class="juego-img" src="${getImg(actual)}"><p class="frase">${getFrase(actual)}</p><p>Escribe en <b>FRANCÉS</b>: ¿Cómo se dice <b>${actual.palabra}</b> ?</p><p><input id="inputRespuesta" placeholder="Écris en français" onkeydown="if(event.key==='Enter') comprobarTextoFR()"></p><button class="btn-fr" onclick="comprobarTextoFR()">Comprobar</button> <button class="btn-fr" onclick="hablar('${esc(fr)}','fr-FR')">🔊 FR</button>`;
  }
 }
 function comprobar(r){ if(r.toLowerCase().trim()===actual.palabra.toLowerCase().trim()){ alert('¡Correcto! ✅ '+actual.palabra); siguiente(); } else { alert('Era: '+actual.palabra); } }
