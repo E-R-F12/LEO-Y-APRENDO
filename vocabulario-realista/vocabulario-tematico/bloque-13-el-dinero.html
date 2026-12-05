@@ -34,7 +34,7 @@ h1{color:#92400e}
 <body>
 <a class="volver" href="../index.html">⬅️ Volver</a>
 <h1>💶 Bloque 13 - El Dinero / L'Argent</h1>
-<p>Fotos reales de Unsplash • Monedas y billetes de euro</p>
+<p>Fotos de monedas y billetes de euro</p>
 <div class="menu">
 <button onclick="iniciarJuego(1)">1️⃣ Imagen → Palabra ES</button>
 <button onclick="iniciarJuego(2)">2️⃣ Escribe ES</button>
@@ -51,30 +51,26 @@ h1{color:#92400e}
 <h2 style="color:#92400e">📖 Vocabulario - Toca para escuchar ES + FR</h2>
 <div class="vocab" id="vocab"></div>
 <script>
-const FOTO_MONEDAS="https://images.unsplash.com/photo-1554672408-730436b60dde?w=600";
-const FOTO_BILLETES="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=600";
-const FOTO_CARTERA="https://images.unsplash.com/photo-1627123424574-724758594e93?w=600";
-const FOTO_TARJETA="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600";
 const datos=[
-{palabra:"Un céntimo",fr:"Un centime",valor:0.01,img:FOTO_MONEDAS,etiqueta:"1 ¢"},
-{palabra:"Dos céntimos",fr:"Deux centimes",valor:0.02,img:FOTO_MONEDAS,etiqueta:"2 ¢"},
-{palabra:"Cinco céntimos",fr:"Cinq centimes",valor:0.05,img:FOTO_MONEDAS,etiqueta:"5 ¢"},
-{palabra:"Diez céntimos",fr:"Dix centimes",valor:0.10,img:FOTO_MONEDAS,etiqueta:"10 ¢"},
-{palabra:"Veinte céntimos",fr:"Vingt centimes",valor:0.20,img:FOTO_MONEDAS,etiqueta:"20 ¢"},
-{palabra:"Cincuenta céntimos",fr:"Cinquante centimes",valor:0.50,img:FOTO_MONEDAS,etiqueta:"50 ¢"},
-{palabra:"Un euro",fr:"Un euro",valor:1,img:FOTO_MONEDAS,etiqueta:"1 €"},
-{palabra:"Dos euros",fr:"Deux euros",valor:2,img:FOTO_MONEDAS,etiqueta:"2 €"},
-{palabra:"Billete de cinco euros",fr:"Billet de cinq euros",valor:5,img:FOTO_BILLETES,etiqueta:"5 €"},
-{palabra:"Billete de diez euros",fr:"Billet de dix euros",valor:10,img:FOTO_BILLETES,etiqueta:"10 €"},
-{palabra:"Billete de veinte euros",fr:"Billet de vingt euros",valor:20,img:FOTO_BILLETES,etiqueta:"20 €"},
-{palabra:"Billete de cincuenta euros",fr:"Billet de cinquante euros",valor:50,img:FOTO_BILLETES,etiqueta:"50 €"},
-{palabra:"Billete de cien euros",fr:"Billet de cent euros",valor:100,img:FOTO_BILLETES,etiqueta:"100 €"},
-{palabra:"Billete de doscientos euros",fr:"Billet de deux cents euros",valor:200,img:FOTO_BILLETES,etiqueta:"200 €"},
-{palabra:"Monedero",fr:"Porte-monnaie",valor:null,img:FOTO_CARTERA,etiqueta:"👛"},
-{palabra:"Cartera",fr:"Portefeuille",valor:null,img:FOTO_CARTERA,etiqueta:"👝"},
-{palabra:"Tarjeta",fr:"Carte bancaire",valor:null,img:FOTO_TARJETA,etiqueta:"💳"},
-{palabra:"Cambio",fr:"La monnaie",valor:null,img:FOTO_MONEDAS,etiqueta:"🪙"},
-{palabra:"Precio",fr:"Le prix",valor:null,img:FOTO_BILLETES,etiqueta:"🏷️"}
+{palabra:"Un céntimo",fr:"Un centime",valor:0.01,img:"1-centimo.jpg",etiqueta:"1 ¢"},
+{palabra:"Dos céntimos",fr:"Deux centimes",valor:0.02,img:"2-centimos.jpg",etiqueta:"2 ¢"},
+{palabra:"Cinco céntimos",fr:"Cinq centimes",valor:0.05,img:"5-centimos.jpg",etiqueta:"5 ¢"},
+{palabra:"Diez céntimos",fr:"Dix centimes",valor:0.10,img:"10-centimos.jpg",etiqueta:"10 ¢"},
+{palabra:"Veinte céntimos",fr:"Vingt centimes",valor:0.20,img:"20-centimos.jpg",etiqueta:"20 ¢"},
+{palabra:"Cincuenta céntimos",fr:"Cinquante centimes",valor:0.50,img:"50-centimos.jpg",etiqueta:"50 ¢"},
+{palabra:"Un euro",fr:"Un euro",valor:1,img:"1-euro.jpg",etiqueta:"1 €"},
+{palabra:"Dos euros",fr:"Deux euros",valor:2,img:"2-euros.jpg",etiqueta:"2 €"},
+{palabra:"Billete de cinco euros",fr:"Billet de cinq euros",valor:5,img:"5-euros.jpg",etiqueta:"5 €"},
+{palabra:"Billete de diez euros",fr:"Billet de dix euros",valor:10,img:"10-euros.jpg",etiqueta:"10 €"},
+{palabra:"Billete de veinte euros",fr:"Billet de vingt euros",valor:20,img:"20-euros.jpg",etiqueta:"20 €"},
+{palabra:"Billete de cincuenta euros",fr:"Billet de cinquante euros",valor:50,img:"50-euros.jpg",etiqueta:"50 €"},
+{palabra:"Billete de cien euros",fr:"Billet de cent euros",valor:100,img:"100-euros.jpg",etiqueta:"100 €"},
+{palabra:"Billete de doscientos euros",fr:"Billet de deux cents euros",valor:200,img:"200-euros.jpg",etiqueta:"200 €"},
+{palabra:"Monedero",fr:"Porte-monnaie",valor:null,img:"monedero.jpg",etiqueta:"👛"},
+{palabra:"Cartera",fr:"Portefeuille",valor:null,img:"cartera.jpg",etiqueta:"👝"},
+{palabra:"Tarjeta",fr:"Carte bancaire",valor:null,img:"tarjeta.jpg",etiqueta:"💳"},
+{palabra:"Cambio",fr:"La monnaie",valor:null,img:"1-euro.jpg",etiqueta:"🪙"},
+{palabra:"Precio",fr:"Le prix",valor:null,img:"10-euros.jpg",etiqueta:"🏷️"}
 ];
 let actual=null, totalActual=0;
 function esc(s){return String(s).replace(/'/g,"\\'");}
