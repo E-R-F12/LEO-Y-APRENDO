@@ -124,7 +124,7 @@ function siguiente(){
   } else if(window.tipoJuego==3){
     let ops=[actual.palabra]; while(ops.length<4){let o=aleatorio(datos).palabra; if(!ops.includes(o)) ops.push(o);} ops=ops.sort(()=>Math.random()-0.5);
     d.innerHTML=`<h2>🔊 Escucha ES</h2><button onclick="hablar('${esc(actual.palabra)}','es-ES')" style="font-size:30px;padding:20px;">🔊 Reproducir ES</button><div class="opciones" style="margin-top:20px;">${ops.map(o=>`<button onclick="comprobar('${esc(o)}')">${o}</button>`).join('')}</div>`; setTimeout(()=>hablar(actual.palabra,'es-ES'),500);
-  } else if(window.tipoJuego==4){
+  } else else if(window.tipoJuego==4){
     d.innerHTML=visual(actual)+`<p id="palMem" style="display:none;font-size:24px;font-weight:bold;">${actual.palabra} / ${actual.fr}</p><button class="btn-es" onclick="document.getElementById('palMem').style.display='block'">Mostrar ES + FR</button><br><br><button class="btn-es" onclick="siguiente()">Siguiente ➡️</button>`;
   } else if(window.tipoJuego==5){
     let ops=[actual.fr]; while(ops.length<4){let f=aleatorio(datos).fr; if(!ops.includes(f)) ops.push(f);} ops=ops.sort(()=>Math.random()-0.5);
