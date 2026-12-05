@@ -23,7 +23,6 @@
   .billete-wrap{position:relative; width:100%; height:90px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden}
   .billete-wrap img{width:100%; height:100%; object-fit:contain}
   .emoji-wrap{font-size:58px; height:110px; display:flex; align-items:center; justify-content:center}
-  /* FRANJA GRIS MUY PEQUEÑA */
   .valor-overlay{position:absolute; left:0; right:0; bottom:0; background:rgba(0,0,0,0.35); color:#fff; font-weight:700; font-size:13px; padding:1px 0; text-align:center; line-height:1.1}
   .nombre{font-weight:800; font-size:15px; margin-top:6px}
   .frances{font-size:13px; color:#0B6FA4; font-style:italic; margin-top:2px}
@@ -32,6 +31,15 @@
   .seccion{background:#fff; border-radius:14px; padding:14px; margin-top:14px; box-shadow:0 2px 8px rgba(0,0,0,.08)}
   .btn-juego{background:#FFD93D; border:none; padding:10px 18px; border-radius:20px; font-weight:800; cursor:pointer; margin:6px 6px 0 0}
   .opcion{padding:12px 16px; border-radius:12px; border:1px solid #ddd; background:#fff; cursor:pointer; font-weight:700; font-size:16px; margin:6px 6px 0 0}
+  /* OPCIONES CON FOTO REAL EN LOS JUEGOS */
+  .opciones-foto{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:12px 0}
+  .opcion-foto{background:#fff; border:2px solid #ddd; border-radius:14px; padding:8px; cursor:pointer; width:140px; text-align:center}
+  .opcion-foto:active{border-color:#FFD93D}
+  .opcion-foto img{width:100%; height:90px; object-fit:contain; display:block}
+  .opcion-foto.billete img{height:65px}
+  .opcion-foto span{font-weight:800; font-size:13px; display:block; margin-top:4px}
+  .dinero-juego{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:14px 0}
+  .dinero-juego img{width:110px; height:110px; object-fit:contain; background:#fff; border-radius:12px; padding:6px; box-shadow:0 2px 6px rgba(0,0,0,.1)}
   .img-grande{width:220px; max-width:100%; display:block; margin:10px auto}
 </style>
 </head>
@@ -60,11 +68,11 @@
 <div id="juego1" class="panel">
   <div class="seccion">
     <h2 style="margin-top:0">🎮 ¿Cuál es?</h2>
-    <p>Escucha y elige la moneda / billete correcto.</p>
-    <p id="pregunta1" style="font-size:20px; font-weight:800">Pulsa jugar</p>
-    <img id="img1" class="img-grande" style="display:none">
-    <div id="opciones1"></div>
+    <p>Escucha y toca la foto correcta.</p>
+    <p id="pregunta1" style="font-size:22px; font-weight:800">Pulsa jugar</p>
+    <div id="opciones1" class="opciones-foto"></div>
     <button class="btn-juego" onclick="nuevaPregunta1()">🎲 Jugar</button>
+    <button class="btn-juego" onclick="repetir1()">🔊 Repetir</button>
     <p id="resultado1"></p>
   </div>
 </div>
@@ -72,8 +80,8 @@
 <div id="juego2" class="panel">
   <div class="seccion">
     <h2 style="margin-top:0">🪙 ¿Cuánto hay?</h2>
-    <p>Cuenta las monedas y elige el total.</p>
-    <div id="monedasJuego" style="font-size:40px; text-align:center; margin:10px 0"></div>
+    <p>Mira las fotos reales y suma.</p>
+    <div id="monedasJuego" class="dinero-juego"></div>
     <p id="pregunta2" style="font-weight:800; font-size:18px"></p>
     <div id="opciones2"></div>
     <button class="btn-juego" onclick="nuevoJuego2()">🎲 Nuevo</button>
@@ -84,9 +92,9 @@
 <div id="juego3" class="panel">
   <div class="seccion">
     <h2 style="margin-top:0">🛒 Pagar en la tienda</h2>
-    <p>¿Con qué pagas esto?</p>
+    <p>Toca con qué foto pagas.</p>
     <p id="pregunta3" style="font-size:20px; font-weight:800"></p>
-    <div id="opciones3"></div>
+    <div id="opciones3" class="opciones-foto"></div>
     <button class="btn-juego" onclick="nuevoJuego3()">🎲 Nuevo</button>
     <p id="resultado3"></p>
   </div>
@@ -95,25 +103,24 @@
 <script>
 const BASE = "";
 const monedas = [
-  {f:"1-centimo.jpg", n:"1 céntimo", fr:"1 centime", v:"1 ¢"},
-  {f:"2-centimos.jpg", n:"2 céntimos", fr:"2 centimes", v:"2 ¢"},
-  {f:"5-centimos.jpg", n:"5 céntimos", fr:"5 centimes", v:"5 ¢"},
-  {f:"10-centimos.jpg", n:"10 céntimos", fr:"10 centimes", v:"10 ¢"},
-  {f:"20-centimos.jpg", n:"20 céntimos", fr:"20 centimes", v:"20 ¢"},
-  {f:"50-centimos.jpg", n:"50 céntimos", fr:"50 centimes", v:"50 ¢"},
-  {f:"1-euro.jpg", n:"1 euro", fr:"1 euro", v:"1 €"},
-  {f:"2-euros.jpg", n:"2 euros", fr:"2 euros", v:"2 €"},
+  {f:"1-centimo.jpg", n:"1 céntimo", fr:"1 centime", v:"1 ¢", centimos:1, esBillete:false},
+  {f:"2-centimos.jpg", n:"2 céntimos", fr:"2 centimes", v:"2 ¢", centimos:2, esBillete:false},
+  {f:"5-centimos.jpg", n:"5 céntimos", fr:"5 centimes", v:"5 ¢", centimos:5, esBillete:false},
+  {f:"10-centimos.jpg", n:"10 céntimos", fr:"10 centimes", v:"10 ¢", centimos:10, esBillete:false},
+  {f:"20-centimos.jpg", n:"20 céntimos", fr:"20 centimes", v:"20 ¢", centimos:20, esBillete:false},
+  {f:"50-centimos.jpg", n:"50 céntimos", fr:"50 centimes", v:"50 ¢", centimos:50, esBillete:false},
+  {f:"1-euro.jpg", n:"1 euro", fr:"1 euro", v:"1 €", centimos:100, esBillete:false},
+  {f:"2-euros.jpg", n:"2 euros", fr:"2 euros", v:"2 €", centimos:200, esBillete:false},
 ];
 const billetes = [
-  {f:"5-euros.jpg", n:"5 euros", fr:"5 euros", v:"5 €"},
-  {f:"10-euros.jpg", n:"10 euros", fr:"10 euros", v:"10 €"},
-  {f:"20-euros.jpg", n:"20 euros", fr:"20 euros", v:"20 €"},
-  {f:"50-euros.jpg", n:"50 euros", fr:"50 euros", v:"50 €"},
-  {f:"100-euros.jpg", n:"100 euros", fr:"100 euros", v:"100 €"},
-  {f:"200-euros.jpg", n:"200 euros", fr:"200 euros", v:"200 €"},
-  {f:"500-euros.jpg", n:"500 euros", fr:"500 euros", v:"500 €"},
+  {f:"5-euros.jpg", n:"5 euros", fr:"5 euros", v:"5 €", centimos:500, esBillete:true},
+  {f:"10-euros.jpg", n:"10 euros", fr:"10 euros", v:"10 €", centimos:1000, esBillete:true},
+  {f:"20-euros.jpg", n:"20 euros", fr:"20 euros", v:"20 €", centimos:2000, esBillete:true},
+  {f:"50-euros.jpg", n:"50 euros", fr:"50 euros", v:"50 €", centimos:5000, esBillete:true},
+  {f:"100-euros.jpg", n:"100 euros", fr:"100 euros", v:"100 €", centimos:10000, esBillete:true},
+  {f:"200-euros.jpg", n:"200 euros", fr:"200 euros", v:"200 €", centimos:20000, esBillete:true},
+  {f:"500-euros.jpg", n:"500 euros", fr:"500 euros", v:"500 €", centimos:50000, esBillete:true},
 ];
-// Vocabulario con EMOJI porque no hay fotos en esta carpeta
 const vocab = [
   {e:"👛", n:"Monedero", fr:"Porte-monnaie"},
   {e:"👝", n:"Cartera", fr:"Portefeuille"},
@@ -131,76 +138,78 @@ const vocab = [
 
 function hablar(t, lang){ if(!t) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=lang||"es-ES"; u.rate=0.85; speechSynthesis.speak(u); }
 function mostrar(id, btn){ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('activo')); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('activo')); document.getElementById(id).classList.add('activo'); btn.classList.add('activo'); }
-
-function botones(item){
-  return `<div class="frances">🇫🇷 ${item.fr}</div>
-  <button class="escucha" onclick="hablar('${item.n}','es-ES')">🔊 ES</button>
-  <button class="escucha escucha-fr" onclick="hablar('${item.fr}','fr-FR')">🔊 FR</button>`;
-}
+function botones(item){ return `<div class="frances">🇫🇷 ${item.fr}</div><button class="escucha" onclick="hablar('${item.n}','es-ES')">🔊 ES</button> <button class="escucha escucha-fr" onclick="hablar('${item.fr}','fr-FR')">🔊 FR</button>`; }
 function tarjeta(item, esBillete){
   const wrap = esBillete ? "billete-wrap" : "foto-wrap";
   const overlay = item.v ? `<div class="valor-overlay">${item.v}</div>` : "";
   return `<div class="card"><div class="${wrap}"><img src="${BASE}${item.f}" alt="${item.n}">${overlay}</div><div class="nombre">${item.n}</div>${botones(item)}</div>`;
 }
-function tarjetaVocab(item){
-  return `<div class="card"><div class="emoji-wrap">${item.e}</div><div class="nombre">${item.n}</div>${botones(item)}</div>`;
-}
+function tarjetaVocab(item){ return `<div class="card"><div class="emoji-wrap">${item.e}</div><div class="nombre">${item.n}</div>${botones(item)}</div>`; }
 document.getElementById("monedas").innerHTML = monedas.map(m=>tarjeta(m,false)).join("");
 document.getElementById("billetes").innerHTML = billetes.map(b=>tarjeta(b,true)).join("");
 document.getElementById("vocab").innerHTML = vocab.map(v=>tarjetaVocab(v)).join("");
 
 let todas = [...monedas, ...billetes];
+
+// JUEGO 1 - FOTOS REALES COMO OPCIONES
 let correcta1=null;
 function nuevaPregunta1(){
   correcta1 = todas[Math.floor(Math.random()*todas.length)];
   const p = document.getElementById("pregunta1");
-  p.textContent = "¿Qué es: " + correcta1.n + " ? / " + correcta1.fr;
+  p.textContent = "¿Dónde está: " + correcta1.n + " ?  /  " + correcta1.fr;
   hablar(correcta1.n,'es-ES');
-  document.getElementById("img1").style.display="none";
   let ops=[correcta1];
   while(ops.length<3){ let c=todas[Math.floor(Math.random()*todas.length)]; if(!ops.includes(c)) ops.push(c); }
   ops=ops.sort(()=>Math.random()-0.5);
-  document.getElementById("opciones1").innerHTML = ops.map(o=>`<button class="opcion" onclick="comprobar1('${o.n}')">${o.n} / ${o.fr}</button>`).join("");
+  document.getElementById("opciones1").innerHTML = ops.map(o=>`<div class="opcion-foto ${o.esBillete?'billete':''}" onclick="comprobar1('${o.n}')"><img src="${o.f}" alt="${o.n}"><span>???</span></div>`).join("");
   document.getElementById("resultado1").textContent="";
 }
+function repetir1(){ if(correcta1) hablar(correcta1.n,'es-ES'); }
 function comprobar1(elegida){
-  if(elegida===correcta1.n){ document.getElementById("resultado1").textContent="✅ ¡Muy bien!"; hablar("Muy bien",'es-ES'); const img=document.getElementById("img1"); img.src=correcta1.f; img.style.display="block"; }
-  else { document.getElementById("resultado1").textContent="❌ No, era "+correcta1.n+" / "+correcta1.fr; }
+  if(elegida===correcta1.n){ document.getElementById("resultado1").textContent="✅ ¡Muy bien! Era "+correcta1.n+" / "+correcta1.fr; hablar("Muy bien",'es-ES'); }
+  else { document.getElementById("resultado1").textContent="❌ Esa no es. Busca: "+correcta1.n+" / "+correcta1.fr; }
 }
+
+// JUEGO 2 - FOTOS REALES PARA SUMAR
 let total2=0;
 function nuevoJuego2(){
-  const valores=[1,2,5,10,20,50,100,200];
+  // Solo monedas pequeñas para que sea fácil sumar en céntimos
+  const pool = monedas.filter(m=>m.centimos<=50);
   let n = 2 + Math.floor(Math.random()*2);
   total2=0; let html="";
-  for(let i=0;i<n;i++){ let idx=Math.floor(Math.random()*4); let v=valores[idx]; total2+=v; html+=`<span>🪙 ${v}¢ </span>`; }
+  let elegidas=[];
+  for(let i=0;i<n;i++){ let m=pool[Math.floor(Math.random()*pool.length)]; elegidas.push(m); total2+=m.centimos; html+=`<img src="${m.f}" alt="${m.n}">`; }
   document.getElementById("monedasJuego").innerHTML=html;
   document.getElementById("pregunta2").textContent="¿Cuánto dinero hay en total?";
+  hablar("¿Cuánto dinero hay?",'es-ES');
   let ops=[total2];
   while(ops.length<3){ let x=total2 + (Math.floor(Math.random()*5)-2)*10; if(x>0 && !ops.includes(x)) ops.push(x); }
   ops=ops.sort(()=>Math.random()-0.5);
   document.getElementById("opciones2").innerHTML=ops.map(o=>`<button class="opcion" onclick="comprobar2(${o})">${o} ¢</button>`).join("");
   document.getElementById("resultado2").textContent="";
 }
-function comprobar2(v){ document.getElementById("resultado2").textContent = v===total2 ? "✅ ¡Correcto!" : "❌ No, son "+total2+" ¢"; }
+function comprobar2(v){ document.getElementById("resultado2").textContent = v===total2 ? "✅ ¡Correcto! Son "+total2+" ¢" : "❌ No, son "+total2+" ¢"; }
+
+// JUEGO 3 - PAGAR CON FOTO REAL
 const tiendas=[
-  {cosa:"Un chicle - 1 €", ok:"1 euro"},
-  {cosa:"Un zumo - 2 €", ok:"2 euros"},
-  {cosa:"Un bocadillo - 5 €", ok:"5 euros"},
-  {cosa:"Un libro - 10 €", ok:"10 euros"},
-  {cosa:"Una mochila - 20 €", ok:"20 euros"},
+  {cosa:"Un chicle - 1 €", fr:"Un chewing-gum - 1 €", ok:"1 euro", f:"1-euro.jpg", esBillete:false},
+  {cosa:"Un zumo - 2 €", fr:"Un jus - 2 €", ok:"2 euros", f:"2-euros.jpg", esBillete:false},
+  {cosa:"Un bocadillo - 5 €", fr:"Un sandwich - 5 €", ok:"5 euros", f:"5-euros.jpg", esBillete:true},
+  {cosa:"Un libro - 10 €", fr:"Un livre - 10 €", ok:"10 euros", f:"10-euros.jpg", esBillete:true},
+  {cosa:"Una mochila - 20 €", fr:"Un sac à dos - 20 €", ok:"20 euros", f:"20-euros.jpg", esBillete:true},
 ];
 let correcta3=null;
 function nuevoJuego3(){
   correcta3 = tiendas[Math.floor(Math.random()*tiendas.length)];
-  document.getElementById("pregunta3").textContent = correcta3.cosa + " - ¿Con qué pagas?";
+  document.getElementById("pregunta3").textContent = correcta3.cosa + "  /  " + correcta3.fr + " - ¿Con qué pagas?";
   hablar(correcta3.cosa,'es-ES');
-  let ops=[correcta3.ok];
-  while(ops.length<3){ let c=tiendas[Math.floor(Math.random()*tiendas.length)].ok; if(!ops.includes(c)) ops.push(c); }
+  let ops=[correcta3];
+  while(ops.length<3){ let c=tiendas[Math.floor(Math.random()*tiendas.length)]; if(!ops.includes(c)) ops.push(c); }
   ops=ops.sort(()=>Math.random()-0.5);
-  document.getElementById("opciones3").innerHTML=ops.map(o=>`<button class="opcion" onclick="comprobar3('${o}')">💰 ${o}</button>`).join("");
+  document.getElementById("opciones3").innerHTML=ops.map(o=>`<div class="opcion-foto ${o.esBillete?'billete':''}" onclick="comprobar3('${o.ok}')"><img src="${o.f}" alt="${o.ok}"><span>???</span></div>`).join("");
   document.getElementById("resultado3").textContent="";
 }
-function comprobar3(v){ document.getElementById("resultado3").textContent = v===correcta3.ok ? "✅ ¡Muy bien, pagado!" : "❌ No, hay que pagar con "+correcta3.ok; }
+function comprobar3(v){ document.getElementById("resultado3").textContent = v===correcta3.ok ? "✅ ¡Muy bien, pagado con "+correcta3.ok+"!" : "❌ No, hay que pagar con "+correcta3.ok; }
 nuevaPregunta1(); nuevoJuego2(); nuevoJuego3();
 </script>
 </body>
