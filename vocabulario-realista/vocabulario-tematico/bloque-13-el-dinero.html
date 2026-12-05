@@ -31,15 +31,19 @@
   .seccion{background:#fff; border-radius:14px; padding:14px; margin-top:14px; box-shadow:0 2px 8px rgba(0,0,0,.08)}
   .btn-juego{background:#FFD93D; border:none; padding:10px 18px; border-radius:20px; font-weight:800; cursor:pointer; margin:6px 6px 0 0}
   .opcion{padding:12px 16px; border-radius:12px; border:1px solid #ddd; background:#fff; cursor:pointer; font-weight:700; font-size:16px; margin:6px 6px 0 0}
-  /* OPCIONES CON FOTO REAL EN LOS JUEGOS */
   .opciones-foto{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:12px 0}
   .opcion-foto{background:#fff; border:2px solid #ddd; border-radius:14px; padding:8px; cursor:pointer; width:140px; text-align:center}
-  .opcion-foto:active{border-color:#FFD93D}
   .opcion-foto img{width:100%; height:90px; object-fit:contain; display:block}
   .opcion-foto.billete img{height:65px}
   .opcion-foto span{font-weight:800; font-size:13px; display:block; margin-top:4px}
   .dinero-juego{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:14px 0}
   .dinero-juego img{width:110px; height:110px; object-fit:contain; background:#fff; border-radius:12px; padding:6px; box-shadow:0 2px 6px rgba(0,0,0,.1)}
+  /* CAJA CAMBIO */
+  .caja-cambio{background:#FFF3CD; border-radius:14px; padding:14px; text-align:center; margin:12px 0}
+  .producto-grande{font-size:64px}
+  .precio-grande{font-size:26px; font-weight:800; margin:4px 0}
+  .pagas-con{font-size:16px; font-weight:700; margin-top:10px}
+  .pagas-con img{width:150px; height:100px; object-fit:contain; background:#fff; border-radius:12px; padding:6px; display:block; margin:8px auto}
   .img-grande{width:220px; max-width:100%; display:block; margin:10px auto}
 </style>
 </head>
@@ -54,6 +58,7 @@
   <button class="tab" onclick="mostrar('juego1',this)">🎮 ¿Cuál es?</button>
   <button class="tab" onclick="mostrar('juego2',this)">🪙 ¿Cuánto hay?</button>
   <button class="tab" onclick="mostrar('juego3',this)">🛒 Pagar</button>
+  <button class="tab" onclick="mostrar('juego4',this)">💰 Cambio</button>
 </div>
 
 <div id="vocabulario" class="panel activo">
@@ -100,6 +105,27 @@
   </div>
 </div>
 
+<!-- NUEVA PESTAÑA CAMBIO -->
+<div id="juego4" class="panel">
+  <div class="seccion">
+    <h2 style="margin-top:0">💰 Cambio - ¿Qué te devuelven?</h2>
+    <p>Compras algo, pagas con un billete. ¿Qué te devuelven?</p>
+    <div class="caja-cambio">
+      <div class="producto-grande" id="prodEmoji">🍫</div>
+      <div id="prodNombre" style="font-weight:800; font-size:20px">Chocolate</div>
+      <div class="precio-grande" id="prodPrecio">Precio: 4 €</div>
+      <div class="pagas-con">Pagas con:
+        <img id="pagasImg" src="5-euros.jpg" alt="Pagas con">
+        <span id="pagasTexto">5 €</span>
+      </div>
+    </div>
+    <p style="font-weight:800; font-size:18px; text-align:center">¿Qué te devuelven? Toca la foto:</p>
+    <div id="opciones4" class="opciones-foto"></div>
+    <button class="btn-juego" onclick="nuevoJuego4()">🎲 Nuevo</button>
+    <p id="resultado4"></p>
+  </div>
+</div>
+
 <script>
 const BASE = "";
 const monedas = [
@@ -135,62 +161,22 @@ const vocab = [
   {e:"👍", n:"Barato", fr:"Pas cher"},
   {e:"💶", n:"Dinero", fr:"Argent"},
 ];
-
 function hablar(t, lang){ if(!t) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=lang||"es-ES"; u.rate=0.85; speechSynthesis.speak(u); }
 function mostrar(id, btn){ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('activo')); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('activo')); document.getElementById(id).classList.add('activo'); btn.classList.add('activo'); }
 function botones(item){ return `<div class="frances">🇫🇷 ${item.fr}</div><button class="escucha" onclick="hablar('${item.n}','es-ES')">🔊 ES</button> <button class="escucha escucha-fr" onclick="hablar('${item.fr}','fr-FR')">🔊 FR</button>`; }
-function tarjeta(item, esBillete){
-  const wrap = esBillete ? "billete-wrap" : "foto-wrap";
-  const overlay = item.v ? `<div class="valor-overlay">${item.v}</div>` : "";
-  return `<div class="card"><div class="${wrap}"><img src="${BASE}${item.f}" alt="${item.n}">${overlay}</div><div class="nombre">${item.n}</div>${botones(item)}</div>`;
-}
+function tarjeta(item, esBillete){ const wrap = esBillete ? "billete-wrap" : "foto-wrap"; const overlay = item.v ? `<div class="valor-overlay">${item.v}</div>` : ""; return `<div class="card"><div class="${wrap}"><img src="${BASE}${item.f}" alt="${item.n}">${overlay}</div><div class="nombre">${item.n}</div>${botones(item)}</div>`; }
 function tarjetaVocab(item){ return `<div class="card"><div class="emoji-wrap">${item.e}</div><div class="nombre">${item.n}</div>${botones(item)}</div>`; }
 document.getElementById("monedas").innerHTML = monedas.map(m=>tarjeta(m,false)).join("");
 document.getElementById("billetes").innerHTML = billetes.map(b=>tarjeta(b,true)).join("");
 document.getElementById("vocab").innerHTML = vocab.map(v=>tarjetaVocab(v)).join("");
-
 let todas = [...monedas, ...billetes];
-
-// JUEGO 1 - FOTOS REALES COMO OPCIONES
 let correcta1=null;
-function nuevaPregunta1(){
-  correcta1 = todas[Math.floor(Math.random()*todas.length)];
-  const p = document.getElementById("pregunta1");
-  p.textContent = "¿Dónde está: " + correcta1.n + " ?  /  " + correcta1.fr;
-  hablar(correcta1.n,'es-ES');
-  let ops=[correcta1];
-  while(ops.length<3){ let c=todas[Math.floor(Math.random()*todas.length)]; if(!ops.includes(c)) ops.push(c); }
-  ops=ops.sort(()=>Math.random()-0.5);
-  document.getElementById("opciones1").innerHTML = ops.map(o=>`<div class="opcion-foto ${o.esBillete?'billete':''}" onclick="comprobar1('${o.n}')"><img src="${o.f}" alt="${o.n}"><span>???</span></div>`).join("");
-  document.getElementById("resultado1").textContent="";
-}
+function nuevaPregunta1(){ correcta1 = todas[Math.floor(Math.random()*todas.length)]; document.getElementById("pregunta1").textContent = "¿Dónde está: " + correcta1.n + " ?  /  " + correcta1.fr; hablar(correcta1.n,'es-ES'); let ops=[correcta1]; while(ops.length<3){ let c=todas[Math.floor(Math.random()*todas.length)]; if(!ops.includes(c)) ops.push(c); } ops=ops.sort(()=>Math.random()-0.5); document.getElementById("opciones1").innerHTML = ops.map(o=>`<div class="opcion-foto ${o.esBillete?'billete':''}" onclick="comprobar1('${o.n}')"><img src="${o.f}" alt="${o.n}"><span>???</span></div>`).join(""); document.getElementById("resultado1").textContent=""; }
 function repetir1(){ if(correcta1) hablar(correcta1.n,'es-ES'); }
-function comprobar1(elegida){
-  if(elegida===correcta1.n){ document.getElementById("resultado1").textContent="✅ ¡Muy bien! Era "+correcta1.n+" / "+correcta1.fr; hablar("Muy bien",'es-ES'); }
-  else { document.getElementById("resultado1").textContent="❌ Esa no es. Busca: "+correcta1.n+" / "+correcta1.fr; }
-}
-
-// JUEGO 2 - FOTOS REALES PARA SUMAR
+function comprobar1(elegida){ if(elegida===correcta1.n){ document.getElementById("resultado1").textContent="✅ ¡Muy bien! Era "+correcta1.n+" / "+correcta1.fr; hablar("Muy bien",'es-ES'); } else { document.getElementById("resultado1").textContent="❌ Esa no es. Busca: "+correcta1.n+" / "+correcta1.fr; } }
 let total2=0;
-function nuevoJuego2(){
-  // Solo monedas pequeñas para que sea fácil sumar en céntimos
-  const pool = monedas.filter(m=>m.centimos<=50);
-  let n = 2 + Math.floor(Math.random()*2);
-  total2=0; let html="";
-  let elegidas=[];
-  for(let i=0;i<n;i++){ let m=pool[Math.floor(Math.random()*pool.length)]; elegidas.push(m); total2+=m.centimos; html+=`<img src="${m.f}" alt="${m.n}">`; }
-  document.getElementById("monedasJuego").innerHTML=html;
-  document.getElementById("pregunta2").textContent="¿Cuánto dinero hay en total?";
-  hablar("¿Cuánto dinero hay?",'es-ES');
-  let ops=[total2];
-  while(ops.length<3){ let x=total2 + (Math.floor(Math.random()*5)-2)*10; if(x>0 && !ops.includes(x)) ops.push(x); }
-  ops=ops.sort(()=>Math.random()-0.5);
-  document.getElementById("opciones2").innerHTML=ops.map(o=>`<button class="opcion" onclick="comprobar2(${o})">${o} ¢</button>`).join("");
-  document.getElementById("resultado2").textContent="";
-}
+function nuevoJuego2(){ const pool = monedas.filter(m=>m.centimos<=50); let n = 2 + Math.floor(Math.random()*2); total2=0; let html=""; for(let i=0;i<n;i++){ let m=pool[Math.floor(Math.random()*pool.length)]; total2+=m.centimos; html+=`<img src="${m.f}" alt="${m.n}">`; } document.getElementById("monedasJuego").innerHTML=html; document.getElementById("pregunta2").textContent="¿Cuánto dinero hay en total?"; hablar("¿Cuánto dinero hay?",'es-ES'); let ops=[total2]; while(ops.length<3){ let x=total2 + (Math.floor(Math.random()*5)-2)*10; if(x>0 && !ops.includes(x)) ops.push(x); } ops=ops.sort(()=>Math.random()-0.5); document.getElementById("opciones2").innerHTML=ops.map(o=>`<button class="opcion" onclick="comprobar2(${o})">${o} ¢</button>`).join(""); document.getElementById("resultado2").textContent=""; }
 function comprobar2(v){ document.getElementById("resultado2").textContent = v===total2 ? "✅ ¡Correcto! Son "+total2+" ¢" : "❌ No, son "+total2+" ¢"; }
-
-// JUEGO 3 - PAGAR CON FOTO REAL
 const tiendas=[
   {cosa:"Un chicle - 1 €", fr:"Un chewing-gum - 1 €", ok:"1 euro", f:"1-euro.jpg", esBillete:false},
   {cosa:"Un zumo - 2 €", fr:"Un jus - 2 €", ok:"2 euros", f:"2-euros.jpg", esBillete:false},
@@ -199,18 +185,46 @@ const tiendas=[
   {cosa:"Una mochila - 20 €", fr:"Un sac à dos - 20 €", ok:"20 euros", f:"20-euros.jpg", esBillete:true},
 ];
 let correcta3=null;
-function nuevoJuego3(){
-  correcta3 = tiendas[Math.floor(Math.random()*tiendas.length)];
-  document.getElementById("pregunta3").textContent = correcta3.cosa + "  /  " + correcta3.fr + " - ¿Con qué pagas?";
-  hablar(correcta3.cosa,'es-ES');
-  let ops=[correcta3];
-  while(ops.length<3){ let c=tiendas[Math.floor(Math.random()*tiendas.length)]; if(!ops.includes(c)) ops.push(c); }
-  ops=ops.sort(()=>Math.random()-0.5);
-  document.getElementById("opciones3").innerHTML=ops.map(o=>`<div class="opcion-foto ${o.esBillete?'billete':''}" onclick="comprobar3('${o.ok}')"><img src="${o.f}" alt="${o.ok}"><span>???</span></div>`).join("");
-  document.getElementById("resultado3").textContent="";
-}
+function nuevoJuego3(){ correcta3 = tiendas[Math.floor(Math.random()*tiendas.length)]; document.getElementById("pregunta3").textContent = correcta3.cosa + "  /  " + correcta3.fr + " - ¿Con qué pagas?"; hablar(correcta3.cosa,'es-ES'); let ops=[correcta3]; while(ops.length<3){ let c=tiendas[Math.floor(Math.random()*tiendas.length)]; if(!ops.includes(c)) ops.push(c); } ops=ops.sort(()=>Math.random()-0.5); document.getElementById("opciones3").innerHTML=ops.map(o=>`<div class="opcion-foto ${o.esBillete?'billete':''}" onclick="comprobar3('${o.ok}')"><img src="${o.f}" alt="${o.ok}"><span>???</span></div>`).join(""); document.getElementById("resultado3").textContent=""; }
 function comprobar3(v){ document.getElementById("resultado3").textContent = v===correcta3.ok ? "✅ ¡Muy bien, pagado con "+correcta3.ok+"!" : "❌ No, hay que pagar con "+correcta3.ok; }
-nuevaPregunta1(); nuevoJuego2(); nuevoJuego3();
+
+// JUEGO 4 - CAMBIO
+// El cambio siempre es una sola moneda / billete para que sea fácil tocar la foto
+const cambios=[
+  {emoji:"🍫", nombre:"Chocolate", fr:"Chocolat", precio:4, precioTxt:"4 €", pagas:5, pagasTxt:"5 €", pagasF:"5-euros.jpg", pagasBillete:true, cambio:1, cambioTxt:"1 €", cambioF:"1-euro.jpg", cambioBillete:false, cambioNombre:"1 euro"},
+  {emoji:"🧃", nombre:"Zumo", fr:"Jus", precio:1, precioTxt:"1 €", pagas:2, pagasTxt:"2 €", pagasF:"2-euros.jpg", pagasBillete:false, cambio:1, cambioTxt:"1 €", cambioF:"1-euro.jpg", cambioBillete:false, cambioNombre:"1 euro"},
+  {emoji:"🥐", nombre:"Croissant", fr:"Croissant", precio:3, precioTxt:"3 €", pagas:5, pagasTxt:"5 €", pagasF:"5-euros.jpg", pagasBillete:true, cambio:2, cambioTxt:"2 €", cambioF:"2-euros.jpg", cambioBillete:false, cambioNombre:"2 euros"},
+  {emoji:"📖", nombre:"Libro", fr:"Livre", precio:8, precioTxt:"8 €", pagas:10, pagasTxt:"10 €", pagasF:"10-euros.jpg", pagasBillete:true, cambio:2, cambioTxt:"2 €", cambioF:"2-euros.jpg", cambioBillete:false, cambioNombre:"2 euros"},
+  {emoji:"🎒", nombre:"Mochila", fr:"Sac à dos", precio:18, precioTxt:"18 €", pagas:20, pagasTxt:"20 €", pagasF:"20-euros.jpg", pagasBillete:true, cambio:2, cambioTxt:"2 €", cambioF:"2-euros.jpg", cambioBillete:false, cambioNombre:"2 euros"},
+  {emoji:"🧸", nombre:"Peluche", fr:"Peluche", precio:15, precioTxt:"15 €", pagas:20, pagasTxt:"20 €", pagasF:"20-euros.jpg", pagasBillete:true, cambio:5, cambioTxt:"5 €", cambioF:"5-euros.jpg", cambioBillete:true, cambioNombre:"5 euros"},
+  {emoji:"⚽", nombre:"Balón", fr:"Ballon", precio:9, precioTxt:"9 €", pagas:10, pagasTxt:"10 €", pagasF:"10-euros.jpg", pagasBillete:true, cambio:1, cambioTxt:"1 €", cambioF:"1-euro.jpg", cambioBillete:false, cambioNombre:"1 euro"},
+  {emoji:"🍦", nombre:"Helado", fr:"Glace", precio:4, precioTxt:"4 €", pagas:5, pagasTxt:"5 €", pagasF:"5-euros.jpg", pagasBillete:true, cambio:1, cambioTxt:"1 €", cambioF:"1-euro.jpg", cambioBillete:false, cambioNombre:"1 euro"},
+  {emoji:"✏️", nombre:"Lápiz", fr:"Crayon", precio:1, precioTxt:"1 €", pagas:2, pagasTxt:"2 €", pagasF:"2-euros.jpg", pagasBillete:false, cambio:1, cambioTxt:"1 €", cambioF:"1-euro.jpg", cambioBillete:false, cambioNombre:"1 euro"},
+  {emoji:"🎧", nombre:"Cascos", fr:"Casque", precio:45, precioTxt:"45 €", pagas:50, pagasTxt:"50 €", pagasF:"50-euros.jpg", pagasBillete:true, cambio:5, cambioTxt:"5 €", cambioF:"5-euros.jpg", cambioBillete:true, cambioNombre:"5 euros"},
+];
+let correcta4=null;
+function nuevoJuego4(){
+  correcta4 = cambios[Math.floor(Math.random()*cambios.length)];
+  document.getElementById("prodEmoji").textContent = correcta4.emoji;
+  document.getElementById("prodNombre").textContent = correcta4.nombre + "  /  " + correcta4.fr;
+  document.getElementById("prodPrecio").textContent = "Precio: " + correcta4.precioTxt;
+  document.getElementById("pagasImg").src = correcta4.pagasF;
+  document.getElementById("pagasTexto").textContent = correcta4.pagasTxt;
+  hablar(correcta4.nombre + " cuesta " + correcta4.precioTxt + ". Pagas con " + correcta4.pagasTxt + ". ¿Qué te devuelven?",'es-ES');
+  // Opciones: la correcta + 2 distractores con fotos reales
+  let pool = [...todas].filter(t=>t.n!==correcta4.cambioNombre);
+  let distractores=[];
+  while(distractores.length<2){ let c=pool[Math.floor(Math.random()*pool.length)]; if(!distractores.includes(c)) distractores.push(c); }
+  let ops = [{f:correcta4.cambioF, n:correcta4.cambioNombre, esBillete:correcta4.cambioBillete}, ...distractores];
+  ops=ops.sort(()=>Math.random()-0.5);
+  document.getElementById("opciones4").innerHTML = ops.map(o=>`<div class="opcion-foto ${o.esBillete?'billete':''}" onclick="comprobar4('${o.n}')"><img src="${o.f}" alt="${o.n}"><span>???</span></div>`).join("");
+  document.getElementById("resultado4").textContent="";
+}
+function comprobar4(elegida){
+  if(elegida===correcta4.cambioNombre){ document.getElementById("resultado4").textContent="✅ ¡Muy bien! Te devuelven "+correcta4.cambioTxt+"  /  Te devuelven "+correcta4.cambioNombre; hablar("Muy bien, te devuelven "+correcta4.cambioTxt,'es-ES'); }
+  else { document.getElementById("resultado4").textContent="❌ No. Pagas "+correcta4.pagasTxt+" y cuesta "+correcta4.precioTxt+". Te devuelven "+correcta4.cambioTxt; }
+}
+nuevaPregunta1(); nuevoJuego2(); nuevoJuego3(); nuevoJuego4();
 </script>
 </body>
 </html>
