@@ -35,7 +35,6 @@
   .pers .avatar img{width:100%; height:100%; object-fit:cover}
   .pers b{display:block; margin-top:4px}
   .pers i{color:#0B6FA4; font-size:12px}
-  /* COMIC - PAREJAS LADO A LADO, JUNTAS */
   .conversacion{margin:18px 0 30px; border-top:3px dashed #FFD93D; padding-top:10px}
   .titulo-conv{text-align:center; font-size:20px; font-weight:800; margin:6px 0}
   .titulo-conv span{display:block; font-size:14px; color:#0B6FA4; font-style:italic; font-weight:400}
@@ -76,24 +75,24 @@
   <div class="conversacion">
     <div class="titulo-conv">💬 Conversación 1: Leo y Emma<span>🇫🇷 Conversation 1 : Léo et Emma</span></div>
     <div class="personajes">
-      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/adventurer/svg?seed=LeoLatino&backgroundColor=ffd5dc" alt="Leo"></div><b>Leo García</b><i>Léo Garcia</i></div>
-      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/adventurer/svg?seed=EmmaRubia&backgroundColor=b6e3f4" alt="Emma"></div><b>Emma Dupont</b><i>Emma Dupont</i></div>
+      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/personas/svg?seed=LeoMoreno&backgroundColor=ffd5dc" alt="Leo"></div><b>Leo García</b><i>Léo Garcia</i></div>
+      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/personas/svg?seed=EmmaRubia&backgroundColor=b6e3f4" alt="Emma"></div><b>Emma Dupont</b><i>Emma Dupont</i></div>
     </div>
     <div id="conv1"></div>
   </div>
   <div class="conversacion">
     <div class="titulo-conv">💬 Conversación 2: Sofía y Hugo<span>🇫🇷 Conversation 2 : Sophie et Hugo</span></div>
     <div class="personajes">
-      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/adventurer/svg?seed=SofiaNegra&backgroundColor=c0aede" alt="Sofía"></div><b>Sofía López</b><i>Sophie Lopez</i></div>
-      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/adventurer/svg?seed=HugoAsiatico&backgroundColor=d1f4d9" alt="Hugo"></div><b>Hugo Martín</b><i>Hugo Martin</i></div>
+      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/personas/svg?seed=SofiaNegraRizada&backgroundColor=c0aede" alt="Sofía"></div><b>Sofía López</b><i>Sophie Lopez</i></div>
+      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/personas/svg?seed=HugoAsiatico&backgroundColor=d1f4d9" alt="Hugo"></div><b>Hugo Martín</b><i>Hugo Martin</i></div>
     </div>
     <div id="conv2"></div>
   </div>
   <div class="conversacion">
     <div class="titulo-conv">💬 Conversación 3: Mía y Noah<span>🇫🇷 Conversation 3 : Mia et Noah</span></div>
     <div class="personajes">
-      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/adventurer/svg?seed=MiaMorena&backgroundColor=ffdfbf" alt="Mía"></div><b>Mía Fernández</b><i>Mia Fernandez</i></div>
-      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/adventurer/svg?seed=NoahArabe&backgroundColor=ffd5dc" alt="Noah"></div><b>Noah Petit</b><i>Noah Petit</i></div>
+      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/personas/svg?seed=MiaMorenaTrenzas&backgroundColor=ffdfbf" alt="Mía"></div><b>Mía Fernández</b><i>Mia Fernandez</i></div>
+      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/personas/svg?seed=NoahArabe&backgroundColor=ffd5dc" alt="Noah"></div><b>Noah Petit</b><i>Noah Petit</i></div>
     </div>
     <div id="conv3"></div>
   </div>
@@ -109,7 +108,7 @@
     <h2 style="margin-top:0">🎮 ¿Quién lo dice?</h2><p class="trad-titulo">🇫🇷 Qui le dit ?</p>
     <p>Escucha la frase y toca quién la dice.<br><span class="trad">Écoute la phrase et touche qui la dit.</span></p>
     <div class="caja-grande">
-      <img id="juegoEmoji" class="emoji-grande" src="https://api.dicebear.com/9.x/adventurer/svg?seed=LeoLatino&backgroundColor=ffd5dc" alt="?">
+      <img id="juegoEmoji" class="emoji-grande" src="https://api.dicebear.com/9.x/personas/svg?seed=LeoMoreno&backgroundColor=ffd5dc" alt="?">
       <div id="juegoFrase" style="font-weight:800; font-size:18px; margin-top:8px">Pulsa jugar</div>
       <div id="juegoFraseFr" class="trad"></div>
     </div>
@@ -125,12 +124,12 @@
 
 <script>
 const AV = {
-  Leo: "https://api.dicebear.com/9.x/adventurer/svg?seed=LeoLatino&backgroundColor=ffd5dc",
-  Emma: "https://api.dicebear.com/9.x/adventurer/svg?seed=EmmaRubia&backgroundColor=b6e3f4",
-  "Sofía": "https://api.dicebear.com/9.x/adventurer/svg?seed=SofiaNegra&backgroundColor=c0aede",
-  Hugo: "https://api.dicebear.com/9.x/adventurer/svg?seed=HugoAsiatico&backgroundColor=d1f4d9",
-  "Mía": "https://api.dicebear.com/9.x/adventurer/svg?seed=MiaMorena&backgroundColor=ffdfbf",
-  Noah: "https://api.dicebear.com/9.x/adventurer/svg?seed=NoahArabe&backgroundColor=ffd5dc",
+  Leo: "https://api.dicebear.com/9.x/personas/svg?seed=LeoMoreno&backgroundColor=ffd5dc",
+  Emma: "https://api.dicebear.com/9.x/personas/svg?seed=EmmaRubia&backgroundColor=b6e3f4",
+  "Sofía": "https://api.dicebear.com/9.x/personas/svg?seed=SofiaNegraRizada&backgroundColor=c0aede",
+  Hugo: "https://api.dicebear.com/9.x/personas/svg?seed=HugoAsiatico&backgroundColor=d1f4d9",
+  "Mía": "https://api.dicebear.com/9.x/personas/svg?seed=MiaMorenaTrenzas&backgroundColor=ffdfbf",
+  Noah: "https://api.dicebear.com/9.x/personas/svg?seed=NoahArabe&backgroundColor=ffd5dc",
 };
 function hablar(t, lang){ if(!t) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=lang||"es-ES"; u.rate=0.85; speechSynthesis.speak(u); }
 function mostrar(id, btn){ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('activo')); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('activo')); document.getElementById(id).classList.add('activo'); btn.classList.add('activo'); }
@@ -139,7 +138,6 @@ function turno(personaje, derecha, es, fr){
   const clase = derecha ? "turno derecha" : "turno";
   return `<div class="${clase}"><div class="mini-avatar"><img src="${AV[personaje]}" alt="${personaje}"></div><div class="bocadillo"><span class="quien">${personaje}</span><br>${es}<span class="fr">🇫🇷 ${fr}</span><div class="btns"><button class="escucha" onclick="hablar('${esc(es)}','es-ES')">🔊 ES</button> <button class="escucha escucha-fr" onclick="hablar('${esc(fr)}','fr-FR')">🔊 FR</button></div></div></div>`;
 }
-// PAREJAS: 2 intervenciones en la misma fila, una al lado de la otra
 function renderConv(conv){
   let html="";
   for(let i=0;i<conv.length;i+=2){
