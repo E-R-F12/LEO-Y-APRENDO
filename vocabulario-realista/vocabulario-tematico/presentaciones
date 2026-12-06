@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloque 15 - Presentaciones</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:Arial, sans-serif; background:#FFF8E7; margin:0; padding:16px; color:#333}
+  h1{font-size:30px; text-align:center; margin:10px 0 4px}
+  .sub{text-align:center; color:#666; margin-bottom:16px}
+  .volver{display:inline-block; background:#FFD93D; padding:8px 14px; border-radius:20px; text-decoration:none; color:#333; font-weight:700; margin-bottom:12px}
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:14px 0}
+  .tab{border:none; padding:10px 14px; border-radius:20px; font-weight:800; cursor:pointer; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.1); text-align:center; line-height:1.2}
+  .tab small{display:block; font-size:11px; color:#0B6FA4; font-weight:700}
+  .tab.activo{background:#FFD93D}
+  .panel{display:none}
+  .panel.activo{display:block}
+  h2{font-size:22px; margin:22px 0 4px}
+  .trad-titulo{color:#0B6FA4; font-style:italic; font-size:15px; margin:0 0 8px}
+  .trad{color:#0B6FA4; font-style:italic; font-size:14px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px}
+  .card{background:#fff; border-radius:14px; box-shadow:0 2px 8px rgba(0,0,0,.10); text-align:center; padding:10px 6px}
+  .emoji-wrap{font-size:58px; height:80px; display:flex; align-items:center; justify-content:center}
+  .nombre{font-weight:800; font-size:15px}
+  .frances{font-size:13px; color:#0B6FA4; font-style:italic; margin-top:2px}
+  .escucha{margin-top:6px; background:#4CAF50; color:#fff; border:none; padding:6px 10px; border-radius:20px; font-weight:700; cursor:pointer; font-size:13px}
+  .escucha-fr{background:#2196F3}
+  .seccion{background:#fff; border-radius:14px; padding:14px; margin-top:14px; box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .btn-juego{background:#FFD93D; border:none; padding:10px 18px; border-radius:20px; font-weight:800; cursor:pointer; margin:6px 6px 0 0}
+  /* COMIC */
+  .conversacion{margin:18px 0 30px; border-top:3px dashed #FFD93D; padding-top:10px}
+  .titulo-conv{text-align:center; font-size:20px; font-weight:800; margin:6px 0}
+  .titulo-conv span{display:block; font-size:14px; color:#0B6FA4; font-style:italic; font-weight:400}
+  .personajes{display:flex; justify-content:center; gap:20px; margin:10px 0}
+  .pers{text-align:center}
+  .pers .avatar{font-size:64px; line-height:1; background:#fff; border-radius:50%; width:90px; height:90px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.15); margin:0 auto}
+  .pers b{display:block; margin-top:4px}
+  .pers i{color:#0B6FA4; font-size:12px}
+  .fila{display:flex; align-items:flex-end; gap:8px; margin:12px 0}
+  .fila.derecha{flex-direction:row-reverse}
+  .mini-avatar{font-size:38px; background:#fff; border-radius:50%; width:52px; height:52px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.12); flex-shrink:0}
+  .bocadillo{max-width:78%; padding:12px 14px; border-radius:18px; position:relative; box-shadow:0 2px 6px rgba(0,0,0,.10); font-size:15px; line-height:1.4}
+  .fila .bocadillo{background:#DCF8C6; border-bottom-left-radius:4px}
+  .fila.derecha .bocadillo{background:#FFF3CD; border-bottom-right-radius:4px}
+  .bocadillo .fr{color:#0B6FA4; font-style:italic; font-size:13px; display:block; margin-top:4px; border-top:1px dashed #ccc; padding-top:4px}
+  .bocadillo .btns{margin-top:6px}
+  .opcion{padding:12px 16px; border-radius:12px; border:1px solid #ddd; background:#fff; cursor:pointer; font-weight:700; font-size:15px; margin:6px; width:100%; text-align:left}
+  .caja-grande{background:#FFF3CD; border-radius:14px; padding:16px; text-align:center; margin:12px 0}
+  .emoji-grande{font-size:80px}
+</style>
+</head>
+<body>
+
+<a class="volver" href="../index.html">⬅ Volver</a>
+<h1>🙋 Bloque 15 - Presentaciones</h1>
+<p class="sub">Conversaciones para presentarse<br><span class="trad">Conversations pour se présenter</span></p>
+
+<div class="tabs">
+  <button class="tab activo" onclick="mostrar('convers',this)">💬 Conversaciones<small>Conversations</small></button>
+  <button class="tab" onclick="mostrar('vocab',this)">📖 Vocabulario<small>Vocabulaire</small></button>
+  <button class="tab" onclick="mostrar('juego',this)">🎮 ¿Quién lo dice?<small>Qui le dit ?</small></button>
+</div>
+
+<!-- CONVERSACIONES -->
+<div id="convers" class="panel activo">
+
+  <!-- CONVERSACIÓN 1 -->
+  <div class="conversacion">
+    <div class="titulo-conv">💬 Conversación 1: Leo y Emma<span>🇫🇷 Conversation 1 : Léo et Emma</span></div>
+    <div class="personajes">
+      <div class="pers"><div class="avatar">👦</div><b>Leo</b><i>Léo</i></div>
+      <div class="pers"><div class="avatar">👧</div><b>Emma</b><i>Emma</i></div>
+    </div>
+    <div id="conv1"></div>
+  </div>
+
+  <!-- CONVERSACIÓN 2 -->
+  <div class="conversacion">
+    <div class="titulo-conv">💬 Conversación 2: Sofía y Hugo<span>🇫🇷 Conversation 2 : Sophie et Hugo</span></div>
+    <div class="personajes">
+      <div class="pers"><div class="avatar">👩</div><b>Sofía</b><i>Sophie</i></div>
+      <div class="pers"><div class="avatar">🧑</div><b>Hugo</b><i>Hugo</i></div>
+    </div>
+    <div id="conv2"></div>
+  </div>
+
+  <!-- CONVERSACIÓN 3 -->
+  <div class="conversacion">
+    <div class="titulo-conv">💬 Conversación 3: Mía y Noah<span>🇫🇷 Conversation 3 : Mia et Noah</span></div>
+    <div class="personajes">
+      <div class="pers"><div class="avatar">👧🏽</div><b>Mía</b><i>Mia</i></div>
+      <div class="pers"><div class="avatar">👦🏻</div><b>Noah</b><i>Noah</i></div>
+    </div>
+    <div id="conv3"></div>
+  </div>
+</div>
+
+<!-- VOCABULARIO -->
+<div id="vocab" class="panel">
+  <h2>🙋 Para presentarse</h2><p class="trad-titulo">🇫🇷 Pour se présenter</p>
+  <div class="grid" id="vocabGrid"></div>
+</div>
+
+<!-- JUEGO -->
+<div id="juego" class="panel">
+  <div class="seccion">
+    <h2 style="margin-top:0">🎮 ¿Quién lo dice?</h2><p class="trad-titulo">🇫🇷 Qui le dit ?</p>
+    <p>Escucha la frase y toca quién la dice.<br><span class="trad">Écoute la phrase et touche qui la dit.</span></p>
+    <div class="caja-grande">
+      <div class="emoji-grande" id="juegoEmoji">👦</div>
+      <div id="juegoFrase" style="font-weight:800; font-size:18px">Pulsa jugar</div>
+      <div id="juegoFraseFr" class="trad"></div>
+    </div>
+    <div id="opcionesJuego" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center"></div>
+    <div style="text-align:center">
+      <button class="btn-juego" onclick="nuevoJuego()">🎲 Jugar / Jouer</button>
+      <button class="btn-juego" onclick="repetirJuego('es')">🔊 ES</button>
+      <button class="btn-juego" onclick="repetirJuego('fr')">🔊 FR</button>
+    </div>
+    <p id="resultadoJuego" style="text-align:center"></p><p id="resultadoJuegoFr" class="trad" style="text-align:center"></p>
+  </div>
+</div>
+
+<script>
+function hablar(t, lang){ if(!t) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=lang||"es-ES"; u.rate=0.85; speechSynthesis.speak(u); }
+function mostrar(id, btn){ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('activo')); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('activo')); document.getElementById(id).classList.add('activo'); btn.classList.add('activo'); }
+function esc(s){ return s.replace(/'/g,"\\'"); }
+function bocadillo(personaje, avatar, derecha, es, fr){
+  const clase = derecha ? "fila derecha" : "fila";
+  return `<div class="${clase}"><div class="mini-avatar">${avatar}</div><div class="bocadillo"><b>${personaje}:</b> ${es}<span class="fr">🇫🇷 ${fr}</span><div class="btns"><button class="escucha" onclick="hablar('${esc(es)}','es-ES')">🔊 ES</button> <button class="escucha escucha-fr" onclick="hablar('${esc(fr)}','fr-FR')">🔊 FR</button></div></div></div>`;
+}
+const conv1 = [
+  ["Leo","👦",false,"¡Hola! Me llamo Leo García.","Bonjour ! Je m'appelle Léo Garcia."],
+  ["Emma","👧",true,"¡Hola, Leo! Yo me llamo Emma Dupont.","Bonjour, Léo ! Je m'appelle Emma Dupont."],
+  ["Leo","👦",false,"¿Cómo te apellidas?","Comment tu t'appelles de nom de famille ?"],
+  ["Emma","👧",true,"Me apellida Dupont. ¿Y tú?","Mon nom de famille, c'est Dupont. Et toi ?"],
+  ["Leo","👦",false,"Yo me apellido García. ¿Cuántos años tienes?","Moi, mon nom de famille, c'est Garcia. Tu as quel âge ?"],
+  ["Emma","👧",true,"Tengo 9 años. ¿Y tú?","J'ai 9 ans. Et toi ?"],
+  ["Leo","👦",false,"Yo tengo 10 años. ¿Cuándo es tu cumpleaños?","Moi, j'ai 10 ans. C'est quand ton anniversaire ?"],
+  ["Emma","👧",true,"Mi cumpleaños es el 4 de noviembre. Nací en 2016.","Mon anniversaire, c'est le 4 novembre. Je suis née en 2016."],
+  ["Leo","👦",false,"Yo nací el 12 de mayo de 2015.","Moi, je suis né le 12 mai 2015."],
+  ["Emma","👧",true,"¿Dónde vives?","Tu habites où ?"],
+  ["Leo","👦",false,"Vivo en Madrid, en España. ¿Y tú?","J'habite à Madrid, en Espagne. Et toi ?"],
+  ["Emma","👧",true,"Vivo en Lyon, en Francia.","J'habite à Lyon, en France."],
+  ["Leo","👦",false,"¿Estudias? ¿Qué estudias?","Tu étudies ? Tu étudies quoi ?"],
+  ["Emma","👧",true,"Sí, estudio en el colegio. Estudio español y matemáticas.","Oui, j'étudie à l'école. J'étudie l'espagnol et les maths."],
+  ["Leo","👦",false,"Yo también estudio. Me gusta el fútbol y dibujar.","Moi aussi, j'étudie. J'aime le foot et dessiner."],
+  ["Emma","👧",true,"A mí me gusta bailar y cantar. ¿Tienes hermanos?","Moi, j'aime danser et chanter. Tu as des frères et sœurs ?"],
+  ["Leo","👦",false,"Sí, tengo un hermano pequeño y una hermana mayor. Mi familia es muy divertida.","Oui, j'ai un petit frère et une grande sœur. Ma famille est très amusante."],
+  ["Emma","👧",true,"Yo tengo una hermana. ¡Encantada de conocerte!","Moi, j'ai une sœur. Enchantée !"],
+];
+const conv2 = [
+  ["Sofía","👩",false,"Hola, ¿cómo te llamas?","Bonjour, comment tu t'appelles ?"],
+  ["Hugo","🧑",true,"Me llamo Hugo Martín. ¿Y tú?","Je m'appelle Hugo Martin. Et toi ?"],
+  ["Sofía","👩",false,"Yo me llamo Sofía López. ¿Cuántos años tienes, Hugo?","Moi, je m'appelle Sophie Lopez. Tu as quel âge, Hugo ?"],
+  ["Hugo","🧑",true,"Tengo 11 años. Nací el 20 de enero de 2014.","J'ai 11 ans. Je suis né le 20 janvier 2014."],
+  ["Sofía","👩",false,"Yo tengo 10 años. Mi fecha de nacimiento es el 3 de septiembre.","Moi, j'ai 10 ans. Ma date de naissance, c'est le 3 septembre."],
+  ["Hugo","🧑",true,"¿Dónde vives?","Tu habites où ?"],
+  ["Sofía","👩",false,"Vivo en Sevilla con mi familia.","J'habite à Séville avec ma famille."],
+  ["Hugo","🧑",true,"Yo vivo en París. ¿Estudias en el cole?","Moi, j'habite à Paris. Tu étudies à l'école ?"],
+  ["Sofía","👩",false,"Sí, estudio cuarto. Me gusta mucho leer y nadar.","Oui, j'étudie en CM1. J'aime beaucoup lire et nager."],
+  ["Hugo","🧑",true,"A mí me gusta jugar al baloncesto y tocar la guitarra.","Moi, j'aime jouer au basket et jouer de la guitare."],
+  ["Sofía","👩",false,"¿Cómo es tu familia?","Comment est ta famille ?"],
+  ["Hugo","🧑",true,"Mi familia es pequeña: mi madre, mi padre y yo. Tengo un perro.","Ma famille est petite : ma mère, mon père et moi. J'ai un chien."],
+  ["Sofía","👩",false,"Mi familia es grande: tengo dos hermanos y una abuela que vive con nosotros.","Ma famille est grande : j'ai deux frères et une grand-mère qui vit avec nous."],
+  ["Hugo","🧑",true,"¡Qué bien! ¿Quieres ser mi amigo?","Super ! Tu veux être mon ami ?"],
+  ["Sofía","👩",false,"¡Sí, claro!","Oui, bien sûr !"],
+];
+const conv3 = [
+  ["Mía","👧🏽",false,"¡Hola! Yo soy Mía Fernández.","Bonjour ! Moi, c'est Mia Fernandez."],
+  ["Noah","👦🏻",true,"¡Hola, Mía! Yo soy Noah Petit.","Bonjour, Mia ! Moi, c'est Noah Petit."],
+  ["Mía","👧🏽",false,"¿Cuál es tu apellido?","C'est quoi ton nom de famille ?"],
+  ["Noah","👦🏻",true,"Mi apellido es Petit. ¿Y el tuyo?","Mon nom de famille, c'est Petit. Et le tien ?"],
+  ["Mía","👧🏽",false,"Mi apellido es Fernández. ¿Cuántos años tienes?","Mon nom de famille, c'est Fernandez. Tu as quel âge ?"],
+  ["Noah","👦🏻",true,"Tengo 8 años. Cumplo años el 15 de junio.","J'ai 8 ans. Mon anniversaire, c'est le 15 juin."],
+  ["Mía","👧🏽",false,"Yo tengo 9 años. Nací el 28 de febrero de 2016.","Moi, j'ai 9 ans. Je suis née le 28 février 2016."],
+  ["Noah","👦🏻",true,"¿Dónde vives?","Tu habites où ?"],
+  ["Mía","👧🏽",false,"Vivo en Valencia, cerca del mar.","J'habite à Valence, près de la mer."],
+  ["Noah","👦🏻",true,"Yo vivo en Burdeos. ¿Qué estudias?","Moi, j'habite à Bordeaux. Tu étudies quoi ?"],
+  ["Mía","👧🏽",false,"Estudio música y ciencias. Me encanta cantar.","J'étudie la musique et les sciences. J'adore chanter."],
+  ["Noah","👦🏻",true,"Yo estudio inglés y deporte. Me gusta el judo y los videojuegos.","Moi, j'étudie l'anglais et le sport. J'aime le judo et les jeux vidéo."],
+  ["Mía","👧🏽",false,"¿Tienes familia grande?","Tu as une grande famille ?"],
+  ["Noah","👦🏻",true,"Sí, tengo una hermana, un hermano, mi madre y mi padre. Y tú?","Oui, j'ai une sœur, un frère, ma mère et mon père. Et toi ?"],
+  ["Mía","👧🏽",false,"Yo tengo un hermano. Mi madre se llama Ana y mi padre se llama Carlos.","Moi, j'ai un frère. Ma mère s'appelle Ana et mon père s'appelle Carlos."],
+  ["Noah","👦🏻",true,"¡Encantado, Mía!","Enchanté, Mia !"],
+];
+document.getElementById("conv1").innerHTML = conv1.map(c=>bocadillo(c[0],c[1],c[2],c[3],c[4])).join("");
+document.getElementById("conv2").innerHTML = conv2.map(c=>bocadillo(c[0],c[1],c[2],c[3],c[4])).join("");
+document.getElementById("conv3").innerHTML = conv3.map(c=>bocadillo(c[0],c[1],c[2],c[3],c[4])).join("");
+
+const vocab = [
+  {e:"👋", n:"Hola", fr:"Bonjour"},
+  {e:"🙋", n:"Me llamo...", fr:"Je m'appelle..."},
+  {e:"📛", n:"Me apellido...", fr:"Mon nom de famille, c'est..."},
+  {e:"🎂", n:"¿Cuántos años tienes?", fr:"Tu as quel âge ?"},
+  {e:"🎁", n:"Mi cumpleaños es...", fr:"Mon anniversaire, c'est..."},
+  {e:"📅", n:"Nací el...", fr:"Je suis né(e) le..."},
+  {e:"🏠", n:"Vivo en...", fr:"J'habite à..."},
+  {e:"🏫", n:"¿Estudias?", fr:"Tu étudies ?"},
+  {e:"📚", n:"Estudio...", fr:"J'étudie..."},
+  {e:"❤️", n:"Me gusta...", fr:"J'aime..."},
+  {e:"⚽", n:"Mi afición es...", fr:"Mon loisir, c'est..."},
+  {e:"👨‍👩‍👧", n:"Mi familia", fr:"Ma famille"},
+  {e:"👩", n:"Madre", fr:"Mère"},
+  {e:"👨", n:"Padre", fr:"Père"},
+  {e:"👧", n:"Hermana", fr:"Sœur"},
+  {e:"👦", n:"Hermano", fr:"Frère"},
+  {e:"👵", n:"Abuela", fr:"Grand-mère"},
+  {e:"👴", n:"Abuelo", fr:"Grand-père"},
+  {e:"🤝", n:"Encantado / Encantada", fr:"Enchanté / Enchantée"},
+  {e:"👋", n:"Adiós", fr:"Au revoir"},
+];
+document.getElementById("vocabGrid").innerHTML = vocab.map(v=>`<div class="card"><div class="emoji-wrap">${v.e}</div><div class="nombre">${v.n}</div><div class="frances">🇫🇷 ${v.fr}</div><button class="escucha" onclick="hablar('${esc(v.n)}','es-ES')">🔊 ES</button> <button class="escucha escucha-fr" onclick="hablar('${esc(v.fr)}','fr-FR')">🔊 FR</button></div>`).join("");
+
+// JUEGO
+const frasesJuego = [
+  {avatar:"👦", nombre:"Leo", es:"Me llamo Leo García.", fr:"Je m'appelle Léo Garcia."},
+  {avatar:"👧", nombre:"Emma", es:"Tengo 9 años.", fr:"J'ai 9 ans."},
+  {avatar:"👧", nombre:"Emma", es:"Vivo en Lyon, en Francia.", fr:"J'habite à Lyon, en France."},
+  {avatar:"🧑", nombre:"Hugo", es:"Nací el 20 de enero de 2014.", fr:"Je suis né le 20 janvier 2014."},
+  {avatar:"👩", nombre:"Sofía", es:"Me gusta mucho leer y nadar.", fr:"J'aime beaucoup lire et nager."},
+  {avatar:"👦🏻", nombre:"Noah", es:"Me gusta el judo y los videojuegos.", fr:"J'aime le judo et les jeux vidéo."},
+  {avatar:"👧🏽", nombre:"Mía", es:"Mi madre se llama Ana.", fr:"Ma mère s'appelle Ana."},
+  {avatar:"🧑", nombre:"Hugo", es:"Tengo un perro.", fr:"J'ai un chien."},
+  {avatar:"👩", nombre:"Sofía", es:"Mi familia es grande.", fr:"Ma famille est grande."},
+  {avatar:"👦", nombre:"Leo", es:"Me gusta el fútbol y dibujar.", fr:"J'aime le foot et dessiner."},
+];
+const personajes = [
+  {avatar:"👦", nombre:"Leo"},
+  {avatar:"👧", nombre:"Emma"},
+  {avatar:"👩", nombre:"Sofía"},
+  {avatar:"🧑", nombre:"Hugo"},
+  {avatar:"👧🏽", nombre:"Mía"},
+  {avatar:"👦🏻", nombre:"Noah"},
+];
+let correctaJuego=null;
+function nuevoJuego(){
+  correctaJuego = frasesJuego[Math.floor(Math.random()*frasesJuego.length)];
+  document.getElementById("juegoEmoji").textContent = correctaJuego.avatar;
+  document.getElementById("juegoFrase").textContent = "??? - Escucha y adivina";
+  document.getElementById("juegoFraseFr").textContent = "??? - Écoute et devine";
+  hablar(correctaJuego.es,'es-ES');
+  let ops=[personajes.find(p=>p.nombre===correctaJuego.nombre)];
+  while(ops.length<3){ let c=personajes[Math.floor(Math.random()*personajes.length)]; if(!ops.find(o=>o.nombre===c.nombre)) ops.push(c); }
+  ops=ops.sort(()=>Math.random()-0.5);
+  document.getElementById("opcionesJuego").innerHTML = ops.map(o=>`<button class="opcion" style="width:auto; text-align:center" onclick="comprobarJuego('${o.nombre}')"><span style="font-size:40px; display:block">${o.avatar}</span>${o.nombre}</button>`).join("");
+  document.getElementById("resultadoJuego").textContent=""; document.getElementById("resultadoJuegoFr").textContent="";
+}
+function repetirJuego(lang){ if(!correctaJuego) return; if(lang==='fr') hablar(correctaJuego.fr,'fr-FR'); else hablar(correctaJuego.es,'es-ES'); }
+function comprobarJuego(nom){
+  document.getElementById("juegoFrase").textContent = correctaJuego.es;
+  document.getElementById("juegoFraseFr").textContent = "🇫🇷 " + correctaJuego.fr;
+  if(nom===correctaJuego.nombre){ document.getElementById("resultadoJuego").textContent="✅ ¡Muy bien! Lo dice "+nom; document.getElementById("resultadoJuegoFr").textContent="🇫🇷 Très bien ! C'est "+nom+" qui le dit"; }
+  else { document.getElementById("resultadoJuego").textContent="❌ No, lo dice "+correctaJuego.nombre; document.getElementById("resultadoJuegoFr").textContent="🇫🇷 Non, c'est "+correctaJuego.nombre+" qui le dit"; }
+}
+nuevoJuego();
+</script>
+</body>
+</html>
