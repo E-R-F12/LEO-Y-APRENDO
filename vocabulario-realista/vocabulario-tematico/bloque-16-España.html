@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloque 16 - España</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:Arial, sans-serif; background:#FFF8E7; margin:0; padding:12px; color:#333}
+  h1{font-size:30px; text-align:center; margin:10px 0 4px}
+  .sub{text-align:center; color:#666; margin-bottom:16px}
+  .volver{display:inline-block; background:#FFD93D; padding:8px 14px; border-radius:20px; text-decoration:none; color:#333; font-weight:700; margin-bottom:12px}
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:14px 0}
+  .tab{border:none; padding:10px 14px; border-radius:20px; font-weight:800; cursor:pointer; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.1); text-align:center; line-height:1.2}
+  .tab small{display:block; font-size:11px; color:#0B6FA4; font-weight:700}
+  .tab.activo{background:#FFD93D}
+  .panel{display:none}
+  .panel.activo{display:block}
+  h2{font-size:22px; margin:22px 0 4px}
+  .trad-titulo{color:#0B6FA4; font-style:italic; font-size:15px; margin:0 0 8px}
+  .trad{color:#0B6FA4; font-style:italic; font-size:14px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px}
+  .card{background:#fff; border-radius:14px; box-shadow:0 2px 8px rgba(0,0,0,.10); text-align:center; padding:10px 6px}
+  .emoji-wrap{height:80px; display:flex; align-items:center; justify-content:center; font-size:44px}
+  .nombre{font-weight:800; font-size:15px}
+  .frances{font-size:13px; color:#0B6FA4; font-style:italic; margin-top:2px}
+  .extra{font-size:12px; color:#666; margin-top:2px}
+  .escucha{margin-top:6px; background:#4CAF50; color:#fff; border:none; padding:6px 10px; border-radius:20px; font-weight:700; cursor:pointer; font-size:13px}
+  .escucha-fr{background:#2196F3}
+  .escucha-mapa{background:#FF9800}
+  .seccion{background:#fff; border-radius:14px; padding:14px; margin-top:14px; box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .btn-juego{background:#FFD93D; border:none; padding:10px 18px; border-radius:20px; font-weight:800; cursor:pointer; margin:6px 6px 0 0}
+  .filtros{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:10px 0}
+  .filtro{border:2px solid #FFD93D; background:#fff; padding:8px 12px; border-radius:20px; font-weight:800; cursor:pointer}
+  .filtro.activo{background:#FFD93D}
+  #map{height:480px; border-radius:14px; border:3px solid #FFD93D; z-index:1}
+  .leyenda{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:8px 0; font-size:13px; font-weight:700}
+  .leyenda span{background:#fff; padding:5px 10px; border-radius:20px; box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  .opcion{padding:12px 16px; border-radius:12px; border:1px solid #ddd; background:#fff; cursor:pointer; font-weight:700; font-size:15px; margin:6px; width:100%; text-align:left}
+  .caja-grande{background:#FFF3CD; border-radius:14px; padding:16px; text-align:center; margin:12px 0}
+  .popup-titulo{font-weight:800; font-size:16px}
+  .popup-fr{color:#0B6FA4; font-style:italic}
+  .popup-btn{border:none; padding:6px 10px; border-radius:20px; font-weight:800; cursor:pointer; color:#fff; margin:4px 2px 0 0}
+</style>
+</head>
+<body>
+
+<a class="volver" href="../index.html">⬅ Volver</a>
+<h1>🇪🇸 Bloque 16 - España</h1>
+<p class="sub">Ciudades, comunidades autónomas y provincias<br><span class="trad">Villes, communautés autonomes et provinces</span></p>
+
+<div class="tabs">
+  <button class="tab activo" onclick="mostrar('vocab',this)">📖 Vocabulario<small>Vocabulaire</small></button>
+  <button class="tab" onclick="mostrar('mapa',this)">🗺️ Mapa de España<small>Carte d'Espagne</small></button>
+  <button class="tab" onclick="mostrar('juego',this)">🎮 ¿Dónde está...?<small>Où est... ?</small></button>
+</div>
+
+<!-- VOCABULARIO -->
+<div id="vocab" class="panel activo">
+  <div class="filtros">
+    <button class="filtro activo" onclick="filtrar('todo',this)">🌍 Todo / Tout</button>
+    <button class="filtro" onclick="filtrar('comunidad',this)">🏛️ Comunidades</button>
+    <button class="filtro" onclick="filtrar('provincia',this)">📍 Provincias</button>
+    <button class="filtro" onclick="filtrar('ciudad',this)">🏙️ Ciudades</button>
+    <button class="filtro" onclick="filtrar('general',this)">💬 Palabras útiles</button>
+  </div>
+  <div class="grid" id="vocabGrid"></div>
+</div>
+
+<!-- MAPA -->
+<div id="mapa" class="panel">
+  <div class="seccion" style="margin-top:0">
+    <h2 style="margin-top:0">🗺️ Mapa de España</h2><p class="trad-titulo">🇫🇷 Carte d'Espagne</p>
+    <p>Toca una chincheta 📍 para ver la ciudad, su comunidad y su provincia. Pulsa 🔊 para escucharlo.<br><span class="trad">Touche un repère 📍 pour voir la ville, sa communauté et sa province. Appuie sur 🔊 pour l'écouter.</span></p>
+    <div class="leyenda">
+      <span>🔴 Capital de España</span>
+      <span>🔵 Capital de comunidad</span>
+      <span>🟢 Ciudad importante</span>
+      <span>⭐ Ciudad autónoma</span>
+    </div>
+    <div id="map"></div>
+    <p style="text-align:center; font-size:13px; color:#666">Mapa real con OpenStreetMap. Para direcciones reales, usa tu app de mapas.</p>
+    <div id="listaMapa" style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:10px"></div>
+  </div>
+</div>
+
+<!-- JUEGO -->
+<div id="juego" class="panel">
+  <div class="seccion">
+    <h2 style="margin-top:0">🎮 ¿Dónde está...?</h2><p class="trad-titulo">🇫🇷 Où est... ?</p>
+    <p>Escucha la ciudad y toca dónde está en el mapa.<br><span class="trad">Écoute la ville et touche où elle est sur la carte.</span></p>
+    <div class="caja-grande">
+      <div style="font-size:50px">🗺️📍</div>
+      <div id="juegoFrase" style="font-weight:800; font-size:20px; margin-top:8px">Pulsa jugar</div>
+      <div id="juegoFraseFr" class="trad"></div>
+    </div>
+    <div id="opcionesJuego" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center"></div>
+    <div style="text-align:center">
+      <button class="btn-juego" onclick="nuevoJuego()">🎲 Jugar / Jouer</button>
+      <button class="btn-juego" onclick="repetirJuego('es')">🔊 ES</button>
+      <button class="btn-juego" onclick="repetirJuego('fr')">🔊 FR</button>
+    </div>
+    <p id="resultadoJuego" style="text-align:center"></p><p id="resultadoJuegoFr" class="trad" style="text-align:center"></p>
+    <div id="miniMapaJuego" style="height:280px; border-radius:14px; border:2px solid #FFD93D; margin-top:10px"></div>
+    <p style="text-align:center; font-size:13px">💡 En el juego, toca la ciudad correcta en la lista. En el mapa de arriba puedes explorar todas.</p>
+  </div>
+</div>
+
+<script>
+function hablar(t, lang){ if(!t) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=lang||"es-ES"; u.rate=0.85; speechSynthesis.speak(u); }
+function mostrar(id, btn){ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('activo')); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('activo')); document.getElementById(id).classList.add('activo'); btn.classList.add('activo'); if(id==='mapa'){ setTimeout(()=>{ map.invalidateSize(); },200); } if(id==='juego'){ setTimeout(()=>{ miniMapa.invalidateSize(); },200); } }
+function esc(s){ return s.replace(/'/g,"\\'"); }
+
+// DATOS: ciudad, francés, comunidad, provincia, lat, lng, tipo
+const lugares = [
+  {n:"Madrid", fr:"Madrid", com:"Comunidad de Madrid", comFr:"Communauté de Madrid", prov:"Madrid", lat:40.4168, lng:-3.7038, tipo:"capital", emoji:"🏛️"},
+  {n:"Barcelona", fr:"Barcelone", com:"Cataluña", comFr:"Catalogne", prov:"Barcelona", lat:41.3874, lng:2.1686, tipo:"comunidad", emoji:"🏖️"},
+  {n:"Valencia", fr:"Valence", com:"Comunidad Valenciana", comFr:"Communauté valencienne", prov:"Valencia", lat:39.4699, lng:-0.3763, tipo:"comunidad", emoji:"🍊"},
+  {n:"Sevilla", fr:"Séville", com:"Andalucía", comFr:"Andalousie", prov:"Sevilla", lat:37.3891, lng:-5.9845, tipo:"comunidad", emoji:"🌞"},
+  {n:"Zaragoza", fr:"Saragosse", com:"Aragón", comFr:"Aragon", prov:"Zaragoza", lat:41.6488, lng:-0.8891, tipo:"comunidad", emoji:"🏰"},
+  {n:"Málaga", fr:"Malaga", com:"Andalucía", comFr:"Andalousie", prov:"Málaga", lat:36.7213, lng:-4.4214, tipo:"ciudad", emoji:"🏖️"},
+  {n:"Bilbao", fr:"Bilbao", com:"País Vasco", comFr:"Pays basque", prov:"Vizcaya", lat:43.2627, lng:-2.9253, tipo:"comunidad", emoji:"🌉"},
+  {n:"La Coruña", fr:"La Corogne", com:"Galicia", comFr:"Galice", prov:"La Coruña", lat:43.3623, lng:-8.4115, tipo:"comunidad", emoji:"🌊"},
+  {n:"Palma de Mallorca", fr:"Palma de Majorque", com:"Islas Baleares", comFr:"Îles Baléares", prov:"Baleares", lat:39.5696, lng:2.6502, tipo:"comunidad", emoji:"🏝️"},
+  {n:"Las Palmas", fr:"Las Palmas", com:"Canarias", comFr:"Canaries", prov:"Las Palmas", lat:28.1248, lng:-15.4300, tipo:"comunidad", emoji:"🌴"},
+  {n:"Santa Cruz de Tenerife", fr:"Santa Cruz de Tenerife", com:"Canarias", comFr:"Canaries", prov:"Santa Cruz de Tenerife", lat:28.4636, lng:-16.2518, tipo:"ciudad", emoji:"🌋"},
+  {n:"Murcia", fr:"Murcie", com:"Región de Murcia", comFr:"Région de Murcie", prov:"Murcia", lat:37.9922, lng:-1.1307, tipo:"comunidad", emoji:"🍋"},
+  {n:"Valladolid", fr:"Valladolid", com:"Castilla y León", comFr:"Castille-et-León", prov:"Valladolid", lat:41.6523, lng:-4.7245, tipo:"comunidad", emoji:"🏰"},
+  {n:"Burgos", fr:"Burgos", com:"Castilla y León", comFr:"Castille-et-León", prov:"Burgos", lat:42.3411, lng:-3.7018, tipo:"ciudad", emoji:"⛪"},
+  {n:"Toledo", fr:"Tolède", com:"Castilla-La Mancha", comFr:"Castille-La Manche", prov:"Toledo", lat:39.8628, lng:-4.0273, tipo:"comunidad", emoji:"⚔️"},
+  {n:"Mérida", fr:"Mérida", com:"Extremadura", comFr:"Estrémadure", prov:"Badajoz", lat:38.9191, lng:-6.3373, tipo:"comunidad", emoji:"🏛️"},
+  {n:"Oviedo", fr:"Oviedo", com:"Asturias", comFr:"Asturies", prov:"Asturias", lat:43.3622, lng:-5.8485, tipo:"comunidad", emoji:"⛰️"},
+  {n:"Santander", fr:"Santander", com:"Cantabria", comFr:"Cantabrie", prov:"Cantabria", lat:43.4623, lng:-3.8099, tipo:"comunidad", emoji:"⛵"},
+  {n:"Pamplona", fr:"Pampelune", com:"Navarra", comFr:"Navarre", prov:"Navarra", lat:42.8125, lng:-1.6458, tipo:"comunidad", emoji:"🐂"},
+  {n:"Logroño", fr:"Logroño", com:"La Rioja", comFr:"La Rioja", prov:"La Rioja", lat:42.4667, lng:-2.45, tipo:"comunidad", emoji:"🍷"},
+  {n:"Ceuta", fr:"Ceuta", com:"Ciudad autónoma de Ceuta", comFr:"Ville autonome de Ceuta", prov:"Ceuta", lat:35.8884, lng:-5.3244, tipo:"autonoma", emoji:"⭐"},
+  {n:"Melilla", fr:"Melilla", com:"Ciudad autónoma de Melilla", comFr:"Ville autonome de Melilla", prov:"Melilla", lat:35.2923, lng:-2.9381, tipo:"autonoma", emoji:"⭐"},
+  {n:"Granada", fr:"Grenade", com:"Andalucía", comFr:"Andalousie", prov:"Granada", lat:37.1773, lng:-3.5986, tipo:"ciudad", emoji:"🏰"},
+  {n:"Alicante", fr:"Alicante", com:"Comunidad Valenciana", comFr:"Communauté valencienne", prov:"Alicante", lat:38.3452, lng:-0.4810, tipo:"ciudad", emoji:"🏖️"},
+];
+
+const vocab = [
+  // GENERAL
+  {tipo:"general", e:"🇪🇸", n:"España", fr:"Espagne", extra:"El país / Le pays"},
+  {tipo:"general", e:"🗺️", n:"Mapa de España", fr:"Carte d'Espagne", extra:""},
+  {tipo:"general", e:"🏛️", n:"Comunidad autónoma", fr:"Communauté autonome", extra:"Hay 17 + 2 ciudades autónomas"},
+  {tipo:"general", e:"📍", n:"Provincia", fr:"Province", extra:"Hay 50 provincias"},
+  {tipo:"general", e:"🏙️", n:"Ciudad", fr:"Ville", extra:""},
+  {tipo:"general", e:"🏘️", n:"Pueblo", fr:"Village", extra:""},
+  {tipo:"general", e:"🏖️", n:"Costa", fr:"Côte", extra:""},
+  {tipo:"general", e:"🏔️", n:"Montaña", fr:"Montagne", extra:""},
+  {tipo:"general", e:"🌊", n:"Mar", fr:"Mer", extra:""},
+  {tipo:"general", e:"🏝️", n:"Isla", fr:"Île", extra:""},
+  {tipo:"general", e:"🏛️", n:"Capital", fr:"Capitale", extra:"Madrid es la capital"},
+  {tipo:"general", e:"🗣️", n:"¿De dónde eres?", fr:"Tu viens d'où ?", extra:""},
+  {tipo:"general", e:"🏠", n:"Vivo en...", fr:"J'habite à...", extra:"Vivo en Madrid"},
+  {tipo:"general", e:"📍", n:"Está en...", fr:"C'est en...", extra:"Sevilla está en Andalucía"},
+  // COMUNIDADES
+  {tipo:"comunidad", e:"☀️", n:"Andalucía", fr:"Andalousie", extra:"Capital: Sevilla"},
+  {tipo:"comunidad", e:"🏰", n:"Aragón", fr:"Aragon", extra:"Capital: Zaragoza"},
+  {tipo:"comunidad", e:"⛰️", n:"Asturias", fr:"Asturies", extra:"Capital: Oviedo"},
+  {tipo:"comunidad", e:"🏝️", n:"Islas Baleares", fr:"Îles Baléares", extra:"Capital: Palma"},
+  {tipo:"comunidad", e:"🌋", n:"Canarias", fr:"Canaries", extra:"Capitales: Las Palmas y Santa Cruz"},
+  {tipo:"comunidad", e:"⛵", n:"Cantabria", fr:"Cantabrie", extra:"Capital: Santander"},
+  {tipo:"comunidad", e:"🏰", n:"Castilla y León", fr:"Castille-et-León", extra:"Capital: Valladolid"},
+  {tipo:"comunidad", e:"⚔️", n:"Castilla-La Mancha", fr:"Castille-La Manche", extra:"Capital: Toledo"},
+  {tipo:"comunidad", e:"🏖️", n:"Cataluña", fr:"Catalogne", extra:"Capital: Barcelona"},
+  {tipo:"comunidad", e:"🏛️", n:"Comunidad de Madrid", fr:"Communauté de Madrid", extra:"Capital: Madrid"},
+  {tipo:"comunidad", e:"🍊", n:"Comunidad Valenciana", fr:"Communauté valencienne", extra:"Capital: Valencia"},
+  {tipo:"comunidad", e:"🏛️", n:"Extremadura", fr:"Estrémadure", extra:"Capital: Mérida"},
+  {tipo:"comunidad", e:"🌊", n:"Galicia", fr:"Galice", extra:"Capital: Santiago de Compostela"},
+  {tipo:"comunidad", e:"🍷", n:"La Rioja", fr:"La Rioja", extra:"Capital: Logroño"},
+  {tipo:"comunidad", e:"🍋", n:"Región de Murcia", fr:"Région de Murcie", extra:"Capital: Murcia"},
+  {tipo:"comunidad", e:"🐂", n:"Navarra", fr:"Navarre", extra:"Capital: Pamplona"},
+  {tipo:"comunidad", e:"🌉", n:"País Vasco", fr:"Pays basque", extra:"Capital: Vitoria"},
+  {tipo:"comunidad", e:"⭐", n:"Ceuta", fr:"Ceuta", extra:"Ciudad autónoma"},
+  {tipo:"comunidad", e:"⭐", n:"Melilla", fr:"Melilla", extra:"Ciudad autónoma"},
+  // PROVINCIAS (ejemplos)
+  {tipo:"provincia", e:"📍", n:"Provincia de Madrid", fr:"Province de Madrid", extra:"Comunidad de Madrid"},
+  {tipo:"provincia", e:"📍", n:"Provincia de Barcelona", fr:"Province de Barcelone", extra:"Cataluña"},
+  {tipo:"provincia", e:"📍", n:"Provincia de Sevilla", fr:"Province de Séville", extra:"Andalucía"},
+  {tipo:"provincia", e:"📍", n:"Provincia de Valencia", fr:"Province de Valence", extra:"Comunidad Valenciana"},
+  {tipo:"provincia", e:"📍", n:"Provincia de Burgos", fr:"Province de Burgos", extra:"Castilla y León"},
+  {tipo:"provincia", e:"📍", n:"Provincia de Toledo", fr:"Province de Tolède", extra:"Castilla-La Mancha"},
+  {tipo:"provincia", e:"📍", n:"Provincia de Vizcaya", fr:"Province de Biscaye", extra:"País Vasco - Bilbao"},
+  {tipo:"provincia", e:"📍", n:"Provincia de La Coruña", fr:"Province de La Corogne", extra:"Galicia"},
+  // CIUDADES (se generan desde lugares)
+];
+
+lugares.forEach(l=>{
+  vocab.push({tipo:"ciudad", e:l.emoji, n:l.n, fr:l.fr, extra:l.com+" - Provincia de "+l.prov});
+});
+
+function pintarVocab(filtro){
+  const lista = filtro==='todo' ? vocab : vocab.filter(v=>v.tipo===filtro);
+  document.getElementById("vocabGrid").innerHTML = lista.map(v=>`<div class="card"><div class="emoji-wrap">${v.e}</div><div class="nombre">${v.n}</div><div class="frances">🇫🇷 ${v.fr}</div>${v.extra?`<div class="extra">${v.extra}</div>`:''}<button class="escucha" onclick="hablar('${esc(v.n)}','es-ES')">🔊 ES</button> <button class="escucha escucha-fr" onclick="hablar('${esc(v.fr)}','fr-FR')">🔊 FR</button> <button class="escucha escucha-mapa" onclick="irAMapa('${esc(v.n)}')">🗺️ Ver en mapa</button></div>`).join("");
+}
+function filtrar(t, btn){ document.querySelectorAll('.filtro').forEach(f=>f.classList.remove('activo')); btn.classList.add('activo'); pintarVocab(t); }
+function irAMapa(nombre){
+  mostrar('mapa', document.querySelectorAll('.tab')[1]);
+  const l = lugares.find(x=>x.n===nombre);
+  if(l){ setTimeout(()=>{ map.setView([l.lat, l.lng], 8); },300); }
+}
+pintarVocab('todo');
+
+// MAPA PRINCIPAL
+const map = L.map('map').setView([40.0, -3.7], 6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
+lugares.forEach(l=>{
+  const color = l.tipo==='capital' ? 'red' : l.tipo==='comunidad' ? 'blue' : l.tipo==='autonoma' ? 'gold' : 'green';
+  const marker = L.circleMarker([l.lat, l.lng], {radius:10, color:color, fillColor:color, fillOpacity:0.9}).addTo(map);
+  marker.bindPopup(`<div class="popup-titulo">${l.emoji} ${l.n}</div><div class="popup-fr">🇫🇷 ${l.fr}</div><div style="font-size:13px; margin-top:4px">🏛️ ${l.com}<br>📍 Provincia de ${l.prov}</div><button class="popup-btn" style="background:#4CAF50" onclick="hablar('${esc(l.n+' está en '+l.com)}','es-ES')">🔊 ES</button><button class="popup-btn" style="background:#2196F3" onclick="hablar('${esc(l.fr+' est en '+l.comFr)}','fr-FR')">🔊 FR</button>`);
+});
+document.getElementById("listaMapa").innerHTML = lugares.map(l=>`<button class="filtro" onclick="irAMapa('${esc(l.n)}')">${l.emoji} ${l.n}</button>`).join("");
+
+// MINI MAPA JUEGO
+const miniMapa = L.map('miniMapaJuego').setView([40.0, -3.7], 6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(miniMapa);
+let marcadoresJuego=[];
+function limpiarMarcadores(){ marcadoresJuego.forEach(m=>miniMapa.removeLayer(m)); marcadoresJuego=[]; }
+
+// JUEGO
+let correctaJuego=null;
+function nuevoJuego(){
+  correctaJuego = lugares[Math.floor(Math.random()*lugares.length)];
+  document.getElementById("juegoFrase").textContent = "¿Dónde está "+correctaJuego.n+" ?";
+  document.getElementById("juegoFraseFr").textContent = "🇫🇷 Où est "+correctaJuego.fr+" ?";
+  hablar("¿Dónde está "+correctaJuego.n+" ?",'es-ES');
+  limpiarMarcadores();
+  let ops=[correctaJuego];
+  while(ops.length<3){ let c=lugares[Math.floor(Math.random()*lugares.length)]; if(!ops.find(o=>o.n===c.n)) ops.push(c); }
+  ops=ops.sort(()=>Math.random()-0.5);
+  document.getElementById("opcionesJuego").innerHTML = ops.map(o=>`<button class="opcion" onclick="comprobarJuego('${esc(o.n)}')">📍 ${o.n} - ${o.com}</button>`).join("");
+  document.getElementById("resultadoJuego").textContent=""; document.getElementById("resultadoJuegoFr").textContent="";
+}
+function repetirJuego(lang){ if(!correctaJuego) return; if(lang==='fr') hablar("Où est "+correctaJuego.fr+" ?",'fr-FR'); else hablar("¿Dónde está "+correctaJuego.n+" ?",'es-ES'); }
+function comprobarJuego(nom){
+  document.getElementById("juegoFrase").textContent = correctaJuego.n+" está en "+correctaJuego.com+", provincia de "+correctaJuego.prov;
+  document.getElementById("juegoFraseFr").textContent = "🇫🇷 "+correctaJuego.fr+" est en "+correctaJuego.comFr+", province de "+correctaJuego.prov;
+  const m = L.circleMarker([correctaJuego.lat, correctaJuego.lng], {radius:12, color:'red', fillColor:'red', fillOpacity:0.9}).addTo(miniMapa);
+  marcadoresJuego.push(m);
+  miniMapa.setView([correctaJuego.lat, correctaJuego.lng], 7);
+  if(nom===correctaJuego.n){ document.getElementById("resultadoJuego").textContent="✅ ¡Muy bien! Es "+nom; document.getElementById("resultadoJuegoFr").textContent="🇫🇷 Très bien ! C'est "+correctaJuego.fr; }
+  else { document.getElementById("resultadoJuego").textContent="❌ No, es "+correctaJuego.n; document.getElementById("resultadoJuegoFr").textContent="🇫🇷 Non, c'est "+correctaJuego.fr; }
+}
+nuevoJuego();
+</script>
+</body>
+</html>
