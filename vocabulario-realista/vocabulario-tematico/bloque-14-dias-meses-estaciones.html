@@ -44,6 +44,12 @@
   .cal-fila.activo{background:#FFD93D; border:2px solid #FF5252; transform:scale(1.03)}
   .intervalo{background:#FFF3CD; border-radius:10px; padding:6px; margin:6px 4px; font-size:12px; font-weight:800; line-height:1.3}
   .intervalo span{display:block; color:#0B6FA4; font-style:italic; font-weight:400; font-size:11px; margin-top:2px}
+  /* JUEGO ¿QUÉ DÍA ES? */
+  .fecha-numero{font-size:48px; font-weight:800; letter-spacing:2px; margin:6px 0}
+  .fecha-numero small{display:block; font-size:13px; letter-spacing:0; color:#666; font-weight:400}
+  .opcion-fecha{background:#fff; border:2px solid #ddd; border-radius:14px; padding:14px; cursor:pointer; width:100%; max-width:340px; text-align:center; margin:8px auto}
+  .opcion-fecha b{font-size:16px; display:block}
+  .opcion-fecha i{color:#0B6FA4; font-size:14px; display:block; margin-top:4px}
 </style>
 </head>
 <body>
@@ -58,6 +64,7 @@
   <button class="tab" onclick="mostrar('juego2',this)">🔢 ¿Qué viene después?<small>Qu'est-ce qui vient après ?</small></button>
   <button class="tab" onclick="mostrar('juego3',this)">🌸 Estaciones<small>Saisons</small></button>
   <button class="tab" onclick="mostrar('juego4',this)">📅 ¿Cuándo es?<small>C'est quand ?</small></button>
+  <button class="tab" onclick="mostrar('juego5',this)">🗓️ ¿Qué día es?<small>C'est quel jour ?</small></button>
 </div>
 
 <div id="vocabulario" class="panel activo">
@@ -129,6 +136,26 @@
     <div id="opciones4" class="opciones-foto"></div>
     <button class="btn-juego" onclick="nuevoJuego4()">🎲 Nuevo / Nouveau</button>
     <p id="resultado4"></p><p id="resultado4fr" class="trad"></p>
+  </div>
+</div>
+
+<!-- JUEGO 5 NUEVO -->
+<div id="juego5" class="panel">
+  <div class="seccion">
+    <h2 style="margin-top:0">🗓️ ¿Qué día es?</h2><p class="trad-titulo">🇫🇷 C'est quel jour ?</p>
+    <p>Mira la fecha con números y toca la frase correcta.<br><span class="trad">Regarde la date en chiffres et touche la bonne phrase.</span></p>
+    <div class="caja-grande">
+      <div style="font-size:50px">📅</div>
+      <div class="fecha-numero" id="fechaNumero">04-11-2026<small>DÍA - MES - AÑO / JOUR - MOIS - ANNÉE</small></div>
+    </div>
+    <p style="font-weight:800; text-align:center">¿Qué día es?<br><span class="trad">C'est quel jour ?</span></p>
+    <div id="opciones5"></div>
+    <div style="text-align:center">
+      <button class="btn-juego" onclick="nuevoJuego5()">🎲 Nuevo / Nouveau</button>
+      <button class="btn-juego" onclick="repetir5('es')">🔊 ES</button>
+      <button class="btn-juego" onclick="repetir5('fr')">🔊 FR</button>
+    </div>
+    <p id="resultado5" style="text-align:center"></p><p id="resultado5fr" class="trad" style="text-align:center"></p>
   </div>
 </div>
 
@@ -226,7 +253,60 @@ const eventos=[
 let correcta4=null;
 function nuevoJuego4(){ correcta4 = eventos[Math.floor(Math.random()*eventos.length)]; document.getElementById("eventoEmoji").textContent = correcta4.e; document.getElementById("eventoTexto").textContent = correcta4.n; document.getElementById("eventoFr").textContent = "🇫🇷 "+correcta4.fr; hablar("¿Cuándo es "+correcta4.n+"?",'es-ES'); let mesCorrecto = meses.find(m=>m.n===correcta4.mes); let ops=[mesCorrecto]; while(ops.length<3){ let c=meses[Math.floor(Math.random()*meses.length)]; if(!ops.includes(c)) ops.push(c); } ops=ops.sort(()=>Math.random()-0.5); document.getElementById("opciones4").innerHTML=ops.map(o=>`<div class="opcion-foto" onclick="comprobar4('${o.n}')"><span class="em">${o.e}</span><span>???</span></div>`).join(""); document.getElementById("resultado4").textContent=""; document.getElementById("resultado4fr").textContent=""; }
 function comprobar4(v){ if(v===correcta4.mes){ document.getElementById("resultado4").textContent="✅ ¡Muy bien! Es en "+correcta4.mes; document.getElementById("resultado4fr").textContent="🇫🇷 Très bien ! C'est en "+correcta4.mesFr; } else { document.getElementById("resultado4").textContent="❌ No, es en "+correcta4.mes; document.getElementById("resultado4fr").textContent="🇫🇷 Non, c'est en "+correcta4.mesFr; } }
-nuevaPregunta1(); nuevoJuego2(); nuevoJuego3(); nuevoJuego4();
+
+// JUEGO 5 - ¿QUÉ DÍA ES?
+const numerosES = ["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve","treinta","treinta y uno"];
+const numerosFR = ["","premier","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf","vingt","vingt et un","vingt-deux","vingt-trois","vingt-quatre","vingt-cinq","vingt-six","vingt-sept","vingt-huit","vingt-neuf","trente","trente et un"];
+const anosES = {2025:"dos mil veinticinco", 2026:"dos mil veintiséis", 2027:"dos mil veintisiete"};
+const anosFR = {2025:"deux mille vingt-cinq", 2026:"deux mille vingt-six", 2027:"deux mille vingt-sept"};
+let correcta5=null;
+function fraseFecha(d,m,a){
+  const mes = meses[m-1];
+  return {
+    es: "Hoy es " + numerosES[d] + " de " + mes.n.toLowerCase() + " del año " + anosES[a],
+    fr: "Aujourd'hui, c'est le " + numerosFR[d] + " " + mes.fr.toLowerCase() + " " + anosFR[a],
+    numero: String(d).padStart(2,'0') + "-" + String(m).padStart(2,'0') + "-" + a
+  };
+}
+function nuevoJuego5(){
+  const d = 1 + Math.floor(Math.random()*28);
+  const m = 1 + Math.floor(Math.random()*12);
+  const a = [2025,2026,2027][Math.floor(Math.random()*3)];
+  correcta5 = fraseFecha(d,m,a);
+  document.getElementById("fechaNumero").innerHTML = correcta5.numero + "<small>DÍA - MES - AÑO / JOUR - MOIS - ANNÉE</small>";
+  // 2 distractores: cambia día o mes o año
+  let ops = [correcta5];
+  while(ops.length<3){
+    let dd = d, mm = m, aa = a;
+    let tipo = Math.floor(Math.random()*3);
+    if(tipo===0) dd = 1 + Math.floor(Math.random()*28);
+    if(tipo===1) mm = 1 + Math.floor(Math.random()*12);
+    if(tipo===2) aa = [2025,2026,2027][Math.floor(Math.random()*3)];
+    let f = fraseFecha(dd,mm,aa);
+    if(!ops.find(o=>o.es===f.es)) ops.push(f);
+  }
+  ops = ops.sort(()=>Math.random()-0.5);
+  document.getElementById("opciones5").innerHTML = ops.map((o,i)=>`<div class="opcion-fecha" onclick="comprobar5(${i})" data-es="${o.es}"><b>${o.es}</b><i>🇫🇷 ${o.fr}</i></div>`).join("");
+  // Guardamos el índice correcto
+  correcta5.indice = ops.findIndex(o=>o.es===correcta5.es);
+  document.getElementById("resultado5").textContent="";
+  document.getElementById("resultado5fr").textContent="";
+  hablar(correcta5.es,'es-ES');
+}
+function repetir5(lang){ if(!correcta5) return; if(lang==='fr') hablar(correcta5.fr,'fr-FR'); else hablar(correcta5.es,'es-ES'); }
+function comprobar5(i){
+  const elegido = document.querySelectorAll('#opciones5 .opcion-fecha')[i];
+  const esElegido = elegido.getAttribute('data-es');
+  if(esElegido===correcta5.es){
+    document.getElementById("resultado5").textContent="✅ ¡Muy bien! " + correcta5.es;
+    document.getElementById("resultado5fr").textContent="🇫🇷 Très bien ! " + correcta5.fr;
+    hablar("Muy bien",'es-ES');
+  } else {
+    document.getElementById("resultado5").textContent="❌ No. La correcta es: " + correcta5.es;
+    document.getElementById("resultado5fr").textContent="🇫🇷 Non. La bonne réponse est : " + correcta5.fr;
+  }
+}
+nuevaPregunta1(); nuevoJuego2(); nuevoJuego3(); nuevoJuego4(); nuevoJuego5();
 </script>
 </body>
 </html>
