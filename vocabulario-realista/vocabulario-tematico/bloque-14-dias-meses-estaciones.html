@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloque 14 - Días, Meses y Estaciones</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:Arial, sans-serif; background:#E8F5FF; margin:0; padding:16px; color:#333}
+  h1{font-size:30px; text-align:center; margin:10px 0 4px}
+  .sub{text-align:center; color:#666; margin-bottom:16px}
+  .volver{display:inline-block; background:#FFD93D; padding:8px 14px; border-radius:20px; text-decoration:none; color:#333; font-weight:700; margin-bottom:12px}
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:14px 0}
+  .tab{border:none; padding:10px 14px; border-radius:20px; font-weight:800; cursor:pointer; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.1); text-align:center; line-height:1.2}
+  .tab small{display:block; font-size:11px; color:#0B6FA4; font-weight:700}
+  .tab.activo{background:#FFD93D}
+  .panel{display:none}
+  .panel.activo{display:block}
+  h2{font-size:22px; margin:22px 0 4px}
+  .trad-titulo{color:#0B6FA4; font-style:italic; font-size:15px; margin:0 0 8px}
+  .trad{color:#0B6FA4; font-style:italic; font-size:14px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px}
+  .card{background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.10); text-align:center; padding:10px 6px}
+  .emoji-wrap{font-size:58px; height:90px; display:flex; align-items:center; justify-content:center}
+  .nombre{font-weight:800; font-size:15px; margin-top:2px}
+  .frances{font-size:13px; color:#0B6FA4; font-style:italic; margin-top:2px}
+  .escucha{margin-top:6px; background:#4CAF50; color:#fff; border:none; padding:6px 10px; border-radius:20px; font-weight:700; cursor:pointer; font-size:13px}
+  .escucha-fr{background:#2196F3}
+  .seccion{background:#fff; border-radius:14px; padding:14px; margin-top:14px; box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .btn-juego{background:#FFD93D; border:none; padding:10px 18px; border-radius:20px; font-weight:800; cursor:pointer; margin:6px 6px 0 0}
+  .opciones-foto{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:12px 0}
+  .opcion-foto{background:#fff; border:2px solid #ddd; border-radius:14px; padding:10px; cursor:pointer; width:140px; text-align:center}
+  .opcion-foto .em{font-size:50px; display:block}
+  .opcion-foto span{font-weight:800; font-size:13px; display:block; margin-top:4px}
+  .caja-grande{background:#FFF3CD; border-radius:14px; padding:16px; text-align:center; margin:12px 0}
+  .emoji-grande{font-size:80px}
+</style>
+</head>
+<body>
+
+<a class="volver" href="../index.html">⬅ Volver</a>
+<h1>📅 Bloque 14 - Días, Meses y Estaciones</h1>
+<p class="sub">31 palabras para hablar del tiempo<br><span class="trad">31 mots pour parler du temps</span></p>
+
+<div class="tabs">
+  <button class="tab activo" onclick="mostrar('vocabulario',this)">📖 Vocabulario<small>Vocabulaire</small></button>
+  <button class="tab" onclick="mostrar('juego1',this)">🎮 ¿Cuál es?<small>C'est lequel ?</small></button>
+  <button class="tab" onclick="mostrar('juego2',this)">🔢 ¿Qué viene después?<small>Qu'est-ce qui vient après ?</small></button>
+  <button class="tab" onclick="mostrar('juego3',this)">🌸 Estaciones<small>Saisons</small></button>
+  <button class="tab" onclick="mostrar('juego4',this)">📅 ¿Cuándo es?<small>C'est quand ?</small></button>
+</div>
+
+<div id="vocabulario" class="panel activo">
+  <h2>📅 Días de la semana</h2><p class="trad-titulo">🇫🇷 Jours de la semaine</p>
+  <div class="grid" id="dias"></div>
+  <h2>🗓️ Meses del año</h2><p class="trad-titulo">🇫🇷 Mois de l'année</p>
+  <div class="grid" id="meses"></div>
+  <h2>🌸 Estaciones</h2><p class="trad-titulo">🇫🇷 Saisons</p>
+  <div class="grid" id="estaciones"></div>
+  <h2>📆 Palabras del calendario</h2><p class="trad-titulo">🇫🇷 Mots du calendrier</p>
+  <div class="grid" id="calendario"></div>
+</div>
+
+<!-- JUEGO 1 -->
+<div id="juego1" class="panel">
+  <div class="seccion">
+    <h2 style="margin-top:0">🎮 ¿Cuál es?</h2><p class="trad-titulo">🇫🇷 C'est lequel ?</p>
+    <p>Escucha y toca el emoji correcto.<br><span class="trad">Écoute et touche le bon emoji.</span></p>
+    <p id="pregunta1" style="font-size:22px; font-weight:800">Pulsa jugar</p>
+    <p id="pregunta1fr" class="trad" style="font-size:18px"></p>
+    <div id="opciones1" class="opciones-foto"></div>
+    <button class="btn-juego" onclick="nuevaPregunta1()">🎲 Jugar / Jouer</button>
+    <button class="btn-juego" onclick="repetir1('es')">🔊 ES</button>
+    <button class="btn-juego" onclick="repetir1('fr')">🔊 FR</button>
+    <p id="resultado1"></p><p id="resultado1fr" class="trad"></p>
+  </div>
+</div>
+
+<!-- JUEGO 2 -->
+<div id="juego2" class="panel">
+  <div class="seccion">
+    <h2 style="margin-top:0">🔢 ¿Qué viene después?</h2><p class="trad-titulo">🇫🇷 Qu'est-ce qui vient après ?</p>
+    <p>Si hoy es este día / mes, ¿cuál viene después?<br><span class="trad">Si aujourd'hui c'est ce jour / mois, lequel vient après ?</span></p>
+    <div class="caja-grande">
+      <div class="emoji-grande" id="antesEmoji">📅</div>
+      <div id="antesTexto" style="font-weight:800; font-size:22px">Lunes</div>
+      <div id="antesFr" class="trad">Lundi</div>
+      <p style="margin:8px 0 0">¿Qué viene después ?<br><span class="trad">Qu'est-ce qui vient après ?</span></p>
+    </div>
+    <div id="opciones2" class="opciones-foto"></div>
+    <button class="btn-juego" onclick="nuevoJuego2()">🎲 Nuevo / Nouveau</button>
+    <p id="resultado2"></p><p id="resultado2fr" class="trad"></p>
+  </div>
+</div>
+
+<!-- JUEGO 3 -->
+<div id="juego3" class="panel">
+  <div class="seccion">
+    <h2 style="margin-top:0">🌸 Estaciones</h2><p class="trad-titulo">🇫🇷 Saisons</p>
+    <p>Mira el mes y toca su estación.<br><span class="trad">Regarde le mois et touche sa saison.</span></p>
+    <div class="caja-grande">
+      <div class="emoji-grande" id="mesEmoji">❄️</div>
+      <div id="mesTexto" style="font-weight:800; font-size:22px">Enero</div>
+      <div id="mesFr" class="trad">Janvier</div>
+    </div>
+    <p style="font-weight:800; text-align:center">¿Qué estación es ?<br><span class="trad">C'est quelle saison ?</span></p>
+    <div id="opciones3" class="opciones-foto"></div>
+    <button class="btn-juego" onclick="nuevoJuego3()">🎲 Nuevo / Nouveau</button>
+    <p id="resultado3"></p><p id="resultado3fr" class="trad"></p>
+  </div>
+</div>
+
+<!-- JUEGO 4 -->
+<div id="juego4" class="panel">
+  <div class="seccion">
+    <h2 style="margin-top:0">📅 ¿Cuándo es?</h2><p class="trad-titulo">🇫🇷 C'est quand ?</p>
+    <p>¿En qué mes es esto?<br><span class="trad">C'est en quel mois ?</span></p>
+    <div class="caja-grande">
+      <div class="emoji-grande" id="eventoEmoji">🎄</div>
+      <div id="eventoTexto" style="font-weight:800; font-size:22px">Navidad</div>
+      <div id="eventoFr" class="trad">Noël</div>
+    </div>
+    <div id="opciones4" class="opciones-foto"></div>
+    <button class="btn-juego" onclick="nuevoJuego4()">🎲 Nuevo / Nouveau</button>
+    <p id="resultado4"></p><p id="resultado4fr" class="trad"></p>
+  </div>
+</div>
+
+<script>
+const dias=[
+  {e:"📅", n:"Lunes", fr:"Lundi"},
+  {e:"📅", n:"Martes", fr:"Mardi"},
+  {e:"📅", n:"Miércoles", fr:"Mercredi"},
+  {e:"📅", n:"Jueves", fr:"Jeudi"},
+  {e:"📅", n:"Viernes", fr:"Vendredi"},
+  {e:"🎉", n:"Sábado", fr:"Samedi"},
+  {e:"☀️", n:"Domingo", fr:"Dimanche"},
+];
+const meses=[
+  {e:"❄️", n:"Enero", fr:"Janvier", estacion:"Invierno"},
+  {e:"💘", n:"Febrero", fr:"Février", estacion:"Invierno"},
+  {e:"🌸", n:"Marzo", fr:"Mars", estacion:"Primavera"},
+  {e:"🌷", n:"Abril", fr:"Avril", estacion:"Primavera"},
+  {e:"🌼", n:"Mayo", fr:"Mai", estacion:"Primavera"},
+  {e:"☀️", n:"Junio", fr:"Juin", estacion:"Verano"},
+  {e:"🏖️", n:"Julio", fr:"Juillet", estacion:"Verano"},
+  {e:"🍦", n:"Agosto", fr:"Août", estacion:"Verano"},
+  {e:"🍂", n:"Septiembre", fr:"Septembre", estacion:"Otoño"},
+  {e:"🎃", n:"Octubre", fr:"Octobre", estacion:"Otoño"},
+  {e:"🍁", n:"Noviembre", fr:"Novembre", estacion:"Otoño"},
+  {e:"🎄", n:"Diciembre", fr:"Décembre", estacion:"Invierno"},
+];
+const estaciones=[
+  {e:"🌸", n:"Primavera", fr:"Printemps"},
+  {e:"☀️", n:"Verano", fr:"Été"},
+  {e:"🍂", n:"Otoño", fr:"Automne"},
+  {e:"❄️", n:"Invierno", fr:"Hiver"},
+];
+const calendario=[
+  {e:"📅", n:"Hoy", fr:"Aujourd'hui"},
+  {e:"⏪", n:"Ayer", fr:"Hier"},
+  {e:"⏩", n:"Mañana", fr:"Demain"},
+  {e:"📆", n:"Semana", fr:"Semaine"},
+  {e:"🎉", n:"Fin de semana", fr:"Week-end"},
+  {e:"🗓️", n:"Mes", fr:"Mois"},
+  {e:"🎂", n:"Año", fr:"Année"},
+  {e:"📒", n:"Calendario", fr:"Calendrier"},
+  {e:"🎁", n:"Cumpleaños", fr:"Anniversaire"},
+  {e:"🏖️", n:"Vacaciones", fr:"Vacances"},
+  {e:"🎄", n:"Navidad", fr:"Noël"},
+];
+function hablar(t, lang){ if(!t) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=lang||"es-ES"; u.rate=0.85; speechSynthesis.speak(u); }
+function mostrar(id, btn){ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('activo')); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('activo')); document.getElementById(id).classList.add('activo'); btn.classList.add('activo'); }
+function tarjeta(item){ return `<div class="card"><div class="emoji-wrap">${item.e}</div><div class="nombre">${item.n}</div><div class="frances">🇫🇷 ${item.fr}</div><button class="escucha" onclick="hablar('${item.n}','es-ES')">🔊 ES</button> <button class="escucha escucha-fr" onclick="hablar('${item.fr}','fr-FR')">🔊 FR</button></div>`; }
+document.getElementById("dias").innerHTML = dias.map(tarjeta).join("");
+document.getElementById("meses").innerHTML = meses.map(tarjeta).join("");
+document.getElementById("estaciones").innerHTML = estaciones.map(tarjeta).join("");
+document.getElementById("calendario").innerHTML = calendario.map(tarjeta).join("");
+let todas = [...dias, ...meses, ...estaciones, ...calendario];
+
+// JUEGO 1
+let correcta1=null;
+function nuevaPregunta1(){ correcta1 = todas[Math.floor(Math.random()*todas.length)]; document.getElementById("pregunta1").textContent="¿Dónde está: "+correcta1.n+" ?"; document.getElementById("pregunta1fr").textContent="🇫🇷 Où est : "+correcta1.fr+" ?"; hablar(correcta1.n,'es-ES'); let ops=[correcta1]; while(ops.length<3){ let c=todas[Math.floor(Math.random()*todas.length)]; if(!ops.includes(c)) ops.push(c); } ops=ops.sort(()=>Math.random()-0.5); document.getElementById("opciones1").innerHTML=ops.map(o=>`<div class="opcion-foto" onclick="comprobar1('${o.n}')"><span class="em">${o.e}</span><span>???</span></div>`).join(""); document.getElementById("resultado1").textContent=""; document.getElementById("resultado1fr").textContent=""; }
+function repetir1(lang){ if(!correcta1) return; if(lang==='fr') hablar(correcta1.fr,'fr-FR'); else hablar(correcta1.n,'es-ES'); }
+function comprobar1(v){ if(v===correcta1.n){ document.getElementById("resultado1").textContent="✅ ¡Muy bien! Era "+correcta1.n; document.getElementById("resultado1fr").textContent="🇫🇷 Très bien ! C'était "+correcta1.fr; } else { document.getElementById("resultado1").textContent="❌ Esa no es. Busca: "+correcta1.n; document.getElementById("resultado1fr").textContent="🇫🇷 Ce n'est pas ça. Cherche : "+correcta1.fr; } }
+
+// JUEGO 2 - QUÉ VIENE DESPUÉS
+let secuencia2=null, correcta2=null;
+function nuevoJuego2(){
+  // 50% días, 50% meses
+  let lista = Math.random()<0.5 ? dias : meses;
+  let idx = Math.floor(Math.random()*(lista.length-1));
+  secuencia2 = lista; correcta2 = lista[idx+1];
+  let actual = lista[idx];
+  document.getElementById("antesEmoji").textContent = actual.e;
+  document.getElementById("antesTexto").textContent = actual.n;
+  document.getElementById("antesFr").textContent = "🇫🇷 "+actual.fr;
+  hablar("Si hoy es "+actual.n+", ¿qué viene después?",'es-ES');
+  let ops=[correcta2];
+  while(ops.length<3){ let c=lista[Math.floor(Math.random()*lista.length)]; if(!ops.includes(c)) ops.push(c); }
+  ops=ops.sort(()=>Math.random()-0.5);
+  document.getElementById("opciones2").innerHTML=ops.map(o=>`<div class="opcion-foto" onclick="comprobar2('${o.n}')"><span class="em">${o.e}</span><span>???</span></div>`).join("");
+  document.getElementById("resultado2").textContent=""; document.getElementById("resultado2fr").textContent="";
+}
+function comprobar2(v){ if(v===correcta2.n){ document.getElementById("resultado2").textContent="✅ ¡Correcto! Después viene "+correcta2.n; document.getElementById("resultado2fr").textContent="🇫🇷 Correct ! Après vient "+correcta2.fr; } else { document.getElementById("resultado2").textContent="❌ No, después viene "+correcta2.n; document.getElementById("resultado2fr").textContent="🇫🇷 Non, après vient "+correcta2.fr; } }
+
+// JUEGO 3 - ESTACIONES
+let correcta3=null;
+function nuevoJuego3(){
+  let mes = meses[Math.floor(Math.random()*meses.length)];
+  correcta3 = estaciones.find(e=>e.n===mes.estacion);
+  document.getElementById("mesEmoji").textContent = mes.e;
+  document.getElementById("mesTexto").textContent = mes.n;
+  document.getElementById("mesFr").textContent = "🇫🇷 "+mes.fr;
+  hablar(mes.n + " ¿Qué estación es?",'es-ES');
+  let ops=[...estaciones].sort(()=>Math.random()-0.5);
+  document.getElementById("opciones3").innerHTML=ops.map(o=>`<div class="opcion-foto" onclick="comprobar3('${o.n}')"><span class="em">${o.e}</span><span>???</span></div>`).join("");
+  document.getElementById("resultado3").textContent=""; document.getElementById("resultado3fr").textContent="";
+}
+function comprobar3(v){ if(v===correcta3.n){ document.getElementById("resultado3").textContent="✅ ¡Muy bien! Es "+correcta3.n; document.getElementById("resultado3fr").textContent="🇫🇷 Très bien ! C'est "+correcta3.fr; } else { document.getElementById("resultado3").textContent="❌ No, es "+correcta3.n; document.getElementById("resultado3fr").textContent="🇫🇷 Non, c'est "+correcta3.fr; } }
+
+// JUEGO 4 - CUÁNDO ES
+const eventos=[
+  {e:"🎄", n:"Navidad", fr:"Noël", mes:"Diciembre", mesFr:"Décembre"},
+  {e:"🎃", n:"Halloween", fr:"Halloween", mes:"Octubre", mesFr:"Octobre"},
+  {e:"💘", n:"San Valentín", fr:"Saint-Valentin", mes:"Febrero", mesFr:"Février"},
+  {e:"🎂", n:"Mi cumpleaños", fr:"Mon anniversaire", mes:"Mayo", mesFr:"Mai"},
+  {e:"🏖️", n:"Vacaciones de verano", fr:"Vacances d'été", mes:"Julio", mesFr:"Juillet"},
+  {e:"🎒", n:"Vuelta al cole", fr:"Rentrée", mes:"Septiembre", mesFr:"Septembre"},
+  {e:"🌸", n:"Primavera", fr:"Printemps", mes:"Marzo", mesFr:"Mars"},
+  {e:"❄️", n:"Nieve", fr:"Neige", mes:"Enero", mesFr:"Janvier"},
+  {e:"🍦", n:"Helados", fr:"Glaces", mes:"Agosto", mesFr:"Août"},
+  {e:"🎁", n:"Reyes Magos", fr:"Rois Mages", mes:"Enero", mesFr:"Janvier"},
+];
+let correcta4=null;
+function nuevoJuego4(){
+  correcta4 = eventos[Math.floor(Math.random()*eventos.length)];
+  document.getElementById("eventoEmoji").textContent = correcta4.e;
+  document.getElementById("eventoTexto").textContent = correcta4.n;
+  document.getElementById("eventoFr").textContent = "🇫🇷 "+correcta4.fr;
+  hablar("¿Cuándo es "+correcta4.n+"?",'es-ES');
+  let mesCorrecto = meses.find(m=>m.n===correcta4.mes);
+  let ops=[mesCorrecto];
+  while(ops.length<3){ let c=meses[Math.floor(Math.random()*meses.length)]; if(!ops.includes(c)) ops.push(c); }
+  ops=ops.sort(()=>Math.random()-0.5);
+  document.getElementById("opciones4").innerHTML=ops.map(o=>`<div class="opcion-foto" onclick="comprobar4('${o.n}')"><span class="em">${o.e}</span><span>???</span></div>`).join("");
+  document.getElementById("resultado4").textContent=""; document.getElementById("resultado4fr").textContent="";
+}
+function comprobar4(v){ if(v===correcta4.mes){ document.getElementById("resultado4").textContent="✅ ¡Muy bien! Es en "+correcta4.mes; document.getElementById("resultado4fr").textContent="🇫🇷 Très bien ! C'est en "+correcta4.mesFr; } else { document.getElementById("resultado4").textContent="❌ No, es en "+correcta4.mes; document.getElementById("resultado4fr").textContent="🇫🇷 Non, c'est en "+correcta4.mesFr; } }
+nuevaPregunta1(); nuevoJuego2(); nuevoJuego3(); nuevoJuego4();
+</script>
+</body>
+</html>
