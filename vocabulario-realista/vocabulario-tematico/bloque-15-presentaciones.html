@@ -31,8 +31,8 @@
   .btn-juego{background:#FFD93D; border:none; padding:10px 18px; border-radius:20px; font-weight:800; cursor:pointer; margin:6px 6px 0 0}
   .personajes{display:flex; justify-content:center; gap:16px; margin:10px 0; flex-wrap:wrap}
   .pers{text-align:center; width:120px}
-  .pers .avatar{width:100px; height:100px; border-radius:50%; background:#FFEFD0; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.15); margin:0 auto; overflow:hidden; border:3px solid #FFD93D}
-  .pers .avatar img{width:100%; height:100%; object-fit:cover}
+  .pers .avatar{width:100px; height:110px; border-radius:14px; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.15); margin:0 auto; overflow:hidden; border:3px solid #FFD93D}
+  .pers .avatar img{width:100%; height:100%; object-fit:cover; object-position:top}
   .pers b{display:block; margin-top:4px}
   .pers i{color:#0B6FA4; font-size:12px}
   .conversacion{margin:18px 0 30px; border-top:3px dashed #FFD93D; padding-top:10px}
@@ -41,8 +41,8 @@
   .pareja{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:8px 0; align-items:start}
   .turno{display:flex; align-items:flex-end; gap:6px; min-width:0}
   .turno.derecha{flex-direction:row-reverse; text-align:left}
-  .mini-avatar{width:42px; height:42px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.12); flex-shrink:0; overflow:hidden; border:2px solid #FFD93D}
-  .mini-avatar img{width:100%; height:100%; object-fit:cover}
+  .mini-avatar{width:52px; height:58px; border-radius:10px; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.12); flex-shrink:0; overflow:hidden; border:2px solid #FFD93D}
+  .mini-avatar img{width:100%; height:100%; object-fit:cover; object-position:top}
   .bocadillo{flex:1; min-width:0; padding:10px 10px 8px; border-radius:16px; position:relative; box-shadow:0 3px 8px rgba(0,0,0,.12); font-size:14px; line-height:1.35; border:2px solid #333}
   .turno .bocadillo{background:#DCF8C6}
   .turno.derecha .bocadillo{background:#FFF3CD}
@@ -56,7 +56,7 @@
   .bocadillo .escucha, .bocadillo .escucha-fr{font-size:11px; padding:5px 8px; margin-top:0}
   .opcion{padding:12px 16px; border-radius:12px; border:1px solid #ddd; background:#fff; cursor:pointer; font-weight:700; font-size:15px; margin:6px; width:100%; text-align:left}
   .caja-grande{background:#FFF3CD; border-radius:14px; padding:16px; text-align:center; margin:12px 0}
-  .emoji-grande{width:90px; height:90px; border-radius:50%; object-fit:cover; background:#FFEFD0; border:3px solid #FFD93D}
+  .emoji-grande{width:100px; height:110px; border-radius:14px; object-fit:cover; object-position:top; background:#FFEFD0; border:3px solid #FFD93D}
 </style>
 </head>
 <body>
@@ -75,24 +75,24 @@
   <div class="conversacion">
     <div class="titulo-conv">💬 Conversación 1: Leo y Emma<span>🇫🇷 Conversation 1 : Léo et Emma</span></div>
     <div class="personajes">
-      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/personas/svg?seed=LeoMoreno&backgroundColor=ffd5dc" alt="Leo"></div><b>Leo García</b><i>Léo Garcia</i></div>
-      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/personas/svg?seed=EmmaRubia&backgroundColor=b6e3f4" alt="Emma"></div><b>Emma Dupont</b><i>Emma Dupont</i></div>
+      <div class="pers"><div class="avatar"><img src="leo.jpg" alt="Leo"></div><b>Leo García</b><i>Léo Garcia</i></div>
+      <div class="pers"><div class="avatar"><img src="emma.jpg" alt="Emma"></div><b>Emma Dupont</b><i>Emma Dupont</i></div>
     </div>
     <div id="conv1"></div>
   </div>
   <div class="conversacion">
     <div class="titulo-conv">💬 Conversación 2: Sofía y Hugo<span>🇫🇷 Conversation 2 : Sophie et Hugo</span></div>
     <div class="personajes">
-      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/personas/svg?seed=SofiaNegraRizada&backgroundColor=c0aede" alt="Sofía"></div><b>Sofía López</b><i>Sophie Lopez</i></div>
-      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/personas/svg?seed=HugoAsiatico&backgroundColor=d1f4d9" alt="Hugo"></div><b>Hugo Martín</b><i>Hugo Martin</i></div>
+      <div class="pers"><div class="avatar"><img src="sofia.jpg" alt="Sofía"></div><b>Sofía López</b><i>Sophie Lopez</i></div>
+      <div class="pers"><div class="avatar"><img src="hugo.jpg" alt="Hugo"></div><b>Hugo Martín</b><i>Hugo Martin</i></div>
     </div>
     <div id="conv2"></div>
   </div>
   <div class="conversacion">
     <div class="titulo-conv">💬 Conversación 3: Mía y Noah<span>🇫🇷 Conversation 3 : Mia et Noah</span></div>
     <div class="personajes">
-      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/personas/svg?seed=MiaMorenaTrenzas&backgroundColor=ffdfbf" alt="Mía"></div><b>Mía Fernández</b><i>Mia Fernandez</i></div>
-      <div class="pers"><div class="avatar"><img src="https://api.dicebear.com/9.x/personas/svg?seed=NoahArabe&backgroundColor=ffd5dc" alt="Noah"></div><b>Noah Petit</b><i>Noah Petit</i></div>
+      <div class="pers"><div class="avatar"><img src="mia.jpg" alt="Mía"></div><b>Mía Fernández</b><i>Mia Fernandez</i></div>
+      <div class="pers"><div class="avatar"><img src="noah.jpg" alt="Noah"></div><b>Noah Petit</b><i>Noah Petit</i></div>
     </div>
     <div id="conv3"></div>
   </div>
@@ -108,7 +108,7 @@
     <h2 style="margin-top:0">🎮 ¿Quién lo dice?</h2><p class="trad-titulo">🇫🇷 Qui le dit ?</p>
     <p>Escucha la frase y toca quién la dice.<br><span class="trad">Écoute la phrase et touche qui la dit.</span></p>
     <div class="caja-grande">
-      <img id="juegoEmoji" class="emoji-grande" src="https://api.dicebear.com/9.x/personas/svg?seed=LeoMoreno&backgroundColor=ffd5dc" alt="?">
+      <img id="juegoEmoji" class="emoji-grande" src="leo.jpg" alt="?">
       <div id="juegoFrase" style="font-weight:800; font-size:18px; margin-top:8px">Pulsa jugar</div>
       <div id="juegoFraseFr" class="trad"></div>
     </div>
@@ -124,12 +124,12 @@
 
 <script>
 const AV = {
-  Leo: "https://api.dicebear.com/9.x/personas/svg?seed=LeoMoreno&backgroundColor=ffd5dc",
-  Emma: "https://api.dicebear.com/9.x/personas/svg?seed=EmmaRubia&backgroundColor=b6e3f4",
-  "Sofía": "https://api.dicebear.com/9.x/personas/svg?seed=SofiaNegraRizada&backgroundColor=c0aede",
-  Hugo: "https://api.dicebear.com/9.x/personas/svg?seed=HugoAsiatico&backgroundColor=d1f4d9",
-  "Mía": "https://api.dicebear.com/9.x/personas/svg?seed=MiaMorenaTrenzas&backgroundColor=ffdfbf",
-  Noah: "https://api.dicebear.com/9.x/personas/svg?seed=NoahArabe&backgroundColor=ffd5dc",
+  Leo: "leo.jpg",
+  Emma: "emma.jpg",
+  "Sofía": "sofia.jpg",
+  Hugo: "hugo.jpg",
+  "Mía": "mia.jpg",
+  Noah: "noah.jpg",
 };
 function hablar(t, lang){ if(!t) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=lang||"es-ES"; u.rate=0.85; speechSynthesis.speak(u); }
 function mostrar(id, btn){ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('activo')); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('activo')); document.getElementById(id).classList.add('activo'); btn.classList.add('activo'); }
@@ -250,7 +250,7 @@ function nuevoJuego(){
   let ops=[personajes.find(p=>p.nombre===correctaJuego.nombre)];
   while(ops.length<3){ let c=personajes[Math.floor(Math.random()*personajes.length)]; if(!ops.find(o=>o.nombre===c.nombre)) ops.push(c); }
   ops=ops.sort(()=>Math.random()-0.5);
-  document.getElementById("opcionesJuego").innerHTML = ops.map(o=>`<button class="opcion" style="width:auto; text-align:center" onclick="comprobarJuego('${o.nombre}')"><img src="${AV[o.nombre]}" style="width:50px; height:50px; border-radius:50%; display:block; margin:0 auto"><br>${o.nombre}</button>`).join("");
+  document.getElementById("opcionesJuego").innerHTML = ops.map(o=>`<button class="opcion" style="width:auto; text-align:center" onclick="comprobarJuego('${o.nombre}')"><img src="${AV[o.nombre]}" style="width:50px; height:60px; border-radius:10px; display:block; margin:0 auto; object-fit:cover; object-position:top"><br>${o.nombre}</button>`).join("");
   document.getElementById("resultadoJuego").textContent=""; document.getElementById("resultadoJuegoFr").textContent="";
 }
 function repetirJuego(lang){ if(!correctaJuego) return; if(lang==='fr') hablar(correctaJuego.fr,'fr-FR'); else hablar(correctaJuego.es,'es-ES'); }
