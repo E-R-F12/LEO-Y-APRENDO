@@ -19,7 +19,7 @@
   h2{font-size:22px; margin:22px 0 4px}
   .trad-titulo{color:#0B6FA4; font-style:italic; font-size:15px; margin:0 0 8px}
   .trad{color:#0B6FA4; font-style:italic; font-size:14px}
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px}
   .card{background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.10); text-align:center; padding:10px 6px}
   .emoji-wrap{font-size:58px; height:90px; display:flex; align-items:center; justify-content:center}
   .nombre{font-weight:800; font-size:15px; margin-top:2px}
@@ -34,13 +34,15 @@
   .opcion-foto span{font-weight:800; font-size:13px; display:block; margin-top:4px}
   .caja-grande{background:#FFF3CD; border-radius:14px; padding:16px; text-align:center; margin:12px 0}
   .emoji-grande{font-size:80px}
-  /* CALENDARIO REAL DE LA SEMANA */
-  .cal-semana{display:flex; justify-content:center; gap:2px; margin:6px 0 8px; background:#F0F7FF; border-radius:10px; padding:6px 2px}
-  .cal-dia{width:22px; height:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#555; border-radius:50%; line-height:1}
-  .cal-dia.activo{background:#FFD93D; color:#000; border:2px solid #FF5252; width:26px; height:30px; font-size:12px; transform:scale(1.15)}
-  .cal-dia small{font-size:8px; font-weight:400; color:#888}
-  .cal-dia.activo small{color:#333; font-weight:800}
-  .cal-titulo{font-size:10px; color:#888; font-weight:700; margin-bottom:2px}
+  .cal-titulo{font-size:10px; color:#888; font-weight:700; margin-bottom:4px}
+  /* CALENDARIO CON PALABRA COMPLETA */
+  .cal-lista{background:#F0F7FF; border-radius:10px; padding:6px; margin:6px 4px 8px; text-align:left}
+  .cal-lista.meses{background:#FFF8E7}
+  .cal-fila{display:flex; justify-content:space-between; align-items:center; padding:3px 6px; border-radius:20px; font-size:12px}
+  .cal-fila .es{font-weight:800; color:#333}
+  .cal-fila .fr{font-style:italic; color:#0B6FA4; font-size:11px}
+  .cal-fila.activo{background:#FFD93D; border:2px solid #FF5252; transform:scale(1.03)}
+  .cal-fila.activo .es{color:#000}
 </style>
 </head>
 <body>
@@ -175,23 +177,24 @@ const calendario=[
 function hablar(t, lang){ if(!t) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang=lang||"es-ES"; u.rate=0.85; speechSynthesis.speak(u); }
 function mostrar(id, btn){ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('activo')); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('activo')); document.getElementById(id).classList.add('activo'); btn.classList.add('activo'); }
 
-// CALENDARIO DE LA SEMANA CON EL DÍA RODEADO
+// CALENDARIO CON PALABRA COMPLETA EN ESPAÑOL Y FRANCÉS
 function calendarioSemana(indiceActivo){
-  const letras = ["L","M","X","J","V","S","D"];
-  let html = `<div class="cal-titulo">🗓️ SEMANA</div><div class="cal-semana">`;
-  letras.forEach((letra,i)=>{
-    const clase = i===indiceActivo ? "cal-dia activo" : "cal-dia";
-    html += `<div class="${clase}">${letra}<small>${i+1}</small></div>`;
-  });
+  let html = `<div class="cal-titulo">🗓️ SEMANA / SEMAINE</div><div class="cal-lista">`;
+  dias.forEach((d,i)=>{ const clase = i===indiceActivo ? "cal-fila activo" : "cal-fila"; html += `<div class="${clase}"><span class="es">${d.n}</span><span class="fr">${d.fr}</span></div>`; });
   html += `</div>`;
   return html;
 }
-function tarjetaDia(item, indice){
-  return `<div class="card">${calendarioSemana(indice)}<div class="nombre">${item.n}</div><div class="frances">🇫🇷 ${item.fr}</div><button class="escucha" onclick="hablar('${item.n}','es-ES')">🔊 ES</button> <button class="escucha escucha-fr" onclick="hablar('${item.fr}','fr-FR')">🔊 FR</button></div>`;
+function calendarioAno(indiceActivo){
+  let html = `<div class="cal-titulo">🗓️ AÑO / ANNÉE</div><div class="cal-lista meses">`;
+  meses.forEach((m,i)=>{ const clase = i===indiceActivo ? "cal-fila activo" : "cal-fila"; html += `<div class="${clase}"><span class="es">${m.n}</span><span class="fr">${m.fr}</span></div>`; });
+  html += `</div>`;
+  return html;
 }
+function tarjetaDia(item, indice){ return `<div class="card">${calendarioSemana(indice)}<div class="nombre">${item.n}</div><div class="frances">🇫🇷 ${item.fr}</div><button class="escucha" onclick="hablar('${item.n}','es-ES')">🔊 ES</button> <button class="escucha escucha-fr" onclick="hablar('${item.fr}','fr-FR')">🔊 FR</button></div>`; }
+function tarjetaMes(item, indice){ return `<div class="card">${calendarioAno(indice)}<div style="font-size:34px">${item.e}</div><div class="nombre">${item.n}</div><div class="frances">🇫🇷 ${item.fr}</div><button class="escucha" onclick="hablar('${item.n}','es-ES')">🔊 ES</button> <button class="escucha escucha-fr" onclick="hablar('${item.fr}','fr-FR')">🔊 FR</button></div>`; }
 function tarjeta(item){ return `<div class="card"><div class="emoji-wrap">${item.e}</div><div class="nombre">${item.n}</div><div class="frances">🇫🇷 ${item.fr}</div><button class="escucha" onclick="hablar('${item.n}','es-ES')">🔊 ES</button> <button class="escucha escucha-fr" onclick="hablar('${item.fr}','fr-FR')">🔊 FR</button></div>`; }
 document.getElementById("dias").innerHTML = dias.map((d,i)=>tarjetaDia(d,i)).join("");
-document.getElementById("meses").innerHTML = meses.map(tarjeta).join("");
+document.getElementById("meses").innerHTML = meses.map((m,i)=>tarjetaMes(m,i)).join("");
 document.getElementById("estaciones").innerHTML = estaciones.map(tarjeta).join("");
 document.getElementById("calendario").innerHTML = calendario.map(tarjeta).join("");
 let todas = [...dias, ...meses, ...estaciones, ...calendario];
