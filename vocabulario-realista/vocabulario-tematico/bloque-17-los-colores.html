@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloque 17 - Los Colores | LEO Y APRENDO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#FFF7ED}
+header{background:#EA580C;color:#fff;padding:22px 16px;text-align:center}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+header h1{font-size:30px;margin:8px 0 4px}
+header p{font-size:16px;opacity:.95}
+.top{max-width:1000px;margin:14px auto;padding:0 14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.top button{border:0;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.top button.active{background:#EA580C;color:#fff}
+.grid{max-width:1000px;margin:0 auto;padding:10px 14px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.1);text-align:center;padding-bottom:12px}
+.card .color{height:130px}
+.card img{width:100%;height:130px;object-fit:cover;display:block}
+.card h3{font-size:21px;margin:10px 0 2px}
+.card .fr{color:#0B6FA4;font-style:italic;font-size:15px}
+.card .ej{font-size:13px;color:#555;margin:6px 10px}
+.btn{margin-top:8px;border:0;background:#EA580C;color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer}
+.btn.fr-btn{background:#0B6FA4}
+h2.sec{max-width:1000px;margin:20px auto 4px;padding:0 14px;font-size:22px;color:#9A3412}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<a href="../index.html">← Volver a todos los bloques</a>
+<h1>🎨 Bloque 17 - Los Colores</h1>
+<p>🇫🇷 Bloc 17 - Les Couleurs • ES + FR • Pulsa 🔊 para escuchar</p>
+</header>
+
+<div class="top">
+<button class="active" onclick="filtrar('todo',this)">Todo</button>
+<button onclick="filtrar('basico',this)">Básicos</button>
+<button onclick="filtrar('claro',this)">Claros / Oscuros</button>
+<button onclick="filtrar('brillo',this)">Brillantes</button>
+</div>
+
+<h2 class="sec">🌈 Colores básicos</h2>
+<div class="grid">
+
+<div class="card basico"><div class="color" style="background:#EF4444"></div><h3>Rojo</h3><div class="fr">🇫🇷 Rouge</div><div class="ej">La manzana es roja.<br><i>La pomme est rouge.</i></div><button class="btn" onclick="hablar('Rojo')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Rouge')">🔊 FR</button></div>
+
+<div class="card basico"><div class="color" style="background:#3B82F6"></div><h3>Azul</h3><div class="fr">🇫🇷 Bleu</div><div class="ej">El cielo es azul.<br><i>Le ciel est bleu.</i></div><button class="btn" onclick="hablar('Azul')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Bleu')">🔊 FR</button></div>
+
+<div class="card basico"><div class="color" style="background:#FACC15"></div><h3>Amarillo</h3><div class="fr">🇫🇷 Jaune</div><div class="ej">El sol es amarillo.<br><i>Le soleil est jaune.</i></div><button class="btn" onclick="hablar('Amarillo')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Jaune')">🔊 FR</button></div>
+
+<div class="card basico"><div class="color" style="background:#22C55E"></div><h3>Verde</h3><div class="fr">🇫🇷 Vert</div><div class="ej">El árbol es verde.<br><i>L'arbre est vert.</i></div><button class="btn" onclick="hablar('Verde')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Vert')">🔊 FR</button></div>
+
+<div class="card basico"><div class="color" style="background:#FB923C"></div><h3>Naranja</h3><div class="fr">🇫🇷 Orange</div><div class="ej">La naranja es naranja.<br><i>L'orange est orange.</i></div><button class="btn" onclick="hablar('Naranja')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Orange')">🔊 FR</button></div>
+
+<div class="card basico"><div class="color" style="background:#F472B6"></div><h3>Rosa</h3><div class="fr">🇫🇷 Rose</div><div class="ej">La flor es rosa.<br><i>La fleur est rose.</i></div><button class="btn" onclick="hablar('Rosa')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Rose')">🔊 FR</button></div>
+
+<div class="card basico"><div class="color" style="background:#A855F7"></div><h3>Morado / Violeta</h3><div class="fr">🇫🇷 Violet</div><div class="ej">La uva es morada.<br><i>Le raisin est violet.</i></div><button class="btn" onclick="hablar('Morado')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Violet')">🔊 FR</button></div>
+
+<div class="card basico"><div class="color" style="background:#92400E"></div><h3>Marrón</h3><div class="fr">🇫🇷 Marron</div><div class="ej">El chocolate es marrón.<br><i>Le chocolat est marron.</i></div><button class="btn" onclick="hablar('Marrón')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Marron')">🔊 FR</button></div>
+
+<div class="card basico"><div class="color" style="background:#111827"></div><h3>Negro</h3><div class="fr">🇫🇷 Noir</div><div class="ej">El gato es negro.<br><i>Le chat est noir.</i></div><button class="btn" onclick="hablar('Negro')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Noir')">🔊 FR</button></div>
+
+<div class="card basico"><div class="color" style="background:#FFFFFF;border-bottom:1px solid #eee"></div><h3>Blanco</h3><div class="fr">🇫🇷 Blanc</div><div class="ej">La nieve es blanca.<br><i>La neige est blanche.</i></div><button class="btn" onclick="hablar('Blanco')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Blanc')">🔊 FR</button></div>
+
+<div class="card basico"><div class="color" style="background:#9CA3AF"></div><h3>Gris</h3><div class="fr">🇫🇷 Gris</div><div class="ej">La nube es gris.<br><i>Le nuage est gris.</i></div><button class="btn" onclick="hablar('Gris')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Gris')">🔊 FR</button></div>
+
+<div class="card basico"><img src="https://images.unsplash.com/photo-1550684376-efcbd6e3f031?q=80&w=1000" alt="arcoiris"><h3>Arcoíris</h3><div class="fr">🇫🇷 Arc-en-ciel</div><div class="ej">El arcoíris tiene muchos colores.<br><i>L'arc-en-ciel a beaucoup de couleurs.</i></div><button class="btn" onclick="hablar('Arcoíris')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Arc-en-ciel')">🔊 FR</button></div>
+
+</div>
+
+<h2 class="sec">✨ Claros, oscuros y brillos</h2>
+<div class="grid">
+
+<div class="card claro"><div class="color" style="background:#BFDBFE"></div><h3>Azul claro</h3><div class="fr">🇫🇷 Bleu clair</div><div class="ej">Una camiseta azul clara.<br><i>Un t-shirt bleu clair.</i></div><button class="btn" onclick="hablar('Azul claro')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Bleu clair')">🔊 FR</button></div>
+
+<div class="card claro"><div class="color" style="background:#1E3A8A"></div><h3>Azul oscuro</h3><div class="fr">🇫🇷 Bleu foncé</div><div class="ej">Un pantalón azul oscuro.<br><i>Un pantalon bleu foncé.</i></div><button class="btn" onclick="hablar('Azul oscuro')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Bleu foncé')">🔊 FR</button></div>
+
+<div class="card claro"><div class="color" style="background:#BBF7D0"></div><h3>Verde claro</h3><div class="fr">🇫🇷 Vert clair</div><div class="ej">Una hoja verde clara.<br><i>Une feuille vert clair.</i></div><button class="btn" onclick="hablar('Verde claro')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Vert clair')">🔊 FR</button></div>
+
+<div class="card claro"><div class="color" style="background:#14532D"></div><h3>Verde oscuro</h3><div class="fr">🇫🇷 Vert foncé</div><div class="ej">Un bosque verde oscuro.<br><i>Une forêt vert foncé.</i></div><button class="btn" onclick="hablar('Verde oscuro')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Vert foncé')">🔊 FR</button></div>
+
+<div class="card brillo"><div class="color" style="background:linear-gradient(135deg,#FDE68A,#D97706)"></div><h3>Dorado</h3><div class="fr">🇫🇷 Doré</div><div class="ej">Una medalla dorada.<br><i>Une médaille dorée.</i></div><button class="btn" onclick="hablar('Dorado')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Doré')">🔊 FR</button></div>
+
+<div class="card brillo"><div class="color" style="background:linear-gradient(135deg,#E5E7EB,#9CA3AF)"></div><h3>Plateado</h3><div class="fr">🇫🇷 Argenté</div><div class="ej">Una estrella plateada.<br><i>Une étoile argentée.</i></div><button class="btn" onclick="hablar('Plateado')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Argenté')">🔊 FR</button></div>
+
+<div class="card brillo"><div class="color" style="background:#FDE68A"></div><h3>Beige / Crema</h3><div class="fr">🇫🇷 Beige</div><div class="ej">Un jersey beige.<br><i>Un pull beige.</i></div><button class="btn" onclick="hablar('Beige')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Beige')">🔊 FR</button></div>
+
+<div class="card brillo"><div class="color" style="background:#38BDF8"></div><h3>Turquesa</h3><div class="fr">🇫🇷 Turquoise</div><div class="ej">El mar turquesa.<br><i>La mer turquoise.</i></div><button class="btn" onclick="hablar('Turquesa')">🔊 ES</button> <button class="btn fr-btn" onclick="hablarFR('Turquoise')">🔊 FR</button></div>
+
+</div>
+
+<footer>LEO Y APRENDO • Bloque 17 - Los Colores • <a href="../index.html">Volver a todos los bloques</a></footer>
+
+<script>
+function hablar(t){let u=new SpeechSynthesisUtterance(t);u.lang='es-ES';speechSynthesis.speak(u)}
+function hablarFR(t){let u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.speak(u)}
+function filtrar(f,btn){document.querySelectorAll('.top button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.card').forEach(c=>{c.style.display=(f==='todo'||c.classList.contains(f))?'block':'none'})}
+</script>
+</body>
+</html>
