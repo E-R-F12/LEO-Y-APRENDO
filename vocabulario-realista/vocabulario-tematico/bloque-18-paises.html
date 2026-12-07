@@ -10,16 +10,15 @@ body{background:#EFF6FF;padding:16px}
 a.back{color:#1D4ED8;font-weight:700;text-decoration:none}
 h1{text-align:center;color:#1E40AF;margin:14px 0 6px;font-size:28px}
 .sub{text-align:center;color:#555;margin-bottom:20px}
-.cont{max-width:900px;margin:0 auto 30px;background:#fff;border-radius:18px;box-shadow:0 3px 14px rgba(0,0,0,.1);overflow:hidden}
+.cont{max-width:900px;margin:0 auto 28px;background:#fff;border-radius:18px;box-shadow:0 3px 14px rgba(0,0,0,.1);overflow:hidden}
 .cont-head{padding:12px 16px;color:#fff;font-size:20px;font-weight:800}
 .europa .cont-head{background:#1E40AF} .africa .cont-head{background:#059669} .america .cont-head{background:#DC2626} .asia .cont-head{background:#D97706} .oceania .cont-head{background:#0891B2}
-.map-box{padding:12px;background:#F8FAFC}
-.map-box svg{width:100%;height:320px;display:block}
-.punto{cursor:pointer}
-.punto circle{fill:#DC2626;stroke:#fff;stroke-width:2}
-.punto:hover circle{fill:#F59E0B;r:12}
-.punto text{font-size:11px;font-weight:800;fill:#111;text-anchor:middle;pointer-events:none}
-.hint{text-align:center;font-size:13px;color:#666;padding:4px 0 10px}
+.map-wrap{position:relative;width:100%;max-width:760px;margin:12px auto;background:#E0F2FE;border:2px solid #93C5FD;border-radius:12px;overflow:hidden}
+.map-wrap img{width:100%;display:block}
+.punto{position:absolute;width:34px;height:34px;background:#DC2626;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #DC2626;cursor:pointer;transform:translate(-50%,-50%);z-index:2}
+.punto:hover{background:#F59E0B;transform:translate(-50%,-50%) scale(1.2)}
+.etq{position:absolute;transform:translate(-50%,0);background:rgba(255,255,255,.95);border:1px solid #ddd;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:800;white-space:nowrap;pointer-events:none}
+.hint{text-align:center;font-size:13px;color:#666;padding:0 0 12px}
 .detail{display:none;padding:16px;text-align:center;border-top:2px dashed #E5E7EB}
 .detail.show{display:block}
 .detail img{width:110px;height:74px;object-fit:cover;border-radius:10px;border:1px solid #ddd}
@@ -34,67 +33,67 @@ button{border:0;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:
 <body>
 <a class="back" href="../index.html">← Volver a Vocabulario</a>
 <h1>🌍 BLOQUE 18 - PAÍSES Y NACIONALIDADES</h1>
-<p class="sub">Pulsa un punto 🔴 en el mapa para ver el país • Les Pays et les Nationalités</p>
+<p class="sub">Pulsa un punto 🔴 en el mapa real para ver el país • Les Pays et les Nationalités</p>
 <div id="all"></div>
 <script>
 function hablar(t,l){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u);}
 const DATA=[
-{key:'europa',titulo:'EUROPA',shape:'M120 60 L250 20 L450 15 L620 40 L700 90 L680 180 L550 250 L350 260 L180 210 L90 130 Z',items:[
-['es','España','Espagne','Español','Espagnol',170,220],
-['pt','Portugal','Portugal','Portugués','Portugais',110,210],
-['fr','Francia','France','Francés','Français',230,160],
-['gb','Reino Unido','Royaume-Uni','Británico','Britannique',210,90],
-['be','Bélgica','Belgique','Belga','Belge',300,110],
-['de','Alemania','Allemagne','Alemán','Allemand',350,110],
-['ch','Suiza','Suisse','Suizo','Suisse',320,170],
-['it','Italia','Italie','Italiano','Italien',380,190],
-['pl','Polonia','Pologne','Polaco','Polonais',450,90],
-['gr','Grecia','Grèce','Griego','Grec',520,220]
+{key:'europa',titulo:'EUROPA',img:'https://geology.com/world/europe-map.gif',items:[
+['es','España','Espagne','Español','Espagnol',18,78],
+['pt','Portugal','Portugal','Portugués','Portugais',8,78],
+['fr','Francia','France','Francés','Français',30,62],
+['gb','Reino Unido','Royaume-Uni','Británico','Britannique',28,32],
+['be','Bélgica','Belgique','Belga','Belge',38,42],
+['de','Alemania','Allemagne','Alemán','Allemand',48,42],
+['ch','Suiza','Suisse','Suizo','Suisse',40,55],
+['it','Italia','Italie','Italiano','Italien',52,60],
+['pl','Polonia','Pologne','Polaco','Polonais',60,32],
+['gr','Grecia','Grèce','Griego','Grec',62,78]
 ]},
-{key:'africa',titulo:'ÁFRICA',shape:'M300 40 L550 40 L650 120 L620 300 L480 420 L320 380 L250 200 L280 80 Z',items:[
-['ma','Marruecos','Maroc','Marroquí','Marocain',280,100],
-['dz','Argelia','Algérie','Argelino','Algérien',380,110],
-['eg','Egipto','Égypte','Egipcio','Égyptien',540,140],
-['sn','Senegal','Sénégal','Senegalés','Sénégalais',230,210],
-['ng','Nigeria','Nigéria','Nigeriano','Nigérian',380,250],
-['et','Etiopía','Éthiopie','Etíope','Éthiopien',580,250],
-['ke','Kenia','Kenya','Keniano','Kényan',560,310],
-['za','Sudáfrica','Afrique du Sud','Sudafricano','Sud-Africain',450,380]
+{key:'africa',titulo:'ÁFRICA',img:'https://geology.com/world/africa-map.gif',items:[
+['ma','Marruecos','Maroc','Marroquí','Marocain',28,18],
+['dz','Argelia','Algérie','Argelino','Algérien',38,20],
+['eg','Egipto','Égypte','Egipcio','Égyptien',58,25],
+['sn','Senegal','Sénégal','Senegalés','Sénégalais',16,38],
+['ng','Nigeria','Nigéria','Nigeriano','Nigérian',38,48],
+['et','Etiopía','Éthiopie','Etíope','Éthiopien',62,42],
+['ke','Kenia','Kenya','Keniano','Kényan',62,55],
+['za','Sudáfrica','Afrique du Sud','Sudafricano','Sud-Africain',48,85]
 ]},
-{key:'america',titulo:'AMÉRICA',shape:'M220 20 L380 20 L420 140 L350 180 L380 280 L340 400 L300 520 L240 450 L260 300 L220 180 Z',items:[
-['ca','Canadá','Canada','Canadiense','Canadien',280,60],
-['us','Estados Unidos','États-Unis','Estadounidense','Américain',280,150],
-['mx','México','Mexique','Mexicano','Mexicain',240,250],
-['co','Colombia','Colombie','Colombiano','Colombien',330,340],
-['pe','Perú','Pérou','Peruano','Péruvien',320,420],
-['br','Brasil','Brésil','Brasileño','Brésilien',420,400],
-['cl','Chile','Chili','Chileno','Chilien',300,500],
-['ar','Argentina','Argentine','Argentino','Argentin',340,540]
+{key:'america',titulo:'AMÉRICA',img:'https://geology.com/world/north-america-map.gif',items:[
+['ca','Canadá','Canada','Canadiense','Canadien',35,20],
+['us','Estados Unidos','États-Unis','Estadounidense','Américain',30,45],
+['mx','México','Mexique','Mexicano','Mexicain',25,65],
+['co','Colombia','Colombie','Colombiano','Colombien',45,80],
+['br','Brasil','Brésil','Brasileño','Brésilien',65,80],
+['pe','Perú','Pérou','Peruano','Péruvien',45,90],
+['cl','Chile','Chili','Chileno','Chilien',40,95],
+['ar','Argentina','Argentine','Argentino','Argentin',50,95]
 ]},
-{key:'asia',titulo:'ASIA',shape:'M100 120 L300 40 L600 30 L750 110 L720 260 L450 330 L200 300 L80 200 Z',items:[
-['tr','Turquía','Turquie','Turco','Turc',180,150],
-['sa','Arabia Saudí','Arabie Saoudite','Saudí','Saoudien',280,220],
-['in','India','Inde','Indio','Indien',450,240],
-['cn','China','Chine','Chino','Chinois',620,170],
-['jp','Japón','Japon','Japonés','Japonais',730,160],
-['kr','Corea del Sur','Corée du Sud','Coreano','Coréen',690,180],
-['th','Tailandia','Thaïlande','Tailandés','Thaïlandais',570,260],
-['vn','Vietnam','Vietnam','Vietnamita','Vietnamien',610,260]
+{key:'asia',titulo:'ASIA',img:'https://geology.com/world/asia-map.gif',items:[
+['tr','Turquía','Turquie','Turco','Turc',12,48],
+['sa','Arabia Saudí','Arabie Saoudite','Saudí','Saoudien',28,58],
+['in','India','Inde','Indio','Indien',55,62],
+['cn','China','Chine','Chino','Chinois',72,48],
+['jp','Japón','Japon','Japonés','Japonais',88,42],
+['kr','Corea del Sur','Corée du Sud','Coreano','Coréen',82,48],
+['th','Tailandia','Thaïlande','Tailandés','Thaïlandais',68,68],
+['vn','Vietnam','Vietnam','Vietnamita','Vietnamien',74,65]
 ]},
-{key:'oceania',titulo:'OCEANÍA',shape:'M180 120 L500 90 L650 180 L580 330 L250 340 L140 220 Z',items:[
-['au','Australia','Australie','Australiano','Australien',350,230],
-['pg','Papúa Nueva Guinea','Papouasie-Nouvelle-Guinée','Papú','Papou',550,140],
-['fj','Fiyi','Fidji','Fiyiano','Fidjien',650,220],
-['nz','Nueva Zelanda','Nouvelle-Zélande','Neozelandés','Néo-Zélandais',620,330]
+{key:'oceania',titulo:'OCEANÍA',img:'https://geology.com/world/australia-map.gif',items:[
+['au','Australia','Australie','Australiano','Australien',55,60],
+['pg','Papúa Nueva Guinea','Papouasie-Nouvelle-Guinée','Papú','Papou',70,30],
+['fj','Fiyi','Fidji','Fiyiano','Fidjien',90,55],
+['nz','Nueva Zelanda','Nouvelle-Zélande','Neozelandés','Néo-Zélandais',85,90]
 ]}
 ];
 let html='';
 DATA.forEach(sec=>{
-  html+=`<div class="cont ${sec.key}"><div class="cont-head">🌍 ${sec.titulo}</div><div class="map-box"><svg viewBox="0 0 800 600"><path d="${sec.shape}" fill="#DBEAFE" stroke="#93C5FD" stroke-width="3"/><text x="400" y="585" font-size="18" text-anchor="middle" fill="#94A3B8" font-weight="800">MAPA DE ${sec.titulo} • PULSA UN PAÍS</text>`;
+  html+=`<div class="cont ${sec.key}"><div class="cont-head">🌍 ${sec.titulo}</div><div class="map-wrap"><img src="${sec.img}" alt="Mapa de ${sec.titulo}">`;
   sec.items.forEach((it,i)=>{
-    html+=`<g class="punto" onclick="mostrar('${sec.key}',${i})"><circle cx="${it[5]}" cy="${it[6]}" r="16"/><text x="${it[5]}" y="${it[6]+38}">${it[1]}</text></g>`;
+    html+=`<button class="punto" style="left:${it[5]}%;top:${it[6]}%" onclick="mostrar('${sec.key}',${i})" title="${it[1]}"></button><span class="etq" style="left:${it[5]}%;top:calc(${it[6]}% + 20px)">${it[1]}</span>`;
   });
-  html+=`</svg></div><p class="hint">👆 Pulsa un punto rojo para ver el país, la bandera y escuchar el audio</p><div class="detail" id="det-${sec.key}"><p>👆 Pulsa un país del mapa</p></div></div>`;
+  html+=`</div><p class="hint">👆 Pulsa un punto rojo para ver el país, la bandera y escuchar el audio</p><div class="detail" id="det-${sec.key}"><p>👆 Pulsa un país del mapa</p></div></div>`;
 });
 document.getElementById('all').innerHTML=html;
 function mostrar(cont,i){
