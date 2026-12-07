@@ -3,50 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bloque 18 - Países</title>
+<title>Bloque 18 - Países y Nacionalidades</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#EFF6FF;padding:16px}
 a.back{color:#1D4ED8;font-weight:700;text-decoration:none}
 h1{text-align:center;color:#1E40AF;margin:14px 0 6px;font-size:28px}
-.sub{text-align:center;color:#555;margin-bottom:18px}
-h2{max-width:1100px;margin:26px auto 12px;background:#1E40AF;color:#fff;padding:10px 14px;border-radius:12px}
-h2.africa{background:#059669} h2.america{background:#DC2626} h2.asia{background:#D97706} h2.oceania{background:#0891B2}
-.grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{background:#fff;border-radius:16px;padding:12px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.1)}
-.flag{width:80px;height:54px;object-fit:cover;border-radius:8px;border:1px solid #ddd}
-.es{font-weight:800;font-size:17px;margin-top:6px}
-.fr{color:#EA580C;font-weight:700;font-size:14px}
-.nac{font-size:13px;color:#444;margin:6px 0;line-height:1.4}
-.map{position:relative;width:170px;height:110px;margin:8px auto 4px;background-color:#E0F2FE;background-repeat:no-repeat;border:1px solid #93C5FD;border-radius:10px;overflow:hidden}
-.dot{position:absolute;width:18px;height:18px;background:#DC2626;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #DC2626;transform:translate(-50%,-50%);z-index:2}
-.map-label{position:absolute;bottom:2px;left:0;right:0;font-size:10px;font-weight:800;color:#1E40AF;background:rgba(255,255,255,.9);padding:2px 0}
-.btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
-button{border:0;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer;color:#fff}
+.sub{text-align:center;color:#555;margin-bottom:20px}
+.cont{max-width:900px;margin:0 auto 30px;background:#fff;border-radius:18px;box-shadow:0 3px 14px rgba(0,0,0,.1);overflow:hidden}
+.cont-head{padding:12px 16px;color:#fff;font-size:20px;font-weight:800}
+.europa .cont-head{background:#1E40AF} .africa .cont-head{background:#059669} .america .cont-head{background:#DC2626} .asia .cont-head{background:#D97706} .oceania .cont-head{background:#0891B2}
+.map-box{padding:12px;background:#F8FAFC}
+.map-box svg{width:100%;height:320px;display:block}
+.punto{cursor:pointer}
+.punto circle{fill:#DC2626;stroke:#fff;stroke-width:2}
+.punto:hover circle{fill:#F59E0B;r:12}
+.punto text{font-size:11px;font-weight:800;fill:#111;text-anchor:middle;pointer-events:none}
+.hint{text-align:center;font-size:13px;color:#666;padding:4px 0 10px}
+.detail{display:none;padding:16px;text-align:center;border-top:2px dashed #E5E7EB}
+.detail.show{display:block}
+.detail img{width:110px;height:74px;object-fit:cover;border-radius:10px;border:1px solid #ddd}
+.detail .es{font-size:26px;font-weight:800;margin-top:8px}
+.detail .fr{font-size:20px;font-weight:700;color:#EA580C}
+.detail .nac{font-size:16px;color:#444;margin:8px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+button{border:0;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;color:#fff}
 .es-btn{background:#2563EB} .fr-btn{background:#EA580C}
 </style>
 </head>
 <body>
 <a class="back" href="../index.html">← Volver a Vocabulario</a>
 <h1>🌍 BLOQUE 18 - PAÍSES Y NACIONALIDADES</h1>
-<p class="sub">Les Pays et les Nationalités • ES + FR</p>
-<div id="cont"></div>
+<p class="sub">Pulsa un punto 🔴 en el mapa para ver el país • Les Pays et les Nationalités</p>
+<div id="all"></div>
 <script>
 function hablar(t,l){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u);}
-const WORLDMAP='https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1000';
-const POS={europa:'48% 22%',africa:'50% 52%',america:'28% 50%',asia:'72% 32%',oceania:'82% 72%'};
-const NAMES={europa:'EUROPA',africa:'ÁFRICA',america:'AMÉRICA',asia:'ASIA',oceania:'OCEANÍA'};
-function mapa(cont,x,y){return `<div class="map" style="background-image:url(${WORLDMAP});background-size:320%;background-position:${POS[cont]}"><div class="dot" style="left:${x}%;top:${y}%"></div><div class="map-label">📍 ${NAMES[cont]} • Mapa del mundo</div></div>`;}
 const DATA=[
-{t:'Europa',cls:'',cont:'europa',items:[['es','España','Espagne','Español','Espagnol',18,78],['fr','Francia','France','Francés','Français',32,68],['it','Italia','Italie','Italiano','Italien',48,72],['de','Alemania','Allemagne','Alemán','Allemand',45,48],['pt','Portugal','Portugal','Portugués','Portugais',8,78],['gb','Reino Unido','Royaume-Uni','Británico','Britannique',28,42],['be','Bélgica','Belgique','Belga','Belge',35,52],['ch','Suiza','Suisse','Suizo','Suisse',38,62],['gr','Grecia','Grèce','Griego','Grec',62,82],['pl','Polonia','Pologne','Polaco','Polonais',55,38]]},
-{t:'África',cls:'africa',cont:'africa',items:[['ma','Marruecos','Maroc','Marroquí','Marocain',28,22],['dz','Argelia','Algérie','Argelino','Algérien',38,22],['eg','Egipto','Égypte','Egipcio','Égyptien',55,28],['ng','Nigeria','Nigéria','Nigeriano','Nigérian',38,48],['ke','Kenia','Kenya','Keniano','Kényan',62,52],['za','Sudáfrica','Afrique du Sud','Sudafricano','Sud-Africain',50,82],['sn','Senegal','Sénégal','Senegalés','Sénégalais',18,38],['et','Etiopía','Éthiopie','Etíope','Éthiopien',62,42]]},
-{t:'América',cls:'america',cont:'america',items:[['mx','México','Mexique','Mexicano','Mexicain',28,48],['us','Estados Unidos','États-Unis','Estadounidense','Américain',28,32],['ca','Canadá','Canada','Canadiense','Canadien',30,18],['br','Brasil','Brésil','Brasileño','Brésilien',62,68],['ar','Argentina','Argentine','Argentino','Argentin',55,85],['co','Colombia','Colombie','Colombiano','Colombien',48,55],['cl','Chile','Chili','Chileno','Chilien',48,82],['pe','Perú','Pérou','Peruano','Péruvien',45,62]]},
-{t:'Asia',cls:'asia',cont:'asia',items:[['cn','China','Chine','Chino','Chinois',72,48],['jp','Japón','Japon','Japonés','Japonais',88,42],['in','India','Inde','Indio','Indien',55,58],['kr','Corea del Sur','Corée du Sud','Coreano','Coréen',82,42],['tr','Turquía','Turquie','Turco','Turc',18,48],['sa','Arabia Saudí','Arabie Saoudite','Saudí','Saoudien',32,58],['th','Tailandia','Thaïlande','Tailandés','Thaïlandais',68,62],['vn','Vietnam','Vietnam','Vietnamita','Vietnamien',72,58]]},
-{t:'Oceanía',cls:'oceania',cont:'oceania',items:[['au','Australia','Australie','Australiano','Australien',55,62],['nz','Nueva Zelanda','Nouvelle-Zélande','Neozelandés','Néo-Zélandais',78,82],['fj','Fiyi','Fidji','Fiyiano','Fidjien',88,48],['pg','Papúa Nueva Guinea','Papouasie-Nouvelle-Guinée','Papú','Papou',68,35]]}
+{key:'europa',titulo:'EUROPA',shape:'M120 60 L250 20 L450 15 L620 40 L700 90 L680 180 L550 250 L350 260 L180 210 L90 130 Z',items:[
+['es','España','Espagne','Español','Espagnol',170,220],
+['pt','Portugal','Portugal','Portugués','Portugais',110,210],
+['fr','Francia','France','Francés','Français',230,160],
+['gb','Reino Unido','Royaume-Uni','Británico','Britannique',210,90],
+['be','Bélgica','Belgique','Belga','Belge',300,110],
+['de','Alemania','Allemagne','Alemán','Allemand',350,110],
+['ch','Suiza','Suisse','Suizo','Suisse',320,170],
+['it','Italia','Italie','Italiano','Italien',380,190],
+['pl','Polonia','Pologne','Polaco','Polonais',450,90],
+['gr','Grecia','Grèce','Griego','Grec',520,220]
+]},
+{key:'africa',titulo:'ÁFRICA',shape:'M300 40 L550 40 L650 120 L620 300 L480 420 L320 380 L250 200 L280 80 Z',items:[
+['ma','Marruecos','Maroc','Marroquí','Marocain',280,100],
+['dz','Argelia','Algérie','Argelino','Algérien',380,110],
+['eg','Egipto','Égypte','Egipcio','Égyptien',540,140],
+['sn','Senegal','Sénégal','Senegalés','Sénégalais',230,210],
+['ng','Nigeria','Nigéria','Nigeriano','Nigérian',380,250],
+['et','Etiopía','Éthiopie','Etíope','Éthiopien',580,250],
+['ke','Kenia','Kenya','Keniano','Kényan',560,310],
+['za','Sudáfrica','Afrique du Sud','Sudafricano','Sud-Africain',450,380]
+]},
+{key:'america',titulo:'AMÉRICA',shape:'M220 20 L380 20 L420 140 L350 180 L380 280 L340 400 L300 520 L240 450 L260 300 L220 180 Z',items:[
+['ca','Canadá','Canada','Canadiense','Canadien',280,60],
+['us','Estados Unidos','États-Unis','Estadounidense','Américain',280,150],
+['mx','México','Mexique','Mexicano','Mexicain',240,250],
+['co','Colombia','Colombie','Colombiano','Colombien',330,340],
+['pe','Perú','Pérou','Peruano','Péruvien',320,420],
+['br','Brasil','Brésil','Brasileño','Brésilien',420,400],
+['cl','Chile','Chili','Chileno','Chilien',300,500],
+['ar','Argentina','Argentine','Argentino','Argentin',340,540]
+]},
+{key:'asia',titulo:'ASIA',shape:'M100 120 L300 40 L600 30 L750 110 L720 260 L450 330 L200 300 L80 200 Z',items:[
+['tr','Turquía','Turquie','Turco','Turc',180,150],
+['sa','Arabia Saudí','Arabie Saoudite','Saudí','Saoudien',280,220],
+['in','India','Inde','Indio','Indien',450,240],
+['cn','China','Chine','Chino','Chinois',620,170],
+['jp','Japón','Japon','Japonés','Japonais',730,160],
+['kr','Corea del Sur','Corée du Sud','Coreano','Coréen',690,180],
+['th','Tailandia','Thaïlande','Tailandés','Thaïlandais',570,260],
+['vn','Vietnam','Vietnam','Vietnamita','Vietnamien',610,260]
+]},
+{key:'oceania',titulo:'OCEANÍA',shape:'M180 120 L500 90 L650 180 L580 330 L250 340 L140 220 Z',items:[
+['au','Australia','Australie','Australiano','Australien',350,230],
+['pg','Papúa Nueva Guinea','Papouasie-Nouvelle-Guinée','Papú','Papou',550,140],
+['fj','Fiyi','Fidji','Fiyiano','Fidjien',650,220],
+['nz','Nueva Zelanda','Nouvelle-Zélande','Neozelandés','Néo-Zélandais',620,330]
+]}
 ];
 let html='';
-DATA.forEach(sec=>{html+=`<h2 class="${sec.cls}">🌍 ${sec.t.toUpperCase()}</h2><div class="grid">`;sec.items.forEach(it=>{html+=`<div class="card"><img class="flag" src="https://flagcdn.com/w80/${it[0]}.png"><div class="es">${it[1]}</div><div class="fr">${it[2]}</div><div class="nac"><b>ES:</b> ${it[3]}<br><b>FR:</b> ${it[4]}</div>${mapa(sec.cont,it[5],it[6])}<div class="btns"><button class="es-btn" onclick="hablar('${it[1]}','es-ES')">🔊 País ES</button><button class="fr-btn" onclick="hablar('${it[2]}','fr-FR')">🔊 Pays FR</button><button class="es-btn" onclick="hablar('${it[3]}','es-ES')">🔊 Nac. ES</button><button class="fr-btn" onclick="hablar('${it[4]}','fr-FR')">🔊 Nat. FR</button></div></div>`;});html+='</div>';});
-document.getElementById('cont').innerHTML=html;
+DATA.forEach(sec=>{
+  html+=`<div class="cont ${sec.key}"><div class="cont-head">🌍 ${sec.titulo}</div><div class="map-box"><svg viewBox="0 0 800 600"><path d="${sec.shape}" fill="#DBEAFE" stroke="#93C5FD" stroke-width="3"/><text x="400" y="585" font-size="18" text-anchor="middle" fill="#94A3B8" font-weight="800">MAPA DE ${sec.titulo} • PULSA UN PAÍS</text>`;
+  sec.items.forEach((it,i)=>{
+    html+=`<g class="punto" onclick="mostrar('${sec.key}',${i})"><circle cx="${it[5]}" cy="${it[6]}" r="16"/><text x="${it[5]}" y="${it[6]+38}">${it[1]}</text></g>`;
+  });
+  html+=`</svg></div><p class="hint">👆 Pulsa un punto rojo para ver el país, la bandera y escuchar el audio</p><div class="detail" id="det-${sec.key}"><p>👆 Pulsa un país del mapa</p></div></div>`;
+});
+document.getElementById('all').innerHTML=html;
+function mostrar(cont,i){
+  let sec=DATA.find(s=>s.key===cont);
+  let it=sec.items[i];
+  let d=document.getElementById('det-'+cont);
+  d.classList.add('show');
+  d.innerHTML=`<img src="https://flagcdn.com/w160/${it[0]}.png"><div class="es">${it[1]}</div><div class="fr">${it[2]}</div><div class="nac"><b>Nacionalidad ES:</b> ${it[3]}<br><b>Nationalité FR:</b> ${it[4]}</div><div class="btns"><button class="es-btn" onclick="hablar('${it[1]}','es-ES')">🔊 País ES</button><button class="fr-btn" onclick="hablar('${it[2]}','fr-FR')">🔊 Pays FR</button><button class="es-btn" onclick="hablar('${it[3]}','es-ES')">🔊 Nacionalidad ES</button><button class="fr-btn" onclick="hablar('${it[4]}','fr-FR')">🔊 Nationalité FR</button></div>`;
+  d.scrollIntoView({behavior:'smooth',block:'center'});
+}
 </script>
 </body>
 </html>
