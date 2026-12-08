@@ -15,7 +15,7 @@ h1{text-align:center;color:#1E40AF;margin:14px 0 6px;font-size:28px}
 .terrestre .cont-head{background:#059669} .urbano .cont-head{background:#1E40AF} .aereo .cont-head{background:#7C3AED} .maritimo .cont-head{background:#0891B2} .otros .cont-head{background:#D97706}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:16px}
 .card{border:1px solid #E5E7EB;border-radius:14px;overflow:hidden;text-align:center;background:#F8FAFC}
-.card img{width:100%;height:130px;object-fit:cover;display:block}
+.card img{width:100%;height:140px;object-fit:cover;display:block;background:#E5E7EB}
 .card .emoji{font-size:42px;margin:10px 0 0}
 .card .es{font-size:19px;font-weight:800;margin-top:6px}
 .card .fr{font-size:16px;font-weight:700;color:#EA580C}
@@ -44,9 +44,9 @@ const DATA=[
 ['Caravana','La caravane','🚐','la caravana / la caravane','https://images.unsplash.com/photo-1527786356703-4b100091cd2c?w=600']
 ]},
 {key:'urbano',titulo:'🏙️ TRANSPORTE URBANO • Transport Urbain',items:[
-['Metro','Le métro','🚇','el metro / le métro','https://images.unsplash.com/photo-1476900543704-4312b78632f8?w=600'],
-['Tranvía','Le tramway','🚋','el tranvía / le tramway','https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=600'],
-['Taxi','Le taxi','🚕','el taxi / le taxi','https://images.unsplash.com/photo-1502920514313-52581002a659?w=600'],
+['Metro','Le métro','🚇','el metro / le métro','https://commons.wikimedia.org/wiki/Special:FilePath/Metro%20de%20Madrid%20-%20Linea%201.jpg?width=600'],
+['Tranvía','Le tramway','🚋','el tranvía / le tramway','https://commons.wikimedia.org/wiki/Special:FilePath/Tramway%20de%20Bordeaux.jpg?width=600'],
+['Taxi','Le taxi','🚕','el taxi / le taxi','https://commons.wikimedia.org/wiki/Special:FilePath/Yellow%20taxi%20in%20New%20York.jpg?width=600'],
 ['Autobús urbano','Le bus de ville','🚌','el autobús urbano / le bus de ville','https://images.unsplash.com/photo-1557223562-6c77ef16210f?w=600'],
 ['Patinete','La trottinette','🛴','el patinete / la trottinette','https://images.unsplash.com/photo-1592838064575-70ed626d1b6e?w=600'],
 ['Monopatín','Le skateboard','🛹','el monopatín / le skateboard','https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?w=600'],
@@ -54,27 +54,27 @@ const DATA=[
 ]},
 {key:'aereo',titulo:'✈️ TRANSPORTE AÉREO • Transport Aérien',items:[
 ['Avión','L’avion','✈️','el avión / l’avion','https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600'],
-['Helicóptero','L’hélicoptère','🚁','el helicóptero / l’hélicoptère','https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=600'],
+['Helicóptero','L’hélicoptère','🚁','el helicóptero / l’hélicoptère','https://commons.wikimedia.org/wiki/Special:FilePath/Helicopter%20Bell%20206.jpg?width=600'],
 ['Globo aerostático','La montgolfière','🎈','el globo / la montgolfière','https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=600'],
 ['Avioneta','Le petit avion','🛩️','la avioneta / le petit avion','https://images.unsplash.com/photo-1529074963764-98f45c47344b?w=600'],
 ['Dron','Le drone','🛸','el dron / le drone','https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=600'],
-['Cohete','La fusée','🚀','el cohete / la fusée','https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600']
+['Cohete','La fusée','🚀','el cohete / la fusée','https://commons.wikimedia.org/wiki/Special:FilePath/Falcon%209%20rocket.jpg?width=600']
 ]},
 {key:'maritimo',titulo:'🚢 TRANSPORTE MARÍTIMO • Transport Maritime',items:[
 ['Barco','Le bateau','🚢','el barco / le bateau','https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?w=600'],
-['Ferry','Le ferry','⛴️','el ferry / le ferry','https://images.unsplash.com/photo-1605282003441-a966bb348137?w=600'],
-['Crucero','Le bateau de croisière','🛳️','el crucero / le bateau de croisière','https://images.unsplash.com/photo-1548574505-5e239809ee19?w=600'],
+['Ferry','Le ferry','⛴️','el ferry / le ferry','https://commons.wikimedia.org/wiki/Special:FilePath/Ferry%20boat.jpg?width=600'],
+['Crucero','Le bateau de croisière','🛳️','el crucero / le bateau de croisière','https://commons.wikimedia.org/wiki/Special:FilePath/Cruise%20ship%20in%20port.jpg?width=600'],
 ['Velero','Le voilier','⛵','el velero / le voilier','https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=600'],
-['Lancha','Le bateau à moteur','🚤','la lancha / le bateau à moteur','https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?w=600'],
-['Submarino','Le sous-marin','🚢','el submarino / le sous-marin','https://images.unsplash.com/photo-1551244072-5d12893278ab?w=600'],
-['Canoa','Le canoë','🛶','la canoa / le canoë','https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?w=600']
+['Lancha','Le bateau à moteur','🚤','la lancha / le bateau à moteur','https://commons.wikimedia.org/wiki/Special:FilePath/Speedboat.jpg?width=600'],
+['Submarino','Le sous-marin','🚢','el submarino / le sous-marin','https://commons.wikimedia.org/wiki/Special:FilePath/Submarine.jpg?width=600'],
+['Canoa','Le canoë','🛶','la canoa / le canoë','https://commons.wikimedia.org/wiki/Special:FilePath/Canoe%20on%20lake.jpg?width=600']
 ]},
 {key:'otros',titulo:'🚀 OTROS • Autres',items:[
-['Ambulancia','L’ambulance','🚑','la ambulancia / l’ambulance','https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?w=600'],
-['Coche de policía','La voiture de police','🚓','el coche de policía / la voiture de police','https://images.unsplash.com/photo-1580983218765-f663bec07b37?w=600'],
-['Camión de bomberos','Le camion de pompiers','🚒','el camión de bomberos / le camion de pompiers','https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600'],
-['Tractor','Le tracteur','🚜','el tractor / le tracteur','https://images.unsplash.com/photo-1592805144716-feeccccef5ac?w=600'],
-['Teleférico','Le téléphérique','🚠','el teleférico / le téléphérique','https://images.unsplash.com/photo-1520939817895-060bdaf4fe1b?w=600']
+['Ambulancia','L’ambulance','🚑','la ambulancia / l’ambulance','https://commons.wikimedia.org/wiki/Special:FilePath/Ambulance.jpg?width=600'],
+['Coche de policía','La voiture de police','🚓','el coche de policía / la voiture de police','https://commons.wikimedia.org/wiki/Special:FilePath/Police%20car.jpg?width=600'],
+['Camión de bomberos','Le camion de pompiers','🚒','el camión de bomberos / le camion de pompiers','https://commons.wikimedia.org/wiki/Special:FilePath/Fire%20truck.jpg?width=600'],
+['Tractor','Le tracteur','🚜','el tractor / le tracteur','https://commons.wikimedia.org/wiki/Special:FilePath/Tractor%20in%20field.jpg?width=600'],
+['Teleférico','Le téléphérique','🚠','el teleférico / le téléphérique','https://commons.wikimedia.org/wiki/Special:FilePath/Cable%20car.jpg?width=600']
 ]}
 ];
 let html='';
