@@ -3,89 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bloque 19 - Medios de Transporte</title>
+<title>Vocabulario Realista - LEO Y APRENDO</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#EFF6FF;padding:16px}
 a.back{color:#1D4ED8;font-weight:700;text-decoration:none}
-h1{text-align:center;color:#1E40AF;margin:14px 0 6px;font-size:28px}
-.sub{text-align:center;color:#555;margin-bottom:20px}
-.cont{max-width:1000px;margin:0 auto 28px;background:#fff;border-radius:18px;box-shadow:0 3px 14px rgba(0,0,0,.1);overflow:hidden}
-.cont-head{padding:12px 16px;color:#fff;font-size:20px;font-weight:800}
-.terrestre .cont-head{background:#059669} .urbano .cont-head{background:#1E40AF} .aereo .cont-head{background:#7C3AED} .maritimo .cont-head{background:#0891B2} .otros .cont-head{background:#D97706}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:16px}
-.card{border:1px solid #E5E7EB;border-radius:14px;overflow:hidden;text-align:center;background:#F8FAFC}
-.card img{width:100%;height:130px;object-fit:cover;display:block}
-.card .emoji{font-size:42px;margin:10px 0 0}
-.card .es{font-size:19px;font-weight:800;margin-top:6px}
-.card .fr{font-size:16px;font-weight:700;color:#EA580C}
-.card .art{font-size:12px;color:#666;margin:4px 0}
-.btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px}
-button{border:0;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;color:#fff}
-.es-btn{background:#2563EB} .fr-btn{background:#EA580C}
+h1{text-align:center;color:#1E40AF;margin:14px 0 6px;font-size:30px}
+.sub{text-align:center;color:#555;margin-bottom:22px}
+.grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border-radius:16px;box-shadow:0 3px 14px rgba(0,0,0,.1);overflow:hidden;text-decoration:none;color:#111;display:block}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.card-top{padding:18px 14px 10px;text-align:center;font-size:44px}
+.card-body{padding:0 14px 16px;text-align:center}
+.card-body b{font-size:17px;display:block}
+.card-body span{font-size:13px;color:#666}
+.badge{display:inline-block;margin-top:8px;background:#DBEAFE;color:#1E40AF;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+.nuevo{background:#FDE68A;color:#92400E}
 </style>
 </head>
 <body>
-<a class="back" href="../index.html">← Volver a Vocabulario</a>
-<h1>🚌 BLOQUE 19 - MEDIOS DE TRANSPORTE</h1>
-<p class="sub">Les Moyens de Transport • Pulsa 🔊 para escuchar en español y francés</p>
-<div id="all"></div>
-<script>
-function hablar(t,l){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u);}
-const DATA=[
-{key:'terrestre',titulo:'🚗 TRANSPORTE TERRESTRE • Transport Terrestre',items:[
-['Coche','La voiture','🚗','el coche / la voiture','https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600'],
-['Autobús','Le bus','🚌','el autobús / le bus','https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600'],
-['Tren','Le train','🚆','el tren / le train','https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=600'],
-['Camión','Le camion','🚚','el camión / le camion','https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=600'],
-['Moto','La moto','🏍️','la moto / la moto','https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600'],
-['Bicicleta','Le vélo','🚲','la bicicleta / le vélo','https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600'],
-['Furgoneta','La camionnette','🚐','la furgoneta / la camionnette','https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600'],
-['Caravana','La caravane','🚐','la caravana / la caravane','https://images.unsplash.com/photo-1527786356703-4b100091cd2c?w=600']
-]},
-{key:'urbano',titulo:'🏙️ TRANSPORTE URBANO • Transport Urbain',items:[
-['Metro','Le métro','🚇','el metro / le métro','https://images.unsplash.com/photo-1476900543704-4312b78632f8?w=600'],
-['Tranvía','Le tramway','🚋','el tranvía / le tramway','https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=600'],
-['Taxi','Le taxi','🚕','el taxi / le taxi','https://images.unsplash.com/photo-1502920514313-52581002a659?w=600'],
-['Autobús urbano','Le bus de ville','🚌','el autobús urbano / le bus de ville','https://images.unsplash.com/photo-1557223562-6c77ef16210f?w=600'],
-['Patinete','La trottinette','🛴','el patinete / la trottinette','https://images.unsplash.com/photo-1592838064575-70ed626d1b6e?w=600'],
-['Monopatín','Le skateboard','🛹','el monopatín / le skateboard','https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?w=600'],
-['A pie','À pied','🚶','a pie / à pied','https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=600']
-]},
-{key:'aereo',titulo:'✈️ TRANSPORTE AÉREO • Transport Aérien',items:[
-['Avión','L’avion','✈️','el avión / l’avion','https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600'],
-['Helicóptero','L’hélicoptère','🚁','el helicóptero / l’hélicoptère','https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=600'],
-['Globo aerostático','La montgolfière','🎈','el globo / la montgolfière','https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=600'],
-['Avioneta','Le petit avion','🛩️','la avioneta / le petit avion','https://images.unsplash.com/photo-1529074963764-98f45c47344b?w=600'],
-['Dron','Le drone','🛸','el dron / le drone','https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=600'],
-['Cohete','La fusée','🚀','el cohete / la fusée','https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600']
-]},
-{key:'maritimo',titulo:'🚢 TRANSPORTE MARÍTIMO • Transport Maritime',items:[
-['Barco','Le bateau','🚢','el barco / le bateau','https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?w=600'],
-['Ferry','Le ferry','⛴️','el ferry / le ferry','https://images.unsplash.com/photo-1605282003441-a966bb348137?w=600'],
-['Crucero','Le bateau de croisière','🛳️','el crucero / le bateau de croisière','https://images.unsplash.com/photo-1548574505-5e239809ee19?w=600'],
-['Velero','Le voilier','⛵','el velero / le voilier','https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=600'],
-['Lancha','Le bateau à moteur','🚤','la lancha / le bateau à moteur','https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?w=600'],
-['Submarino','Le sous-marin','🚢','el submarino / le sous-marin','https://images.unsplash.com/photo-1551244072-5d12893278ab?w=600'],
-['Canoa','Le canoë','🛶','la canoa / le canoë','https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?w=600']
-]},
-{key:'otros',titulo:'🚀 OTROS • Autres',items:[
-['Ambulancia','L’ambulance','🚑','la ambulancia / l’ambulance','https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?w=600'],
-['Coche de policía','La voiture de police','🚓','el coche de policía / la voiture de police','https://images.unsplash.com/photo-1580983218765-f663bec07b37?w=600'],
-['Camión de bomberos','Le camion de pompiers','🚒','el camión de bomberos / le camion de pompiers','https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600'],
-['Tractor','Le tracteur','🚜','el tractor / le tracteur','https://images.unsplash.com/photo-1592805144716-feeccccef5ac?w=600'],
-['Teleférico','Le téléphérique','🚠','el teleférico / le téléphérique','https://images.unsplash.com/photo-1520939817895-060bdaf4fe1b?w=600']
-]}
-];
-let html='';
-DATA.forEach(sec=>{
-  html+=`<div class="cont ${sec.key}"><div class="cont-head">${sec.titulo} • ${sec.items.length} palabras</div><div class="grid">`;
-  sec.items.forEach(it=>{
-    html+=`<div class="card"><img src="${it[4]}" onerror="this.style.display='none'"><div class="emoji">${it[2]}</div><div class="es">${it[0]}</div><div class="fr">${it[1]}</div><div class="art">${it[3]}</div><div class="btns"><button class="es-btn" onclick="hablar('${it[0]}','es-ES')">🔊 ES</button><button class="fr-btn" onclick="hablar('${it[1]}','fr-FR')">🔊 FR</button></div></div>`;
-  });
-  html+=`</div></div>`;
-});
-document.getElementById('all').innerHTML=html;
-</script>
+<a class="back" href="../index.html">← Volver a Inicio</a>
+<h1>📚 VOCABULARIO REALISTA</h1>
+<p class="sub">Vocabulaire Réaliste • Elige un bloque • Choisis un bloc • Español - Français</p>
+<div class="grid">
+<a class="card" href="saludos-copia.html"><div class="card-top">👋</div><div class="card-body"><b>Saludos</b><span>Les Salutations</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="casa-copia.html"><div class="card-top">🏠</div><div class="card-body"><b>La Casa</b><span>La Maison</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="comida-copia.html"><div class="card-top">🍎</div><div class="card-body"><b>La Comida</b><span>La Nourriture</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="escuela-copia.html"><div class="card-top">🏫</div><div class="card-body"><b>La Escuela</b><span>L'École</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="animales-fr"><div class="card-top">🐶</div><div class="card-body"><b>Los Animales</b><span>Les Animaux</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="familia-copia.html"><div class="card-top">👨‍👩‍👧</div><div class="card-body"><b>La Familia</b><span>La Famille</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="ropa-copia.html"><div class="card-top">👕</div><div class="card-body"><b>La Ropa</b><span>Les Vêtements</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="cuerpo-copia.html"><div class="card-top">🧍</div><div class="card-body"><b>El Cuerpo</b><span>Le Corps</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="numeros-copia.html"><div class="card-top">🔢</div><div class="card-body"><b>Los Números</b><span>Les Nombres</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="horas-copia.html"><div class="card-top">🕐</div><div class="card-body"><b>Las Horas</b><span>Les Heures</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="ciudad-copia.html"><div class="card-top">🏙️</div><div class="card-body"><b>La Ciudad</b><span>La Ville</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="el-dinero.html"><div class="card-top">💶</div><div class="card-body"><b>El Dinero</b><span>L'Argent</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="dias-meses-estaciones.html"><div class="card-top">📅</div><div class="card-body"><b>Días, Meses y Estaciones</b><span>Jours, Mois et Saisons</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="presentaciones.html"><div class="card-top">🙋</div><div class="card-body"><b>Presentaciones</b><span>Les Présentations</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="España.html"><div class="card-top">🇪🇸</div><div class="card-body"><b>España</b><span>L'Espagne</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="los-colores.html"><div class="card-top">🎨</div><div class="card-body"><b>Los Colores</b><span>Les Couleurs</span><br><span class="badge">Ver →</span></div></a>
+<a class="card" href="paises.html"><div class="card-top">🌍</div><div class="card-body"><b>Países y Nacionalidades</b><span>Les Pays et les Nationalités</span><br><span class="badge">137 países • Mapas reales →</span></div></a>
+<a class="card" href="medios-de-transporte.html"><div class="card-top">🚌</div><div class="card-body"><b>Medios de Transporte</b><span>Les Moyens de Transport</span><br><span class="badge nuevo">✨ NUEVO • 33 palabras →</span></div></a>
+</div>
 </body>
 </html>
