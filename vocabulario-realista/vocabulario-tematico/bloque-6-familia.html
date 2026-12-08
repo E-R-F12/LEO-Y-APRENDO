@@ -1,20 +1,5 @@
 <!DOCTYPE html>
 <html lang="es">
- <style>
-/* PARCHE - Árbol en parejas y más pequeño, sin cambiar los dibujos */
-div[style*="display:flex"], .arbol, .tree, .familia{
-  display:flex !important;
-  flex-wrap:wrap !important;
-  gap:16px !important;
-  justify-content:center !important;
-}
-img{
-  width:110px !important;
-  height:110px !important;
-  object-fit:cover !important;
-}
-/* Cada pareja en una cajita */
-</style> 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,7 +15,7 @@ h1{text-align:center;color:#1E3A8A;margin:14px 0 6px;font-size:28px}
 .pareja-head{background:#1E3A8A;color:#fff;text-align:center;padding:10px;font-weight:800;font-size:16px}
 .personas{display:flex;justify-content:center;align-items:flex-start;gap:8px;padding:14px 10px 6px}
 .persona{flex:1;text-align:center}
-.persona img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid #FDE68A;cursor:pointer;display:block;margin:0 auto}
+.persona img{width:110px;height:110px;object-fit:cover;border-radius:50%;border:4px solid #FDE68A;cursor:pointer;display:block;margin:0 auto;background:#FEF3C7}
 .persona img.sel{border-color:#DC2626;box-shadow:0 0 0 3px #FCA5A5}
 .corazon{font-size:28px;padding-top:40px}
 .persona .es{font-size:18px;font-weight:800;margin-top:8px;color:#1E3A8A}
@@ -44,35 +29,35 @@ button{border:0;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:
 <body>
 <a class="back" href="../index.html">← Volver</a>
 <h1>MI ÁRBOL GENEALÓGICO / MON ARBRE GÉNÉALOGIQUE</h1>
-<p class="sub">Pulsa en cada foto para marcarla en rojo. Pulsa Escuchar para oírlo en español y en francés.</p>
+<p class="sub">Pulsa en cada dibujo para marcarlo en rojo. Pulsa 🔊 para oírlo en español y en francés.</p>
 <div class="wrap" id="all"></div>
 <script>
 function hablar(t,l){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u);}
 function marcar(el){el.classList.toggle('sel');}
 const DATA=[
 {title:'👴👵 ABUELOS • LES GRANDS-PARENTS',items:[
-['Abuelo','Le grand-père','el abuelo','https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400'],
-['Abuela','La grand-mère','la abuela','https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400']
+['Abuelo','Le grand-père','el abuelo','https://api.dicebear.com/9.x/adventurer/svg?seed=Abuelo&backgroundColor=ffdfbf'],
+['Abuela','La grand-mère','la abuela','https://api.dicebear.com/9.x/adventurer/svg?seed=Abuela&backgroundColor=ffd5dc']
 ]},
 {title:'👨👩 PADRES • LES PARENTS',items:[
-['Padre','Le père','el padre','https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400'],
-['Madre','La mère','la madre','https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400']
+['Padre','Le père','el padre','https://api.dicebear.com/9.x/adventurer/svg?seed=Padre&backgroundColor=b6e3f4'],
+['Madre','La mère','la madre','https://api.dicebear.com/9.x/adventurer/svg?seed=Madre&backgroundColor=ffd5dc']
 ]},
 {title:'👦👧 HERMANOS • LES FRÈRES ET SŒURS',items:[
-['Hermano','Le frère','el hermano','https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400'],
-['Hermana','La sœur','la hermana','https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400']
+['Hermano','Le frère','el hermano','https://api.dicebear.com/9.x/adventurer/svg?seed=Hermano&backgroundColor=c0aede'],
+['Hermana','La sœur','la hermana','https://api.dicebear.com/9.x/adventurer/svg?seed=Hermana&backgroundColor=ffd5dc']
 ]},
 {title:'👨👩 TÍOS • LES ONCLES ET TANTES',items:[
-['Tío','L’oncle','el tío','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400'],
-['Tía','La tante','la tía','https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400']
+['Tío','L’oncle','el tío','https://api.dicebear.com/9.x/adventurer/svg?seed=Tio&backgroundColor=b6e3f4'],
+['Tía','La tante','la tía','https://api.dicebear.com/9.x/adventurer/svg?seed=Tia&backgroundColor=ffd5dc']
 ]},
 {title:'👦👧 PRIMOS • LES COUSINS',items:[
-['Primo','Le cousin','el primo','https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400'],
-['Prima','La cousine','la prima','https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400']
+['Primo','Le cousin','el primo','https://api.dicebear.com/9.x/adventurer/svg?seed=Primo&backgroundColor=d1f4d9'],
+['Prima','La cousine','la prima','https://api.dicebear.com/9.x/adventurer/svg?seed=Prima&backgroundColor=ffd5dc']
 ]},
 {title:'🧒 YO Y MI FAMILIA • MOI ET MA FAMILLE',items:[
-['Yo (niño)','Moi (garçon)','yo','https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400'],
-['Yo (niña)','Moi (fille)','yo','https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400']
+['Yo (niño)','Moi (garçon)','yo','https://api.dicebear.com/9.x/adventurer/svg?seed=Nino&backgroundColor=c0aede'],
+['Yo (niña)','Moi (fille)','yo','https://api.dicebear.com/9.x/adventurer/svg?seed=Nina&backgroundColor=ffd5dc']
 ]}
 ];
 let html='';
