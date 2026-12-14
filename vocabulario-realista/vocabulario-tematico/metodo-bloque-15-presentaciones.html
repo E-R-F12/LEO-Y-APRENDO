@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método - Bloque 15 Presentaciones</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#FFF7ED;padding:16px}
+a.back{color:#C2410C;font-weight:700;text-decoration:none;background:#fff;padding:8px 14px;border-radius:999px;display:inline-block}
+h1{text-align:center;color:#1E3A8A;margin:14px 0 4px;font-size:26px}
+.sub{text-align:center;color:#555;margin-bottom:16px}
+.wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:#fff;border:2px solid #FDE68A;border-radius:18px;padding:14px;text-align:center}
+.emoji{font-size:52px}.es{font-size:22px;font-weight:800;color:#1E3A8A}.fr{font-size:16px;font-weight:700;color:#EA580C}
+button{border:0;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;color:#fff;margin:3px}
+.b1{background:#2563EB} .b2{background:#EA580C} .b3{background:#059669} .b4{background:#7C3AED}
+input{width:95%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-size:18px;text-align:center;margin-top:8px}
+.ok{font-weight:800;color:#059669;min-height:20px}
+.cuaderno{max-width:900px;margin:18px auto;background:#fff;border-radius:18px;padding:16px;border:2px dashed #F59E0B;text-align:center}
+.cuaderno h2{color:#1E3A8A}
+.frase{font-size:20px;line-height:2.1;margin:12px 0}
+.hueco{display:inline-block;min-width:110px;border-bottom:3px dashed #F59E0B;color:#1E3A8A;font-weight:800;padding:0 6px;cursor:pointer;background:#FFFBEB;border-radius:8px}
+.hueco.activo{background:#FDE68A;outline:2px solid #EA580C}
+.banco{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chip{background:#EFF6FF;border:2px solid #2563EB;color:#1E3A8A;padding:7px 12px;border-radius:999px;font-weight:700;cursor:pointer}
+.chip.nombre{background:#FFF7ED;border-color:#EA580C;color:#9A3412}
+.chip.adj{background:#ECFDF5;border-color:#059669;color:#065F46}
+#completa{display:none}
+.resultado{font-weight:800;color:#059669;min-height:22px;margin-top:8px}
+</style>
+</head>
+<body>
+<a class="back" href="../index.html">← Volver</a>
+<h1>✏️ MÉTODO - MI PRESENTACIÓN</h1>
+<p class="sub">1. ESCUCHO → 2. DIGO → 3. ESCRIBO</p>
+<div class="wrap" id="all"></div>
+<div class="cuaderno">
+<h2>📓 MI FRASE</h2>
+<p><b>Modelo:</b> Hola, me llamo Awa. Yo tengo 9 años. Yo vivo en Burgos.</p>
+<button class="b4" onclick="hablar('Hola, me llamo Awa. Yo tengo nueve años. Yo vivo en Burgos.','es-ES',0.75)">🔊 Escuchar frase modelo</button>
+<button class="b3" onclick="mostrarCompleta()">✏️ Completa la frase</button>
+<div id="completa">
+<p style="margin-top:12px;color:#555">Toca un hueco <b>_____</b> y luego toca una palabra de abajo.</p>
+<div class="frase">Hola, me llamo <span class="hueco" data-id="f1" onclick="activar(this)">_____</span>.</div>
+<div class="frase">Yo tengo <span class="hueco" data-id="f2" onclick="activar(this)">_____</span> años.</div>
+<div class="frase">Yo vivo en <span class="hueco" data-id="a1" onclick="activar(this)">_____</span>.</div>
+<div class="banco" id="bancoFam"></div>
+<div class="banco" id="bancoNom"></div>
+<div class="banco" id="bancoAdj"></div>
+<button class="b3" onclick="comprobarFrase()">✅ Comprobar mi frase</button>
+<button class="b1" onclick="escucharMiFrase()">🔊 Escuchar MI frase</button>
+<button class="b2" onclick="borrarFrase()">🗑️ Borrar y empezar otra vez</button>
+<div class="resultado" id="resFrase"></div>
+<p style="font-size:13px;color:#888">Doble clic en el hueco para escribir a mano.</p>
+</div>
+</div>
+<script>
+function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
+const DATA=[
+['👋','Hola','Bonjour'],['🙋','Me llamo','Je m’appelle'],
+['😊','Yo soy','Je suis'],['🎂','Tengo ... años','J’ai ... ans'],
+['🏠','Vivo en','J’habite à'],['🌍','Soy de','Je viens de'],
+['❤️','Me gusta','J’aime'],['🙏','Gracias','Merci'],
+];
+let h='';
+DATA.forEach(d=>{
+h+=`<div class="card"><div class="emoji">${d[0]}</div><div class="es">${d[1]}</div><div class="fr">${d[2]}</div>
+<div><button class="b1" onclick="hablar('${d[1]}','es-ES',0.7)">🔊 ES</button><button class="b2" onclick="hablar('${d[2]}','fr-FR',0.7)">🔊 FR</button></div>
+<input placeholder="Escribe ${d[1]} sin mirar" oninput="if(this.value.toLowerCase().trim()==='${d[1].toLowerCase()}') this.nextElementSibling.textContent='✅ ¡Muy bien!'; else this.nextElementSibling.textContent=''"><div class="ok"></div></div>`;
+});
+document.getElementById('all').innerHTML=h;
+let activo=null;
+function mostrarCompleta(){
+  let c=document.getElementById('completa');
+  c.style.display = c.style.display==='block' ? 'none' : 'block';
+  if(c.style.display==='block'){
+    document.getElementById('bancoFam').innerHTML = ['Awa','Fatou','Mamadou','Aïcha','Ibrahima','Mariama'].map(p=>`<span class="chip nombre" onclick="ponerPalabra('${p}')">${p}</span>`).join('');
+    document.getElementById('bancoNom').innerHTML = ['seis','siete','ocho','nueve','diez','once'].map(p=>`<span class="chip" onclick="ponerPalabra('${p}')">${p}</span>`).join('');
+    document.getElementById('bancoAdj').innerHTML = ['Burgos','Madrid','Senegal','Mali','Burgos','París'].map(p=>`<span class="chip adj" onclick="ponerPalabra('${p}')">${p}</span>`).join('');
+    activar(document.querySelector('.hueco'));
+  }
+}
+function activar(el){ document.querySelectorAll('.hueco').forEach(x=>x.classList.remove('activo')); el.classList.add('activo'); activo=el; document.getElementById('resFrase').textContent=''; }
+function ponerPalabra(pal){
+  if(!activo) activar(document.querySelector('.hueco'));
+  activo.textContent=pal; activo.dataset.valor=pal;
+  let huecos=[...document.querySelectorAll('.hueco')]; let idx=huecos.indexOf(activo);
+  let siguiente=huecos.slice(idx+1).find(x=>!x.dataset.valor);
+  if(siguiente) activar(siguiente); else { document.querySelectorAll('.hueco').forEach(x=>x.classList.remove('activo')); activo=null; }
+}
+function getFrase(){
+  let f1=document.querySelector('[data-id="f1"]').dataset.valor||'_____';
+  let f2=document.querySelector('[data-id="f2"]').dataset.valor||'_____';
+  let a1=document.querySelector('[data-id="a1"]').dataset.valor||'_____';
+  return {f1,f2,a1, texto:`Hola, me llamo ${f1}. Yo tengo ${f2} años. Yo vivo en ${a1}.`};
+}
+function comprobarFrase(){
+  let f=getFrase();
+  if([f.f1,f.f2,f.a1].includes('_____')){ document.getElementById('resFrase').textContent='⚠️ Te falta algún hueco.'; document.getElementById('resFrase').style.color='#DC2626'; return; }
+  document.getElementById('resFrase').textContent='✅ ¡Muy bien! Tu frase es: '+f.texto; document.getElementById('resFrase').style.color='#059669';
+}
+function escucharMiFrase(){ let f=getFrase(); hablar(f.texto,'es-ES',0.7); }
+function borrarFrase(){ document.querySelectorAll('.hueco').forEach(x=>{x.textContent='_____'; delete x.dataset.valor; x.classList.remove('activo');}); document.getElementById('resFrase').textContent=''; activar(document.querySelector('.hueco')); }
+document.querySelectorAll('.hueco').forEach(el=>{ el.addEventListener('dblclick',()=>{ let txt=prompt('Escribe la palabra:', el.dataset.valor||''); if(txt){ el.textContent=txt.trim(); el.dataset.valor=txt.trim(); } }); });
+</script>
+</body>
+</html>
