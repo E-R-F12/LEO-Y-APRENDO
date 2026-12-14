@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método - Bloque 6 Familia | LEO Y APRENDO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#FFF7ED;padding:16px}
+a.back{color:#C2410C;font-weight:700;text-decoration:none;background:#fff;padding:8px 14px;border-radius:999px;display:inline-block}
+h1{text-align:center;color:#1E3A8A;margin:14px 0 4px;font-size:26px}
+.sub{text-align:center;color:#555;margin-bottom:16px}
+.pasos{max-width:900px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.pasos span{background:#1E3A8A;color:#fff;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:#fff;border:2px solid #FDE68A;border-radius:18px;padding:14px;text-align:center}
+.emoji{font-size:52px}
+.es{font-size:22px;font-weight:800;color:#1E3A8A}
+.fr{font-size:16px;font-weight:700;color:#EA580C}
+.sil{font-size:18px;font-weight:800;color:#059669;margin:6px 0}
+.letras{font-size:14px;color:#666;letter-spacing:2px}
+button{border:0;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;color:#fff;margin:3px}
+.b1{background:#2563EB} .b2{background:#EA580C} .b3{background:#059669} .b4{background:#7C3AED}
+input{width:95%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-size:18px;text-align:center;margin-top:8px}
+.ok{font-weight:800;color:#059669;min-height:20px;margin-top:4px}
+.cuaderno{max-width:900px;margin:18px auto;background:#fff;border-radius:18px;padding:16px;border:2px dashed #F59E0B}
+.cuaderno h2{color:#1E3A8A;text-align:center}
+.cuaderno p{margin:8px 0;line-height:1.6}
+</style>
+</head>
+<body>
+<a class="back" href="../index.html">← Volver</a>
+<h1>✏️ MÉTODO - MI FAMILIA</h1>
+<p class="sub">Usa las palabras que ya sabéis del Bloque 6. Ahora: leo y escribo.</p>
+<div class="pasos"><span>1 ESCUCHO</span><span>2 SILABEO</span><span>3 LEO</span><span>4 ESCRIBO</span><span>5 DICTADO</span></div>
+<div class="wrap" id="all"></div>
+
+<div class="cuaderno">
+<h2>📓 MI FRASE - Yo escribo</h2>
+<p><b>Modelo:</b> Mi abuela se llama Awa. Mi abuela cocina arroz.</p>
+<p>Ahora tú, copia y completa en tu cuaderno:</p>
+<p>Mi __________ se llama __________. Mi __________ es __________.</p>
+<p>Ejemplo para ellas: <i>Mi madre se llama Fatou. Mi madre es amable.</i></p>
+<button class="b4" onclick="hablar('Mi abuela se llama Awa. Mi abuela cocina arroz.','es-ES',0.75)">🔊 Escuchar frase modelo</button>
+<button class="b3" onclick="window.print()">🖨️ Imprimir esta ficha</button>
+</div>
+
+<script>
+function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
+const DATA=[
+['👴','Abuelo','Le grand-père','a-bue-lo','A B U E L O'],
+['👵','Abuela','La grand-mère','a-bue-la','A B U E L A'],
+['👨','Padre','Le père','pa-dre','P A D R E'],
+['👩','Madre','La mère','ma-dre','M A D R E'],
+['👦','Hermano','Le frère','her-ma-no','H E R M A N O'],
+['👧','Hermana','La sœur','her-ma-na','H E R M A N A'],
+['👨','Tío','L’oncle','tí-o','T Í O'],
+['👩','Tía','La tante','tí-a','T Í A'],
+];
+let h='';
+DATA.forEach(d=>{
+h+=`<div class="card"><div class="emoji">${d[0]}</div><div class="es">${d[1]}</div><div class="fr">${d[2]}</div>
+<div class="sil">🔊 ${d[3]}</div><div class="letras">${d[4]}</div>
+<div><button class="b1" onclick="hablar('${d[1]}','es-ES',0.7)">🔊 ES lento</button><button class="b2" onclick="hablar('${d[2]}','fr-FR',0.7)">🔊 FR</button></div>
+<div><button class="b3" onclick="hablar('${d[3]}','es-ES',0.55)">🔊 Silabear</button><button class="b4" onclick="hablar('${d[1]}','es-ES',0.7)">🔊 Dictado: escribe sin mirar</button></div>
+<input placeholder="Escribe ${d[1]} sin mirar" oninput="if(this.value.toLowerCase().trim()==='${d[1].toLowerCase()}') this.nextElementSibling.textContent='✅ ¡Muy bien!'; else this.nextElementSibling.textContent=''"><div class="ok"></div></div>`;
+});
+document.getElementById('all').innerHTML=h;
+</script>
+</body>
+</html>
