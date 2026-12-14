@@ -55,10 +55,7 @@ input{width:95%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-si
 <script>
 function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
 const DATA=[
-['🧑','Cabeza','La tête'],['👁️','Ojo','L’œil'],
-['👃','Nariz','Le nez'],['👄','Boca','La bouche'],
-['✋','Mano','La main'],['🦶','Pie','Le pied'],
-['💪','Brazo','Le bras'],['💇','Pelo','Les cheveux'],
+['🧑','Cabeza','La tête'],['👁️','Ojo','L’œil'],['👃','Nariz','Le nez'],['👄','Boca','La bouche'],['✋','Mano','La main'],['🦶','Pie','Le pied'],['💪','Brazo','Le bras'],['💇','Pelo','Les cheveux'],['👂','Oreja','L’oreille'],['😊','Cara','Le visage'],['🦷','Diente','La dent'],['👅','Lengua','La langue'],['🦒','Cuello','Le cou'],['💪','Hombro','L’épaule'],['💪','Codo','Le coude'],['👆','Dedos','Les doigts'],['💅','Uña','L’ongle'],['🦵','Rodilla','Le genou'],['🦵','Pierna','La jambe'],['🧍','Espalda','Le dos'],['🫁','Pecho','La poitrine'],['🤰','Barriga','Le ventre'],['❤️','Corazón','Le cœur'],['🧠','Cerebro','Le cerveau'],['🩸','Sangre','Le sang'],['🦴','Hueso','L’os'],['🧴','Piel','La peau'],['😊','Ceja','Le sourcil'],['👁️','Pestaña','Le cil'],['😊','Frente','Le front'],
 ];
 let h='';
 DATA.forEach(d=>{
