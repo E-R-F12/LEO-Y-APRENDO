@@ -57,10 +57,7 @@ input{width:95%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-si
 <script>
 function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
 const DATA=[
-['🏠','Casa','La maison'],['🍳','Cocina','La cuisine'],
-['🛏️','Dormitorio','La chambre'],['🚿','Baño','La salle de bain'],
-['🛋️','Salón','Le salon'],['🚪','Puerta','La porte'],
-['🪟','Ventana','La fenêtre'],['🛏️','Cama','Le lit'],
+['🏠','Casa','La maison'],['🚪','Puerta','La porte'],['🪟','Ventana','La fenêtre'],['🍳','Cocina','La cuisine'],['🚿','Baño','La salle de bain'],['🛏️','Dormitorio','La chambre'],['🛋️','Salón','Le salon'],['🪑','Mesa','La table'],['🪑','Silla','La chaise'],['🛏️','Cama','Le lit'],['🛋️','Sofá','Le canapé'],['💡','Lámpara','La lampe'],['🪞','Espejo','Le miroir'],['🚿','Ducha','La douche'],['📺','Televisión','La télévision'],['🧊','Nevera','Le frigo'],['🔥','Horno','Le four'],['🍽️','Fregadero','L’évier'],['🚪','Armario','L’armoire'],['🪜','Escalera','L’escalier'],['🏠','Techo','Le toit'],['🧱','Pared','Le mur'],['🪵','Suelo','Le sol'],['🌳','Jardín','Le jardin'],['🚗','Garaje','Le garage'],['🔑','Llave','La clé'],['🥄','Cuchara','La cuillère'],['🍴','Tenedor','La fourchette'],['🍽️','Plato','L’assiette'],['🥛','Vaso','Le verre'],
 ];
 let h='';
 DATA.forEach(d=>{
