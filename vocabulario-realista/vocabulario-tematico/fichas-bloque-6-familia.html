@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fichas - Bloque 6 Familia</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#FFF7ED;padding:16px}
+a.back{color:#C2410C;font-weight:700;text-decoration:none;background:#fff;padding:8px 14px;border-radius:999px;display:inline-block}
+h1{text-align:center;color:#1E3A8A;margin:14px 0 4px;font-size:26px}
+.sub{text-align:center;color:#555;margin-bottom:4px}
+.explica{max-width:900px;margin:10px auto;background:#EFF6FF;border:2px solid #2563EB;border-radius:16px;padding:14px;text-align:center}
+.explica b{color:#1E3A8A}
+.wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:650px){.wrap{grid-template-columns:1fr}}
+.ficha{background:#fff;border:2px solid #FDE68A;border-radius:18px;padding:16px;break-inside:avoid}
+.top{display:flex;align-items:center;gap:12px}
+.emoji{font-size:54px}
+.art{font-size:14px;background:#DC2626;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800}
+.palabra{font-size:24px;font-weight:900;color:#1E3A8A;line-height:1.1}
+.fr{font-size:15px;color:#EA580C;font-weight:700}
+.frase{background:#FFFBEB;border-radius:12px;padding:10px;margin:10px 0;font-size:18px;line-height:1.5}
+.frase b{color:#DC2626}
+button{border:0;border-radius:999px;padding:7px 11px;font-weight:700;cursor:pointer;color:#fff;margin:2px}
+.b1{background:#2563EB} .b2{background:#EA580C} .b3{background:#059669}
+input{width:100%;padding:10px;border:2px dashed #F59E0B;border-radius:10px;font-size:18px;text-align:center;margin-top:6px;background:#FFFBEB}
+.ok{font-weight:800;color:#059669;min-height:20px;text-align:center}
+.linea{border-bottom:2px dotted #999;height:28px;margin:6px 0}
+.ejer{max-width:900px;margin:16px auto;background:#fff;border-radius:18px;padding:16px;border:2px dashed #F59E0B}
+.ejer h2{text-align:center;color:#1E3A8A;margin-bottom:10px}
+.preg{font-size:18px;margin:10px 0;line-height:2}
+.sel{display:inline-block;min-width:90px;border-bottom:3px solid #2563EB;text-align:center;font-weight:800;color:#1E3A8A;cursor:pointer;background:#EFF6FF;border-radius:8px;padding:0 6px}
+.sel.activo{background:#FDE68A;outline:2px solid #EA580C}
+.chip{display:inline-block;background:#EFF6FF;border:2px solid #2563EB;color:#1E3A8A;padding:5px 10px;border-radius:999px;font-weight:700;cursor:pointer;margin:3px}
+.resultado{font-weight:800;text-align:center;min-height:22px;margin-top:10px}
+@media print{body{background:#fff} a.back,.explica button,button,.chip{display:none!important} .ficha{border:1px solid #000} input{border:0;border-bottom:1px solid #000}}
+</style>
+</head>
+<body>
+<a class="back" href="../index.html">← Volver</a>
+<h1>📝 FICHAS - MI FAMILIA</h1>
+<p class="sub">Bloque 6 - Aprendo EL / LA / LOS / LAS / MI / MIS</p>
+
+<div class="explica">
+<b>¿EL o LA?</b> 👦 El padre / La madre &nbsp;|&nbsp; <b>¿Uno o muchos?</b> 👨‍👩‍👧 El hermano → <b>Los</b> hermanos &nbsp;|&nbsp; <b>¿De quién?</b> ❤️ <b>Mi</b> padre → <b>Mis</b> padres<br>
+<button class="b1" onclick="hablar('El padre. La madre. Los hermanos. Las hermanas. Mi familia es bonita.','es-ES',0.7)">🔊 Escuchar la regla</button>
+<button class="b3" onclick="window.print()">🖨️ Imprimir fichas</button>
+</div>
+
+<div class="wrap" id="all"></div>
+
+<div class="ejer">
+<h2>✏️ EJERCICIO - Elige EL o LA</h2>
+<p style="text-align:center;color:#555">Toca el hueco y luego toca EL o LA.</p>
+<p class="preg">1. <span class="sel" onclick="activarSel(this)">___</span> padre es bueno. &nbsp; 2. <span class="sel" onclick="activarSel(this)">___</span> madre es buena. &nbsp; 3. <span class="sel" onclick="activarSel(this)">___</span> hermano es alegre. &nbsp; 4. <span class="sel" onclick="activarSel(this)">___</span> hermana es alegre.</p>
+<p class="preg">5. <span class="sel" onclick="activarSel(this)">___</span> abuelo es mayor. &nbsp; 6. <span class="sel" onclick="activarSel(this)">___</span> abuela es mayor. &nbsp; 7. <span class="sel" onclick="activarSel(this)">___</span> hijo es pequeño. &nbsp; 8. <span class="sel" onclick="activarSel(this)">___</span> hija es pequeña.</p>
+<div style="text-align:center">
+<span class="chip" onclick="ponerArt('El')">El</span>
+<span class="chip" onclick="ponerArt('La')">La</span>
+<span class="chip" style="background:#ECFDF5;border-color:#059669;color:#065F46" onclick="comprobarArt()">✅ Comprobar</span>
+<span class="chip" style="background:#FEF2F2;border-color:#DC2626;color:#991B1B" onclick="borrarArt()">🗑️ Borrar</span>
+</div>
+<div class="resultado" id="resArt"></div>
+<p style="text-align:center;font-size:13px;color:#888;margin-top:8px">Respuestas: El, La, El, La, El, La, El, La</p>
+</div>
+
+<script>
+function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
+const DATA=[
+['👨','El','padre','Le père','Mi padre es bueno.','El padre es bueno.'],
+['👩','La','madre','La mère','Mi madre es buena.','La madre es buena.'],
+['👦','El','hermano','Le frère','Mi hermano es alegre.','El hermano es alegre.'],
+['👧','La','hermana','La sœur','Mi hermana es alegre.','La hermana es alegre.'],
+['👴','El','abuelo','Le grand-père','Mi abuelo es mayor.','El abuelo es mayor.'],
+['👵','La','abuela','La grand-mère','Mi abuela es mayor.','La abuela es mayor.'],
+['🧒','El','hijo','Le fils','Mi hijo es pequeño.','El hijo es pequeño.'],
+['👧','La','hija','La fille','Mi hija es pequeña.','La hija es pequeña.'],
+['👨‍👩‍👧','Los','padres','Les parents','Mis padres son buenos.','Los padres son buenos.'],
+['👨‍👩‍👧‍👦','La','familia','La famille','Mi familia es bonita.','La familia es bonita.'],
+];
+let h='';
+DATA.forEach((d,i)=>{
+h+=`<div class="ficha">
+<div class="top"><div class="emoji">${d[0]}</div><div><span class="art">${d[1].toUpperCase()}</span> <span class="palabra">${d[1]} ${d[2]}</span><div class="fr">${d[3]}</div></div></div>
+<div class="frase">🗣️ <b>${d[4]}</b><br><span style="font-size:14px;color:#555">Con artículo: ${d[5]}</span></div>
+<div><button class="b1" onclick="hablar('${d[1]} ${d[2]}','es-ES',0.65)">🔊 ES</button><button class="b2" onclick="hablar('${d[3]}','fr-FR',0.65)">🔊 FR</button><button class="b3" onclick="hablar('${d[4]}','es-ES',0.7)">🔊 Frase</button></div>
+<label style="font-size:13px;color:#888">1. Copia la palabra con su artículo:</label>
+<input placeholder="Escribe: ${d[1]} ${d[2]}" oninput="if(this.value.toLowerCase().trim()==='${d[1].toLowerCase()} ${d[2]}') this.nextElementSibling.textContent='✅ ¡Muy bien!'; else this.nextElementSibling.textContent=''"><div class="ok"></div>
+<label style="font-size:13px;color:#888">2. Copia la frase en el cuaderno:</label><div class="linea"></div><div class="linea"></div>
+</div>`;
+});
+document.getElementById('all').innerHTML=h;
+
+let activoSel=null;
+function activarSel(el){ document.querySelectorAll('.sel').forEach(x=>x.classList.remove('activo')); el.classList.add('activo'); activoSel=el; }
+function ponerArt(a){
+  if(!activoSel) activarSel(document.querySelector('.sel'));
+  activoSel.textContent=a; activoSel.dataset.v=a;
+  let s=[...document.querySelectorAll('.sel')]; let idx=s.indexOf(activoSel);
+  let sig=s.slice(idx+1).find(x=>!x.dataset.v);
+  if(sig) activarSel(sig); else {document.querySelectorAll('.sel').forEach(x=>x.classList.remove('activo')); activoSel=null;}
+}
+function comprobarArt(){
+  let res=['El','La','El','La','El','La','El','La'];
+  let s=[...document.querySelectorAll('.sel')];
+  let bien=s.every((el,i)=>el.dataset.v===res[i]);
+  let falta=s.some(el=>!el.dataset.v);
+  let r=document.getElementById('resArt');
+  if(falta){r.textContent='⚠️ Te falta algún hueco.'; r.style.color='#DC2626'; return;}
+  if(bien){r.textContent='✅ ¡Perfecto! Todos los artículos están bien.'; r.style.color='#059669';}
+  else {r.textContent='⚠️ Revisa: El es para los chicos, La es para las chicas.'; r.style.color='#EA580C';}
+}
+function borrarArt(){ document.querySelectorAll('.sel').forEach(x=>{x.textContent='___'; delete x.dataset.v; x.classList.remove('activo');}); document.getElementById('resArt').textContent=''; activarSel(document.querySelector('.sel')); }
+</script>
+</body>
+</html>
