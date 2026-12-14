@@ -13,11 +13,9 @@ h1{text-align:center;color:#1E3A8A;margin:14px 0 4px;font-size:28px}
 .wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .card{background:#fff;border:2px solid #FDE68A;border-radius:18px;text-align:center;padding:14px}
 .letra{font-size:64px;font-weight:900;color:#DC2626;cursor:pointer}
-.sil-box{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:6px 0}
-.sil-box span{background:#D1FAE5;border:2px solid #059669;border-radius:8px;padding:4px 8px;font-weight:800;color:#065F46;text-transform:uppercase}
 .ej{font-size:28px}.pal{font-size:16px;font-weight:700}
 button{border:0;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;color:#fff;margin:3px}
-.es{background:#2563EB} .fr{background:#EA580C} .silaba{background:#059669}
+.es{background:#2563EB} .fr{background:#EA580C}
 input{width:90%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-size:18px;text-align:center;margin-top:8px}
 .ok{color:#059669;font-weight:800;margin-top:6px;min-height:20px}
 </style>
@@ -25,83 +23,10 @@ input{width:90%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-si
 <body>
 <a class="back" href="../index.html">← Volver</a>
 <h1>🔤 BLOQUE 0 - MIS SONIDOS</h1>
-<p class="sub">Pulsa la sílaba para oírla sola. Luego pulsa SILABEAR para oírla sílaba a sílaba.</p>
+<p class="sub">1. ESCUCHO → 2. DIGO → 3. ESCRIBO</p>
 <div class="wrap" id="all"></div>
 <script>
 function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
-// SILABEADOR ESPAÑOL CORRECTO
-function silabear(w){
-  w=w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); // quitamos tildes para el cálculo, las recuperamos luego
-  // Usamos la palabra original para la tilde que rompe diptongo
-  return silabearReal(w);
-}
-function esVocal(c){return 'aeiouáéíóúü'.includes(c)}
-function esFuerte(c){return 'aeoáéó'.includes(c)}
-function esDebil(c){return 'iuüíú'.includes(c)}
-function silabearReal(pal){
-  // Regla simple y fiable para vocabulario infantil: buscamos núcleos vocálicos
-  // 1. Marcamos hiatos: vocal débil con tilde + vocal = se separan. Ej: tí-o, ma-rí-a
-  // Lo hacemos con la palabra con tilde original
-  let original = pal;
-  let sinTilde = pal.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  let silabas=[]; let actual='';
-  let i=0;
-  while(i<sinTilde.length){
-    actual+=sinTilde[i];
-    // Si es vocal, mirar si la siguiente forma diptongo o hiato
-    if(esVocal(sinTilde[i])){
-      let sig = sinTilde[i+1]||'';
-      let sig2 = sinTilde[i+2]||'';
-      let origVocal = original[i]||'';
-      let origSig = original[i+1]||'';
-      // Hiato por tilde en débil: í, ú + vocal -> cortar aquí
-      if((origVocal==='í'||origVocal==='ú') && esVocal(sig)){
-        silabas.push(actual); actual=''; i++; continue;
-      }
-      // Hiato fuerte+fuerte: a-e, e-o, o-a -> cortar (ej: pa-ís no, pero a-e-ro-puer-to)
-      if(esFuerte(sinTilde[i]) && esFuerte(sig)){
-        silabas.push(actual); actual=''; i++; continue;
-      }
-      // Diptongo débil+fuerte o fuerte+débil: no cortar, seguir
-      if(esVocal(sig) && (esDebil(sinTilde[i])!==esDebil(sig) || (esDebil(sinTilde[i])&&esDebil(sig)))){
-        // Es diptongo, no cortar, añadir siguiente vocal en la próxima vuelta
-        i++; continue;
-      }
-      // Si no es diptongo, cortar si viene consonante
-      i++;
-      // Ahora consonantes hasta la próxima vocal
-      let cons='';
-      while(i<sinTilde.length && !esVocal(sinTilde[i])){ cons+=sinTilde[i]; i++; }
-      if(i>=sinTilde.length){ actual+=cons; break; }
-      // Reparto de consonantes: 1 consonante -> va con la siguiente sílaba. 2 consonantes: si son inseparables (br,dr,pl...) van juntas, si no, una y una
-      if(cons.length===0){ silabas.push(actual); actual=''; }
-      else if(cons.length===1){ silabas.push(actual); actual=cons; }
-      else if(cons.length===2){
-        let inseparables=['br','bl','cr','cl','dr','fl','fr','gl','gr','pl','pr','tr','tl','ch','ll','rr'];
-        if(inseparables.includes(cons)){ silabas.push(actual); actual=cons; }
-        else { silabas.push(actual+cons[0]); actual=cons[1]; }
-      } else { // 3 o más: la última va con la siguiente
-        silabas.push(actual+cons.slice(0,-1)); actual=cons.slice(-1);
-      }
-      continue;
-    }
-    i++;
-  }
-  if(actual) silabas.push(actual);
-  return silabas;
-}
-function hablarSilabas(palabra){
-  speechSynthesis.cancel();
-  let sils = silabearReal(palabra.toLowerCase());
-  let idx=0;
-  function siguiente(){
-    if(idx>=sils.length) return;
-    let u=new SpeechSynthesisUtterance(sils[idx]); u.lang='es-ES'; u.rate=0.6;
-    u.onend=()=>{ idx++; setTimeout(siguiente,220); };
-    speechSynthesis.speak(u);
-  }
-  siguiente();
-}
 const DATA=[
 ['A','🍎','manzana','pomme'],['E','🐘','elefante','éléphant'],['I','🏝️','isla','île'],
 ['O','🐻','oso','ours'],['U','🍇','uva','raisin'],['M','🖐️','mano','main'],
@@ -110,13 +35,10 @@ const DATA=[
 ];
 let h='';
 DATA.forEach(d=>{
-  let sils=silabearReal(d[2]);
-  let cajas=sils.map(s=>`<span onclick="hablar('${s}','es-ES',0.6)">${s}</span>`).join('');
-  h+=`<div class="card"><div class="letra" onclick="hablar('${d[0]}','es-ES',0.6)">${d[0]}</div>
-  <div class="sil-box">${cajas}</div><div class="ej">${d[1]}</div><div class="pal">${d[2]} • ${d[3]}</div>
-  <div><button class="es" onclick="hablar('${d[2]}','es-ES',0.7)">🔊 ES</button><button class="fr" onclick="hablar('${d[3]}','fr-FR',0.7)">🔊 FR</button></div>
-  <div><button class="silaba" onclick="hablarSilabas('${d[2]}')">🔊 SILABEAR</button></div>
-  <input placeholder="Escribe ${d[2]}" oninput="if(this.value.toLowerCase().trim()==='${d[2]}') this.nextElementSibling.textContent='✅ ¡Muy bien!'; else this.nextElementSibling.textContent=''"><div class="ok"></div></div>`;
+h+=`<div class="card"><div class="letra" onclick="hablar('${d[0]}','es-ES',0.6)">${d[0]}</div>
+<div class="ej">${d[1]}</div><div class="pal">${d[2]} • ${d[3]}</div>
+<div><button class="es" onclick="hablar('${d[2]}','es-ES',0.7)">🔊 ES</button><button class="fr" onclick="hablar('${d[3]}','fr-FR',0.7)">🔊 FR</button></div>
+<input placeholder="Escribe ${d[2]}" oninput="if(this.value.toLowerCase().trim()==='${d[2]}') this.nextElementSibling.textContent='✅ ¡Muy bien!'; else this.nextElementSibling.textContent=''"><div class="ok"></div></div>`;
 });
 document.getElementById('all').innerHTML=h;
 </script>
