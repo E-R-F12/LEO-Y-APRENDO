@@ -63,10 +63,7 @@ input{width:95%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-si
 <script>
 function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
 const DATA=[
-['👴','Abuelo','Le grand-père'],['👵','Abuela','La grand-mère'],
-['👨','Padre','Le père'],['👩','Madre','La mère'],
-['👦','Hermano','Le frère'],['👧','Hermana','La sœur'],
-['👨','Tío','L’oncle'],['👩','Tía','La tante'],
+['👨','Padre','Le père'],['👩','Madre','La mère'],['👦','Hermano','Le frère'],['👧','Hermana','La sœur'],['👴','Abuelo','Le grand-père'],['👵','Abuela','La grand-mère'],['🧒','Hijo','Le fils'],['👧','Hija','La fille'],['👨','Tío','L’oncle'],['👩','Tía','La tante'],['👦','Primo','Le cousin'],['👧','Prima','La cousine'],['👦','Sobrino','Le neveu'],['👧','Sobrina','La nièce'],['👦','Nieto','Le petit-fils'],['👧','Nieta','La petite-fille'],['👶','Bebé','Le bébé'],['👨‍👩‍👧','Familia','La famille'],['👨‍👩‍👧','Padres','Les parents'],['👧👦','Hermanos','Les frères et sœurs'],['👴👵','Abuelos','Les grands-parents'],['👨','Esposo','Le mari'],['👩','Esposa','La femme'],['👨','Cuñado','Le beau-frère'],['👩','Cuñada','La belle-sœur'],['👴','Suegro','Le beau-père'],['👵','Suegra','La belle-mère'],['👨','Yerno','Le gendre'],['👩','Nuera','La belle-fille'],['👨','Papá','Papa'],
 ];
 let h='';
 DATA.forEach(d=>{
