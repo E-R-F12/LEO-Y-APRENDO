@@ -10,37 +10,76 @@ body{background:#FFF7ED;padding:16px}
 a.back{color:#C2410C;font-weight:700;text-decoration:none;background:#fff;padding:8px 14px;border-radius:999px;display:inline-block}
 h1{text-align:center;color:#1E3A8A;margin:14px 0 4px;font-size:28px}
 .sub{text-align:center;color:#555;margin-bottom:16px}
-.wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.wrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 .card{background:#fff;border:2px solid #FDE68A;border-radius:18px;text-align:center;padding:14px}
 .letra{font-size:64px;font-weight:900;color:#DC2626;cursor:pointer}
+.letra small{display:block;font-size:28px;color:#1E3A8A}
 .ej{font-size:28px}.pal{font-size:16px;font-weight:700}
 button{border:0;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;color:#fff;margin:3px}
 .es{background:#2563EB} .fr{background:#EA580C}
 input{width:90%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-size:18px;text-align:center;margin-top:8px}
 .ok{color:#059669;font-weight:800;margin-top:6px;min-height:20px}
+.seccion{max-width:1000px;margin:22px auto 10px;background:#1E3A8A;color:#fff;padding:10px;border-radius:12px;text-align:center;font-weight:800}
 </style>
 </head>
 <body>
 <a class="back" href="../index.html">← Volver</a>
 <h1>🔤 BLOQUE 0 - MIS SONIDOS</h1>
-<p class="sub">1. ESCUCHO → 2. DIGO → 3. ESCRIBO</p>
-<div class="wrap" id="all"></div>
+<p class="sub">1. ESCUCHO → 2. DIGO → 3. ESCRIBO - 27 letras completas</p>
+
+<div class="seccion">🟢 VOCALES - A E I O U</div>
+<div class="wrap" id="vocales"></div>
+
+<div class="seccion">🔵 CONSONANTES QUE YA CONOCES - M P L S T N F</div>
+<div class="wrap" id="faciles"></div>
+
+<div class="seccion">🟣 OTRAS CONSONANTES - B C D G H J K Q R V W X Y Z Ñ</div>
+<div class="wrap" id="resto"></div>
+
 <script>
 function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
-const DATA=[
-['A','🍎','manzana','pomme'],['E','🐘','elefante','éléphant'],['I','🏝️','isla','île'],
-['O','🐻','oso','ours'],['U','🍇','uva','raisin'],['M','🖐️','mano','main'],
-['P','🍞','pan','pain'],['L','🌙','luna','lune'],['S','☀️','sol','soleil'],
-['T','☕','taza','tasse'],['N','🌙','noche','nuit'],['F','🌸','flor','fleur'],
-];
-let h='';
-DATA.forEach(d=>{
-h+=`<div class="card"><div class="letra" onclick="hablar('${d[0]}','es-ES',0.6)">${d[0]}</div>
+function tarjeta(d){
+return `<div class="card"><div class="letra" onclick="hablar('${d[0]}','es-ES',0.6)">${d[0]}<small>${d[0].toLowerCase()}</small></div>
 <div class="ej">${d[1]}</div><div class="pal">${d[2]} • ${d[3]}</div>
 <div><button class="es" onclick="hablar('${d[2]}','es-ES',0.7)">🔊 ES</button><button class="fr" onclick="hablar('${d[3]}','fr-FR',0.7)">🔊 FR</button></div>
-<input placeholder="Escribe ${d[2]}" oninput="if(this.value.toLowerCase().trim()==='${d[2]}') this.nextElementSibling.textContent='✅ ¡Muy bien!'; else this.nextElementSibling.textContent=''"><div class="ok"></div></div>`;
-});
-document.getElementById('all').innerHTML=h;
+<input placeholder="Escribe ${d[2]}" oninput="if(this.value.toLowerCase().trim()==='${d[2].toLowerCase()}') this.nextElementSibling.textContent='✅ ¡Muy bien!'; else this.nextElementSibling.textContent=''"><div class="ok"></div></div>`;
+}
+const VOCALES=[
+['A','🍎','manzana','pomme'],
+['E','🐘','elefante','éléphant'],
+['I','🏝️','isla','île'],
+['O','🐻','oso','ours'],
+['U','🍇','uva','raisin'],
+];
+const FACILES=[
+['M','🖐️','mano','main'],
+['P','🍞','pan','pain'],
+['L','🌙','luna','lune'],
+['S','☀️','sol','soleil'],
+['T','☕','taza','tasse'],
+['N','🌙','noche','nuit'],
+['F','🌸','flor','fleur'],
+];
+const RESTO=[
+['B','🚢','barco','bateau'],
+['C','🏠','casa','maison'],
+['D','🎲','dado','dé'],
+['G','🐱','gato','chat'],
+['H','🍦','helado','glace'],
+['J','🦒','jirafa','girafe'],
+['K','🥝','kiwi','kiwi'],
+['Q','🧀','queso','fromage'],
+['R','🐸','rana','grenouille'],
+['V','🐄','vaca','vache'],
+['W','📶','wifi','wifi'],
+['X','🎵','xilófono','xylophone'],
+['Y','🍦','yogur','yaourt'],
+['Z','👟','zapato','chaussure'],
+['Ñ','🪅','piñata','piñata'],
+];
+document.getElementById('vocales').innerHTML=VOCALES.map(tarjeta).join('');
+document.getElementById('faciles').innerHTML=FACILES.map(tarjeta).join('');
+document.getElementById('resto').innerHTML=RESTO.map(tarjeta).join('');
 </script>
 </body>
 </html>
