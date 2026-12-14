@@ -3,67 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Método - Bloque 6 Familia | LEO Y APRENDO</title>
+<title>Método - Bloque 6 Familia</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#FFF7ED;padding:16px}
 a.back{color:#C2410C;font-weight:700;text-decoration:none;background:#fff;padding:8px 14px;border-radius:999px;display:inline-block}
 h1{text-align:center;color:#1E3A8A;margin:14px 0 4px;font-size:26px}
 .sub{text-align:center;color:#555;margin-bottom:16px}
-.pasos{max-width:900px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
-.pasos span{background:#1E3A8A;color:#fff;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
 .wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .card{background:#fff;border:2px solid #FDE68A;border-radius:18px;padding:14px;text-align:center}
-.emoji{font-size:52px}
-.es{font-size:22px;font-weight:800;color:#1E3A8A}
-.fr{font-size:16px;font-weight:700;color:#EA580C}
-.sil{font-size:18px;font-weight:800;color:#059669;margin:6px 0}
-.letras{font-size:14px;color:#666;letter-spacing:2px}
+.emoji{font-size:52px}.es{font-size:22px;font-weight:800;color:#1E3A8A}.fr{font-size:16px;font-weight:700;color:#EA580C}
+.sil-box{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:8px 0}
+.sil-box span{background:#D1FAE5;border:2px solid #059669;border-radius:8px;padding:5px 10px;font-weight:800;color:#065F46;text-transform:uppercase;cursor:pointer}
 button{border:0;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;color:#fff;margin:3px}
 .b1{background:#2563EB} .b2{background:#EA580C} .b3{background:#059669} .b4{background:#7C3AED}
 input{width:95%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-size:18px;text-align:center;margin-top:8px}
-.ok{font-weight:800;color:#059669;min-height:20px;margin-top:4px}
-.cuaderno{max-width:900px;margin:18px auto;background:#fff;border-radius:18px;padding:16px;border:2px dashed #F59E0B}
-.cuaderno h2{color:#1E3A8A;text-align:center}
-.cuaderno p{margin:8px 0;line-height:1.6}
+.ok{font-weight:800;color:#059669;min-height:20px}
+.cuaderno{max-width:900px;margin:18px auto;background:#fff;border-radius:18px;padding:16px;border:2px dashed #F59E0B;text-align:center}
 </style>
 </head>
 <body>
 <a class="back" href="../index.html">← Volver</a>
 <h1>✏️ MÉTODO - MI FAMILIA</h1>
-<p class="sub">Usa las palabras que ya sabéis del Bloque 6. Ahora: leo y escribo.</p>
-<div class="pasos"><span>1 ESCUCHO</span><span>2 SILABEO</span><span>3 LEO</span><span>4 ESCRIBO</span><span>5 DICTADO</span></div>
+<p class="sub">Pulsa cada cajita verde para oír esa sílaba sola. Pulsa SILABEAR para oírlas en orden.</p>
 <div class="wrap" id="all"></div>
-
-<div class="cuaderno">
-<h2>📓 MI FRASE - Yo escribo</h2>
-<p><b>Modelo:</b> Mi abuela se llama Awa. Mi abuela cocina arroz.</p>
-<p>Ahora tú, copia y completa en tu cuaderno:</p>
-<p>Mi __________ se llama __________. Mi __________ es __________.</p>
-<p>Ejemplo para ellas: <i>Mi madre se llama Fatou. Mi madre es amable.</i></p>
-<button class="b4" onclick="hablar('Mi abuela se llama Awa. Mi abuela cocina arroz.','es-ES',0.75)">🔊 Escuchar frase modelo</button>
-<button class="b3" onclick="window.print()">🖨️ Imprimir esta ficha</button>
-</div>
-
+<div class="cuaderno"><h2>📓 MI FRASE</h2><p><b>Modelo:</b> Mi abuela se llama Awa. Mi abuela cocina arroz.</p><p>Mi __________ se llama __________. Mi __________ es __________.</p><button class="b4" onclick="hablar('Mi abuela se llama Awa. Mi abuela cocina arroz.','es-ES',0.75)">🔊 Escuchar frase modelo</button> <button class="b3" onclick="window.print()">🖨️ Imprimir</button></div>
 <script>
 function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
+function esVocal(c){return 'aeiouáéíóúü'.includes(c)}
+function esFuerte(c){return 'aeoáéó'.includes(c)}
+function esDebil(c){return 'iuüíú'.includes(c)}
+function silabearReal(pal){
+  let original=pal.toLowerCase(); let sinTilde=original.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  let silabas=[]; let actual=''; let i=0;
+  while(i<sinTilde.length){
+    actual+=sinTilde[i];
+    if(esVocal(sinTilde[i])){
+      let sig=sinTilde[i+1]||''; let origVocal=original[i]||'';
+      if((origVocal==='í'||origVocal==='ú') && esVocal(sig)){ silabas.push(actual); actual=''; i++; continue; }
+      if(esFuerte(sinTilde[i]) && esFuerte(sig)){ silabas.push(actual); actual=''; i++; continue; }
+      if(esVocal(sig)){ i++; continue; }
+      i++;
+      let cons=''; while(i<sinTilde.length && !esVocal(sinTilde[i])){ cons+=sinTilde[i]; i++; }
+      if(i>=sinTilde.length){ actual+=cons; break; }
+      if(cons.length===0){ silabas.push(actual); actual=''; }
+      else if(cons.length===1){ silabas.push(actual); actual=cons; }
+      else if(cons.length===2){
+        let ins=['br','bl','cr','cl','dr','fl','fr','gl','gr','pl','pr','tr','tl','ch','ll','rr'];
+        if(ins.includes(cons)){ silabas.push(actual); actual=cons; } else { silabas.push(actual+cons[0]); actual=cons[1]; }
+      } else { silabas.push(actual+cons.slice(0,-1)); actual=cons.slice(-1); }
+      continue;
+    }
+    i++;
+  }
+  if(actual) silabas.push(actual); return silabas;
+}
+function hablarSilabas(palabra){
+  speechSynthesis.cancel(); let sils=silabearReal(palabra.toLowerCase()); let idx=0;
+  function sig(){ if(idx>=sils.length) return; let u=new SpeechSynthesisUtterance(sils[idx]); u.lang='es-ES'; u.rate=0.6; u.onend=()=>{idx++; setTimeout(sig,220);}; speechSynthesis.speak(u); }
+  sig();
+}
 const DATA=[
-['👴','Abuelo','Le grand-père','a-bue-lo','A B U E L O'],
-['👵','Abuela','La grand-mère','a-bue-la','A B U E L A'],
-['👨','Padre','Le père','pa-dre','P A D R E'],
-['👩','Madre','La mère','ma-dre','M A D R E'],
-['👦','Hermano','Le frère','her-ma-no','H E R M A N O'],
-['👧','Hermana','La sœur','her-ma-na','H E R M A N A'],
-['👨','Tío','L’oncle','tí-o','T Í O'],
-['👩','Tía','La tante','tí-a','T Í A'],
+['👴','Abuelo','Le grand-père'],['👵','Abuela','La grand-mère'],
+['👨','Padre','Le père'],['👩','Madre','La mère'],
+['👦','Hermano','Le frère'],['👧','Hermana','La sœur'],
+['👨','Tío','L’oncle'],['👩','Tía','La tante'],
 ];
 let h='';
 DATA.forEach(d=>{
-h+=`<div class="card"><div class="emoji">${d[0]}</div><div class="es">${d[1]}</div><div class="fr">${d[2]}</div>
-<div class="sil">🔊 ${d[3]}</div><div class="letras">${d[4]}</div>
-<div><button class="b1" onclick="hablar('${d[1]}','es-ES',0.7)">🔊 ES lento</button><button class="b2" onclick="hablar('${d[2]}','fr-FR',0.7)">🔊 FR</button></div>
-<div><button class="b3" onclick="hablar('${d[3]}','es-ES',0.55)">🔊 Silabear</button><button class="b4" onclick="hablar('${d[1]}','es-ES',0.7)">🔊 Dictado: escribe sin mirar</button></div>
-<input placeholder="Escribe ${d[1]} sin mirar" oninput="if(this.value.toLowerCase().trim()==='${d[1].toLowerCase()}') this.nextElementSibling.textContent='✅ ¡Muy bien!'; else this.nextElementSibling.textContent=''"><div class="ok"></div></div>`;
+  let sils=silabearReal(d[1]);
+  let cajas=sils.map(s=>`<span onclick="hablar('${s}','es-ES',0.6)">${s}</span>`).join('');
+  h+=`<div class="card"><div class="emoji">${d[0]}</div><div class="es">${d[1]}</div><div class="fr">${d[2]}</div><div class="sil-box">${cajas}</div>
+  <div><button class="b1" onclick="hablar('${d[1]}','es-ES',0.7)">🔊 ES</button><button class="b2" onclick="hablar('${d[2]}','fr-FR',0.7)">🔊 FR</button><button class="b3" onclick="hablarSilabas('${d[1]}')">🔊 SILABEAR</button></div>
+  <input placeholder="Escribe ${d[1]} sin mirar" oninput="if(this.value.toLowerCase().trim()==='${d[1].toLowerCase()}') this.nextElementSibling.textContent='✅ ¡Muy bien!'; else this.nextElementSibling.textContent=''"><div class="ok"></div></div>`;
 });
 document.getElementById('all').innerHTML=h;
 </script>
