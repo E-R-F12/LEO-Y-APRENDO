@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MÉTODO - Todos los Bloques</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#FFF7ED;padding:16px}
+a.back{color:#C2410C;font-weight:700;text-decoration:none;background:#fff;padding:8px 14px;border-radius:999px;display:inline-block}
+h1{text-align:center;color:#1E3A8A;margin:14px 0 4px;font-size:28px}
+.sub{text-align:center;color:#555;margin-bottom:14px}
+.busca{max-width:900px;margin:0 auto 12px}
+.busca input{width:100%;padding:12px 16px;border:2px solid #FDE68A;border-radius:999px;font-size:18px;text-align:center}
+.tabs{max-width:900px;margin:0 auto 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tab{border:2px solid #2563EB;background:#fff;color:#1E3A8A;padding:9px 16px;border-radius:999px;font-weight:800;cursor:pointer}
+.tab.activo{background:#2563EB;color:#fff}
+.wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:2px solid #FDE68A;border-radius:18px;padding:16px;text-align:center;text-decoration:none;display:block}
+.card:hover{border-color:#2563EB;transform:scale(1.02)}
+.num{font-size:12px;background:#DC2626;color:#fff;padding:3px 10px;border-radius:999px;font-weight:800;display:inline-block}
+.emoji{font-size:48px;margin:6px 0}
+.titulo{font-size:20px;font-weight:900;color:#1E3A8A}
+.desc{font-size:14px;color:#666;margin:6px 0 10px}
+.btn{background:#059669;color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;display:inline-block}
+.vacio{text-align:center;color:#888;grid-column:1/-1;padding:30px;font-size:18px}
+</style>
+</head>
+<body>
+<a class="back" href="../index.html">← Volver al inicio</a>
+<h1>✏️ MÉTODO - LEO Y APRENDO</h1>
+<p class="sub">1. ESCUCHO → 2. DIGO → 3. ESCRIBO &nbsp;|&nbsp; Toca un bloque para abrirlo</p>
+
+<div class="busca"><input id="buscar" placeholder="🔍 Busca: familia, colores, España..." oninput="filtrar()"></div>
+
+<div class="tabs">
+<button class="tab activo" data-g="todos" onclick="cambiarTab(this)">📚 TODOS</button>
+<button class="tab" data-g="0-5" onclick="cambiarTab(this)">0 - 5</button>
+<button class="tab" data-g="6-10" onclick="cambiarTab(this)">6 - 10</button>
+<button class="tab" data-g="11-15" onclick="cambiarTab(this)">11 - 15</button>
+<button class="tab" data-g="16-19" onclick="cambiarTab(this)">16 - 19</button>
+</div>
+
+<div class="wrap" id="all"></div>
+
+<script>
+const BLOQUES=[
+[0,'🔤','Alfabeto / Bloque 0','Las letras, mi nombre','metodo-bloque-0-alfabeto.html','0-5'],
+[1,'👋','Saludos / Bloque 1','Hola, me llamo...','metodo-bloque-1-saludos.html','0-5'],
+[2,'🏠','Casa / Bloque 2','Mi casa es bonita','metodo-bloque-2-casa.html','0-5'],
+[3,'🍎','Comida / Bloque 3','Me gusta el pan','metodo-bloque-3-comida.html','0-5'],
+[4,'✏️','Escuela / Bloque 4','Mi escuela es bonita','metodo-bloque-4-escuela.html','0-5'],
+[5,'🐶','Animales / Bloque 5','Mi animal favorito es...','metodo-bloque-5-animales.html','0-5'],
+[6,'👨‍👩‍👧','Familia / Bloque 6','Mi familia es bonita','metodo-bloque-6-familia.html','6-10'],
+[7,'🏘️','Pueblo / Bloque 7','Mi pueblo es bonito','metodo-bloque-7-pueblo.html','6-10'],
+[8,'👕','Ropa / Bloque 8','Me gusta mi camisa','metodo-bloque-8-ropa.html','6-10'],
+[9,'✋','Cuerpo / Bloque 9','Mi mano es pequeña','metodo-bloque-9-cuerpo.html','6-10'],
+[10,'🔢','Números / Bloque 10','Tengo dos manos','metodo-bloque-10-numeros.html','6-10'],
+[11,'🕐','Horas / Bloque 11','Son las tres','metodo-bloque-11-horas.html','11-15'],
+[12,'🏙️','Ciudad / Bloque 12','Mi ciudad es grande','metodo-bloque-12-ciudad.html','11-15'],
+[13,'💶','Dinero / Bloque 13','El pan cuesta dos euros','metodo-bloque-13-dinero.html','11-15'],
+[14,'📅','Días, Meses, Estaciones / Bloque 14','Hoy es lunes','metodo-bloque-14-dias-meses-estaciones.html','11-15'],
+[15,'🙋','Presentaciones / Bloque 15','Hola, me llamo Awa','metodo-bloque-15-presentaciones.html','11-15'],
+[16,'🇪🇸','España / Bloque 16','Vivo en España','metodo-bloque-16-espana.html','16-19'],
+[17,'🌈','Colores / Bloque 17','Mi color favorito es...','metodo-bloque-17-colores.html','16-19'],
+[18,'🌍','Países / Bloque 18','Yo soy de Senegal','metodo-bloque-18-paises.html','16-19'],
+[19,'🚌','Medios de Transporte / Bloque 19','Voy en autobús','metodo-bloque-19-transporte.html','16-19'],
+];
+let grupoActual='todos';
+function pintar(){
+  let txt=document.getElementById('buscar').value.toLowerCase();
+  let h='';
+  BLOQUES.forEach(b=>{
+    if(grupoActual!=='todos' && b[5]!==grupoActual) return;
+    if(txt && !(b[2].toLowerCase().includes(txt) || b[3].toLowerCase().includes(txt))) return;
+    h+=`<a class="card" href="${b[4]}"><span class="num">BLOQUE ${b[0]}</span><div class="emoji">${b[1]}</div><div class="titulo">${b[2]}</div><div class="desc">${b[3]}</div><span class="btn">▶ Abrir</span></a>`;
+  });
+  document.getElementById('all').innerHTML = h || '<div class="vacio">No hay ningún bloque con ese nombre 😊</div>';
+}
+function cambiarTab(el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('activo'));
+  el.classList.add('activo');
+  grupoActual=el.dataset.g;
+  pintar();
+}
+function filtrar(){ pintar(); }
+pintar();
+</script>
+</body>
+</html>
