@@ -57,10 +57,7 @@ input{width:95%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-si
 <script>
 function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
 const DATA=[
-['👩‍🏫','Profesora','La maîtresse'],['🧒','Alumno','L’élève'],
-['📚','Libro','Le livre'],['✏️','Lápiz','Le crayon'],
-['🪑','Mesa','La table'],['🪑','Silla','La chaise'],
-['🎒','Mochila','Le sac à dos'],['📋','Pizarra','Le tableau'],
+['👩‍🏫','Profesora','La maîtresse'],['👨‍🏫','Profesor','Le maître'],['🧒','Alumno','L’élève'],['👧','Alumna','L’élève'],['📚','Libro','Le livre'],['✏️','Lápiz','Le crayon'],['🖊️','Bolígrafo','Le stylo'],['🧽','Goma','La gomme'],['📏','Regla','La règle'],['🎒','Mochila','Le sac à dos'],['🪑','Mesa','La table'],['🪑','Silla','La chaise'],['📋','Pizarra','Le tableau'],['🖍️','Tiza','La craie'],['📓','Cuaderno','Le cahier'],['✂️','Tijeras','Les ciseaux'],['🧴','Pegamento','La colle'],['🎨','Colores','Les couleurs'],['🗺️','Mapa','La carte'],['💻','Ordenador','L’ordinateur'],['🏫','Clase','La classe'],['🌳','Patio','La cour'],['📚','Biblioteca','La bibliothèque'],['🏃','Gimnasio','Le gymnase'],['📝','Examen','L’examen'],['📚','Deberes','Les devoirs'],['❓','Pregunta','La question'],['✅','Respuesta','La réponse'],['🧒','Amigo','L’ami'],['👧','Amiga','L’amie'],
 ];
 let h='';
 DATA.forEach(d=>{
