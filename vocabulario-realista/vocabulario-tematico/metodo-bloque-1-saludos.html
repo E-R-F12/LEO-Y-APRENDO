@@ -56,10 +56,7 @@ input{width:95%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-si
 <script>
 function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
 const DATA=[
-['👋','Hola','Bonjour'],['🌅','Buenos días','Bonjour'],
-['🌇','Buenas tardes','Bon après-midi'],['👋','Adiós','Au revoir'],
-['🙏','Gracias','Merci'],['🤲','Por favor','S’il vous plaît'],
-['🙏','Perdón','Pardon'],['😊','¿Cómo estás?','Comment vas-tu ?'],
+['👋','Hola','Bonjour'],['🌅','Buenos días','Bonjour'],['🌇','Buenas tardes','Bon après-midi'],['🌙','Buenas noches','Bonne nuit'],['👋','Adiós','Au revoir'],['👋','Hasta luego','À plus tard'],['📅','Hasta mañana','À demain'],['🙏','Gracias','Merci'],['❤️','Muchas gracias','Merci beaucoup'],['😊','De nada','De rien'],['🤲','Por favor','S’il vous plaît'],['🙏','Perdón','Pardon'],['😔','Lo siento','Je suis désolé'],['😊','¿Cómo estás?','Comment vas-tu ?'],['😊','Muy bien','Très bien'],['😞','Mal','Mal'],['🙋','¿Cómo te llamas?','Comment tu t’appelles ?'],['🙋','Me llamo','Je m’appelle'],['😊','Encantado','Enchanté'],['🏠','Bienvenido','Bienvenue'],['🏠','Bienvenida','Bienvenue'],['🎉','Felicidades','Félicitations'],['🎂','Feliz cumpleaños','Joyeux anniversaire'],['🍀','Buena suerte','Bonne chance'],['🥂','Salud','Santé'],['👍','Bien','Bien'],['👋','¿Qué tal?','Quoi de neuf ?'],['👋','Hola de nuevo','Rebonjour'],['👋','Hasta pronto','À bientôt'],['❤️','Cuídate','Prends soin de toi'],
 ];
 let h='';
 DATA.forEach(d=>{
