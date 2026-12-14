@@ -55,10 +55,7 @@ input{width:95%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-si
 <script>
 function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
 const DATA=[
-['🐶','Perro','Le chien'],['🐱','Gato','Le chat'],
-['🦁','León','Le lion'],['🐘','Elefante','L’éléphant'],
-['🐦','Pájaro','L’oiseau'],['🐴','Caballo','Le cheval'],
-['🐄','Vaca','La vache'],['🐒','Mono','Le singe'],
+['🐶','Perro','Le chien'],['🐱','Gato','Le chat'],['🦁','León','Le lion'],['🐘','Elefante','L’éléphant'],['🐦','Pájaro','L’oiseau'],['🐴','Caballo','Le cheval'],['🐄','Vaca','La vache'],['🐒','Mono','Le singe'],['🐰','Conejo','Le lapin'],['🐭','Ratón','La souris'],['🐔','Gallina','La poule'],['🐓','Gallo','Le coq'],['🐷','Cerdo','Le cochon'],['🦆','Pato','Le canard'],['🐸','Rana','La grenouille'],['🐟','Pez','Le poisson'],['🐍','Serpiente','Le serpent'],['🐢','Tortuga','La tortue'],['🦋','Mariposa','Le papillon'],['🐝','Abeja','L’abeille'],['🐻','Oso','L’ours'],['🐯','Tigre','Le tigre'],['🐺','Lobo','Le loup'],['🦓','Cebra','Le zèbre'],['🦒','Jirafa','La girafe'],['🐫','Camello','Le chameau'],['🫏','Burro','L’âne'],['🐐','Cabra','La chèvre'],['🐑','Oveja','Le mouton'],['🦁','Leona','La lionne'],
 ];
 let h='';
 DATA.forEach(d=>{
