@@ -55,10 +55,7 @@ input{width:95%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-si
 <script>
 function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
 const DATA=[
-['👕','Camisa','La chemise'],['👖','Pantalón','Le pantalon'],
-['👗','Vestido','La robe'],['👟','Zapato','La chaussure'],
-['👚','Camiseta','Le t-shirt'],['👗','Falda','La jupe'],
-['🧥','Chaqueta','La veste'],['🧢','Gorra','La casquette'],
+['👕','Camisa','La chemise'],['👖','Pantalón','Le pantalon'],['👗','Vestido','La robe'],['👟','Zapato','La chaussure'],['👚','Camiseta','Le t-shirt'],['👗','Falda','La jupe'],['🧥','Chaqueta','La veste'],['🧢','Gorra','La casquette'],['🎩','Sombrero','Le chapeau'],['🧥','Abrigo','Le manteau'],['🧣','Bufanda','L’écharpe'],['🧤','Guantes','Les gants'],['🧦','Calcetines','Les chaussettes'],['🥾','Botas','Les bottes'],['🩴','Sandalias','Les sandales'],['🩱','Pijama','Le pyjama'],['👔','Corbata','La cravate'],['🪢','Cinturón','La ceinture'],['👜','Bolso','Le sac'],['🎒','Mochila','Le sac à dos'],['💍','Anillo','La bague'],['👂','Pendientes','Les boucles d’oreilles'],['📿','Collar','Le collier'],['⌚','Reloj','La montre'],['👓','Gafas','Les lunettes'],['🤵','Traje','Le costume'],['🧶','Jersey','Le pull'],['🧥','Sudadera','Le sweat'],['🩳','Shorts','Le short'],['🩱','Bañador','Le maillot'],
 ];
 let h='';
 DATA.forEach(d=>{
