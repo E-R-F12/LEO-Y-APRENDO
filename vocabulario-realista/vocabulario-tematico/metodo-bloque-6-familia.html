@@ -18,6 +18,16 @@ button{border:0;border-radius:999px;padding:8px 12px;font-weight:700;cursor:poin
 input{width:95%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-size:18px;text-align:center;margin-top:8px}
 .ok{font-weight:800;color:#059669;min-height:20px}
 .cuaderno{max-width:900px;margin:18px auto;background:#fff;border-radius:18px;padding:16px;border:2px dashed #F59E0B;text-align:center}
+.cuaderno h2{color:#1E3A8A}
+.frase{font-size:20px;line-height:2.1;margin:12px 0}
+.hueco{display:inline-block;min-width:110px;border-bottom:3px dashed #F59E0B;color:#1E3A8A;font-weight:800;padding:0 6px;cursor:pointer;background:#FFFBEB;border-radius:8px}
+.hueco.activo{background:#FDE68A;outline:2px solid #EA580C}
+.banco{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chip{background:#EFF6FF;border:2px solid #2563EB;color:#1E3A8A;padding:7px 12px;border-radius:999px;font-weight:700;cursor:pointer}
+.chip.nombre{background:#FFF7ED;border-color:#EA580C;color:#9A3412}
+.chip.adj{background:#ECFDF5;border-color:#059669;color:#065F46}
+#completa{display:none}
+.resultado{font-weight:800;color:#059669;min-height:22px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -25,7 +35,31 @@ input{width:95%;padding:10px;border:2px solid #FDE68A;border-radius:10px;font-si
 <h1>✏️ MÉTODO - MI FAMILIA</h1>
 <p class="sub">1. ESCUCHO → 2. DIGO → 3. ESCRIBO</p>
 <div class="wrap" id="all"></div>
-<div class="cuaderno"><h2>📓 MI FRASE</h2><p><b>Modelo:</b> Mi abuela se llama Awa. Mi abuela cocina arroz.</p><p>Mi __________ se llama __________. Mi __________ es __________.</p><button class="b4" onclick="hablar('Mi abuela se llama Awa. Mi abuela cocina arroz.','es-ES',0.75)">🔊 Escuchar frase modelo</button> <button class="b3" onclick="window.print()">🖨️ Imprimir</button></div>
+
+<div class="cuaderno">
+<h2>📓 MI FRASE</h2>
+<p><b>Modelo:</b> Mi abuela se llama Awa. Mi abuela cocina arroz.</p>
+<button class="b4" onclick="hablar('Mi abuela se llama Awa. Mi abuela cocina arroz.','es-ES',0.75)">🔊 Escuchar frase modelo</button>
+<button class="b3" onclick="mostrarCompleta()">✏️ Completa la frase</button>
+
+<div id="completa">
+<p style="margin-top:12px;color:#555">Toca un hueco <b>_____</b> y luego toca una palabra de abajo para ponerla.</p>
+
+<div class="frase">Mi <span class="hueco" data-id="f1" onclick="activar(this)">_____</span> se llama <span class="hueco" data-id="n1" onclick="activar(this)">_____</span>.</div>
+<div class="frase">Mi <span class="hueco" data-id="f2" onclick="activar(this)">_____</span> es <span class="hueco" data-id="a1" onclick="activar(this)">_____</span>.</div>
+
+<div class="banco" id="bancoFam"></div>
+<div class="banco" id="bancoNom"></div>
+<div class="banco" id="bancoAdj"></div>
+
+<button class="b3" onclick="comprobarFrase()">✅ Comprobar mi frase</button>
+<button class="b1" onclick="escucharMiFrase()">🔊 Escuchar MI frase</button>
+<button class="b2" onclick="borrarFrase()">🗑️ Borrar y empezar otra vez</button>
+<div class="resultado" id="resFrase"></div>
+<p style="font-size:13px;color:#888">Si quieres escribir a mano, escribe en el hueco: haz doble clic en el hueco y escribe.</p>
+</div>
+</div>
+
 <script>
 function hablar(t,l,r){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=r||0.7;speechSynthesis.speak(u);}
 const DATA=[
@@ -41,6 +75,72 @@ h+=`<div class="card"><div class="emoji">${d[0]}</div><div class="es">${d[1]}</d
 <input placeholder="Escribe ${d[1]} sin mirar" oninput="if(this.value.toLowerCase().trim()==='${d[1].toLowerCase()}') this.nextElementSibling.textContent='✅ ¡Muy bien!'; else this.nextElementSibling.textContent=''"><div class="ok"></div></div>`;
 });
 document.getElementById('all').innerHTML=h;
+
+// --- COMPLETA LA FRASE ---
+let activo=null;
+function mostrarCompleta(){
+  let c=document.getElementById('completa');
+  c.style.display = c.style.display==='block' ? 'none' : 'block';
+  if(c.style.display==='block'){
+    // Banco de palabras
+    document.getElementById('bancoFam').innerHTML = ['Abuela','Madre','Padre','Hermana','Hermano','Tía','Tío','Abuelo'].map(p=>`<span class="chip" onclick="ponerPalabra('${p}')">${p}</span>`).join('');
+    document.getElementById('bancoNom').innerHTML = ['Awa','Fatou','Mamadou','Aïcha','Ibrahima','Mariama'].map(p=>`<span class="chip nombre" onclick="ponerPalabra('${p}')">${p}</span>`).join('');
+    document.getElementById('bancoAdj').innerHTML = ['amable','buena','fuerte','alegre','cariñosa','grande'].map(p=>`<span class="chip adj" onclick="ponerPalabra('${p}')">${p}</span>`).join('');
+    // Activar el primer hueco
+    activar(document.querySelector('.hueco'));
+  }
+}
+function activar(el){
+  document.querySelectorAll('.hueco').forEach(x=>x.classList.remove('activo'));
+  el.classList.add('activo'); activo=el;
+  document.getElementById('resFrase').textContent='';
+}
+function ponerPalabra(pal){
+  if(!activo) activar(document.querySelector('.hueco'));
+  activo.textContent=pal;
+  activo.dataset.valor=pal;
+  // Pasar automáticamente al siguiente hueco vacío
+  let huecos=[...document.querySelectorAll('.hueco')];
+  let idx=huecos.indexOf(activo);
+  let siguiente=huecos.slice(idx+1).find(x=>!x.dataset.valor);
+  if(siguiente) activar(siguiente);
+  else { document.querySelectorAll('.hueco').forEach(x=>x.classList.remove('activo')); activo=null; }
+}
+function getFrase(){
+  let f1=document.querySelector('[data-id="f1"]').dataset.valor||'_____';
+  let n1=document.querySelector('[data-id="n1"]').dataset.valor||'_____';
+  let f2=document.querySelector('[data-id="f2"]').dataset.valor||'_____';
+  let a1=document.querySelector('[data-id="a1"]').dataset.valor||'_____';
+  return {f1,n1,f2,a1, texto:`Mi ${f1} se llama ${n1}. Mi ${f2} es ${a1}.`};
+}
+function comprobarFrase(){
+  let f=getFrase();
+  if(!f.f1 || f.f1==='_____' || !f.n1 || f.n1==='_____' || !f.f2 || f.f2==='_____' || !f.a1 || f.a1==='_____'){
+    document.getElementById('resFrase').textContent='⚠️ Te falta algún hueco. Toca el hueco y elige una palabra.';
+    document.getElementById('resFrase').style.color='#DC2626'; return;
+  }
+  if(f.f1.toLowerCase()!==f.f2.toLowerCase()){
+    document.getElementById('resFrase').textContent='⚠️ ¡Casi! En las dos frases tiene que ser la misma persona: si es Mi abuela... Mi abuela es...';
+    document.getElementById('resFrase').style.color='#EA580C'; return;
+  }
+  document.getElementById('resFrase').textContent='✅ ¡Muy bien! Tu frase es: '+f.texto;
+  document.getElementById('resFrase').style.color='#059669';
+}
+function escucharMiFrase(){
+  let f=getFrase(); hablar(f.texto,'es-ES',0.7);
+}
+function borrarFrase(){
+  document.querySelectorAll('.hueco').forEach(x=>{x.textContent='_____'; delete x.dataset.valor; x.classList.remove('activo');});
+  document.getElementById('resFrase').textContent='';
+  activar(document.querySelector('.hueco'));
+}
+// Doble clic para escribir a mano en el hueco
+document.querySelectorAll('.hueco').forEach(el=>{
+  el.addEventListener('dblclick',()=>{
+    let txt=prompt('Escribe la palabra para este hueco:', el.dataset.valor||'');
+    if(txt){ el.textContent=txt.trim(); el.dataset.valor=txt.trim(); }
+  });
+});
 </script>
 </body>
 </html>
