@@ -77,9 +77,7 @@ function render(){
    h+=`<h3>🔗 JUEGO 1 - Une cada PALABRA con su IMAGEN</h3><p>1️⃣ Pulsa la palabra 🔊 se escucha &nbsp; 2️⃣ Pulsa su imagen</p><div class="unir"><div class="col"><b>PALABRA 🔊</b>${pals.map((p,i)=>`<div class="palabra" id="p${i}" onclick="eligePal(${i},'${p[0]}')">${p[0]} 🔊</div>`).join("")}</div><div class="col"><b>IMAGEN</b>${imgs.map((p,i)=>`<div class="imagen" id="i${i}" onclick="eligeImg(${i},'${p[0]}')">${p[1]}</div>`).join("")}</div></div><p id="msgUnir">Pulsa una palabra para escucharla</p>`;
  }
  if(juego=="ruleta"){
-   // Ruleta con 6 huecos: si la familia tiene 5, repetimos la primera para completar 6
    let fam = d.familia.length==5 ? [...d.familia, d.familia[0]] : d.familia;
-   // Si familia tiene 2 (QUE-QUI) la repetimos para 6 huecos
    while(fam.length<6) fam=[...fam, ...d.familia];
    fam=fam.slice(0,6);
    window._famRuleta=fam;
@@ -101,21 +99,20 @@ function comprobarUnir(){
   if(selPal.pal==selImg.pal){ document.getElementById("p"+selPal.i).classList.add("ok"); document.getElementById("i"+selImg.i).classList.add("ok"); puntos+=10; parejas++; hablar("Muy bien, "+selPal.pal); document.getElementById("msgUnir").innerHTML=`🎉 ¡MUY BIEN! ${selPal.pal} +10 puntos`; selPal=null; selImg=null; if(parejas==4) setTimeout(()=>{ alert("🎉 ¡HAS UNIDO TODAS!"); },500); }
   else { document.getElementById("msgUnir").innerHTML=`😊 Esa no es, inténtalo otra vez`; let p=selPal, im=selImg; setTimeout(()=>{ document.getElementById("p"+p.i).classList.remove("sel"); document.getElementById("i"+im.i).classList.remove("sel"); },600); selPal=null; selImg=null; }
 }
-// --- RULETA CORREGIDA: la palabra sale de la sílaba que marca la flecha ---
+// --- RULETA CORREGIDA 2: la flecha está ARRIBA (270º) ---
 function girarRuleta(){
   let fam = window._famRuleta;
-  // 1. Elegimos qué casilla va a quedar bajo la flecha
   let indiceTocada = Math.floor(Math.random()*fam.length);
   silabaTocada = fam[indiceTocada];
-  // 2. Calculamos el giro para que esa casilla quede arriba (flecha)
-  // Cada casilla ocupa 60º, el centro de la casilla 0 está a 30º. Para llevar la casilla X arriba, giramos 360 - (X*60+30)
-  let giroExacto = 360 - (indiceTocada*60 + 30) + 15; // +15 para que no quede justo en el borde
-  angulo = angulo + 360*5 + giroExacto - (angulo % 360);
-  if(angulo < 360*5) angulo += 360*5;
+  // Cada casilla i tiene su centro en i*60+30 grados contando desde la derecha, en sentido horario.
+  // La flecha está arriba = 270 grados. Para que la casilla i quede arriba: giro final = 270 - (i*60+30) = 240 - i*60
+  let giroFinalDeseado = (240 - indiceTocada*60 + 360*10) % 360;
+  let restoActual = ((angulo % 360) + 360) % 360;
+  let delta = (giroFinalDeseado - restoActual + 360) % 360 + 360*5; // 5 vueltas completas + ajuste exacto
+  angulo = angulo + delta;
   document.getElementById("ruleta").style.transform=`rotate(${angulo}deg)`;
   document.getElementById("resRuleta").innerHTML=`🎡 Girando...`;
   setTimeout(()=>{
-    // 3. Buscamos solo palabras que empiezan por esa sílaba
     let opciones = DATA[actual].items.filter(p=>p[2]==silabaTocada);
     if(opciones.length==0) opciones = DATA[actual].items.filter(p=>p[0].startsWith(silabaTocada.substring(0,2)));
     if(opciones.length==0) opciones = DATA[actual].items;
