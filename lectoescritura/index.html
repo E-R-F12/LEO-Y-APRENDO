@@ -3,62 +3,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEO Y APRENDO - Lectoescritura con Juegos</title>
+<title>LEO Y APRENDO - Lectoescritura</title>
 <style>
 *{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#FFF8E1;margin:0;text-align:center}
-header{background:#E91E63;color:white;padding:20px} header h1{margin:0;font-size:32px}
+header{background:#E91E63;color:white;padding:20px} header h1{margin:0;font-size:30px}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:15px}
 .tab{padding:12px 20px;border:none;border-radius:20px;background:white;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 2px 5px #ccc}
 .tab.active{background:#E91E63;color:white}
-.card{background:white;margin:15px auto;max-width:800px;padding:20px;border-radius:20px;box-shadow:0 3px 10px #ddd}
-h2{color:#E91E63} .big{font-size:64px;font-weight:bold;color:#1a3a8f}
-button{padding:12px 20px;font-size:18px;border:none;border-radius:12px;background:#00A651;color:white;cursor:pointer;margin:5px}
+.card{background:white;margin:15px auto;max-width:850px;padding:20px;border-radius:20px;box-shadow:0 3px 10px #ddd}
+h2{color:#E91E63} .big{font-size:60px;font-weight:bold;color:#1a3a8f}
+button{padding:13px 22px;font-size:18px;border:none;border-radius:12px;background:#00A651;color:white;cursor:pointer;margin:5px}
 button.yellow{background:#FFC107;color:#333} button.pink{background:#E91E63}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-.opt{background:#f0f0f0;padding:18px;font-size:26px;border-radius:12px;cursor:pointer;border:3px solid transparent}
-.opt.correct{background:#c8e6c9;border-color:green} .opt.wrong{background:#ffcdd2}
+.audio{font-size:42px;cursor:pointer}
+/* JUEGO 1 - UNIR */
+.unir{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:15px 0}
+.col{display:flex;flex-direction:column;gap:10px}
+.palabra{background:#FFE0EC;padding:18px;font-size:26px;font-weight:bold;border-radius:14px;cursor:pointer;border:3px solid transparent}
+.imagen{background:#E0F2F1;padding:18px;font-size:38px;border-radius:14px;cursor:pointer;border:3px solid transparent}
+.sel{border-color:#E91E63!important;background:#F8BBD0}
+.ok{background:#C8E6C9!important;border-color:green!important}
+.wrong{animation:shake .3s} @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* RULETA */
+.ruleta-wrap{position:relative;width:300px;height:300px;margin:20px auto}
+#ruleta{width:300px;height:300px;border-radius:50%;border:8px solid #1a3a8f;transition:transform 3s cubic-bezier(.15,.9,.25,1);position:relative;overflow:hidden;background:conic-gradient(#FFCDD2 0 60deg,#C8E6C9 60deg 120deg,#BBDEFB 120deg 180deg,#FFF9C4 180deg 240deg,#E1BEE7 240deg 300deg,#FFE0B2 300deg 360deg)}
+#ruleta span{position:absolute;left:50%;top:50%;font-size:22px;font-weight:bold;transform-origin:0 0}
+.flecha{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:40px;z-index:2}
+.res-ruleta{font-size:28px;font-weight:bold;color:#1a3a8f;min-height:90px}
 .memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
-.mem{height:90px;background:#1a3a8f;color:white;font-size:28px;display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer}
+.mem{height:90px;background:#1a3a8f;color:white;font-size:24px;display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer}
 .mem.open{background:#FFC107;color:#333} .mem.done{background:#00A651;color:white}
-.audio{font-size:40px;cursor:pointer} .score{font-size:22px;font-weight:bold;color:#00A651}
+.score{font-size:22px;font-weight:bold;color:#00A651}
 </style>
 </head>
 <body>
-<header><h1>🔤 LEO Y APRENDO - LECTOESCRITURA</h1><p>Elige sílaba, escucha 🔊 y juega 🎮 - Los mismos 3 juegos en todos</p></header>
+<header><h1>🔤 LEO Y APRENDO - LECTOESCRITURA</h1><p>Une palabra con imagen 🔊 y gira la ruleta 🎡</p></header>
 <div class="tabs" id="tabs"></div>
 <div class="card" id="main"></div>
-<div class="card"><h2>🖨️ FICHAS PARA IMPRIMIR</h2><button class="yellow" onclick="window.print()">🖨️ IMPRIMIR FICHA</button></div>
+<div class="card"><h2>🖨️ FICHAS</h2><button class="yellow" onclick="window.print()">🖨️ IMPRIMIR FICHA</button></div>
 <script>
 const DATA={
-"GA":{pal:[["GA","🐱 GATO"],["GA","🍇 UVA - GA"],["GO","🦁 LEÓN - GO"],["GU","🐛 GUSANO"]],ej:"GA - TO",emo:"🐱"},
-"MA":{pal:[["MA","🤚 MANO"],["MA","🏠 CAMA"],["ME","🍈 MELÓN"],["MI","🐱 MIMI"]],ej:"MA - NO",emo:"🤚"},
-"NA":{pal:[["NA","👃 NARIZ"],["NA","🍌 PLÁTANO"],["NE","👦 NENE"],["NI","👧 NIÑA"]],ej:"NA - RIZ",emo:"👃"},
-"SA":{pal:[["SA","☀️ SOL"],["SA","🧦 CALCETÍN"],["SE","🪑 SILLA"],["SI","🏠 CASA"]],ej:"SA - PO",emo:"☀️"},
-"TA":{pal:[["TA","🐢 TORTUGA"],["TA","🍰 TARTA"],["TE","☕ TÉ"],["TI","🐯 TIGRE"]],ej:"TA - ZA",emo:"🐢"},
-"VA":{pal:[["VA","🐄 VACA"],["VA","⛵ BARCO"],["VE","🚲 BICI"],["VI","🎻 VIOLÍN"]],ej:"VA - CA",emo:"🐄"},
-"YA":{pal:[["YA","⛵ YATE"],["YA","🥚 YEMA"],["YE","🪁 COMETA"],["YO","🙋 YO"]],ej:"YA - TE",emo:"⛵"},
-"ZA":{pal:[["ZA","👟 ZAPATO"],["ZA","🥕 ZANAHORIA"],["ZE","🦓 CEBRA"],["ZI","🍕 PIZZA"]],ej:"ZA - PA - TO",emo:"👟"},
-"GÜE":{pal:[["GÜE","🐧 PINGÜINO"],["GÜE","🪶 CIGÜEÑA"],["GÜI","🐖 PINGÜI"]],ej:"PIN - GÜI - NO",emo:"🐧"},
-"ÑA":{pal:[["ÑA","👧 NIÑA"],["ÑA","🕷️ ARAÑA"],["ÑE","👶 MUÑECO"],["ÑO","👦 NIÑO"]],ej:"A - RA - ÑA",emo:"🕷️"}
+"GA":{items:[["GATO","🐱"],["GATA","🐱"],["GOTA","💧"],["GUISO","🍲"]],ej:"GA - TO"},
+"MA":{items:[["MANO","🤚"],["MAMA","👩"],["MESA","🪑"],["MONO","🐵"]],ej:"MA - NO"},
+"NA":{items:[["NARIZ","👃"],["NENE","👦"],["NUBE","☁️"],["NIDO","🪹"]],ej:"NA - RIZ"},
+"SA":{items:[["SAPO","🐸"],["SOL","☀️"],["SOPA","🍲"],["SILLA","🪑"]],ej:"SA - PO"},
+"TA":{items:[["TARTA","🍰"],["TORTUGA","🐢"],["TIGRE","🐯"],["TÉ","☕"]],ej:"TA - ZA"},
+"VA":{items:[["VACA","🐄"],["VELA","🕯️"],["VASO","🥛"],["VIOLÍN","🎻"]],ej:"VA - CA"},
+"YA":{items:[["YATE","⛵"],["YEMA","🥚"],["YOGUR","🥄"],["YOYÓ","🪀"]],ej:"YA - TE"},
+"ZA":{items:[["ZAPATO","👟"],["ZANAHORIA","🥕"],["ZORRO","🦊"],["ZUMO","🧃"]],ej:"ZA - PA - TO"},
+"GÜE":{items:[["PINGÜINO","🐧"],["CIGÜEÑA","🪶"],["AGÜITA","💧"],["JUGÜETE","🧸"]],ej:"PIN - GÜI - NO"},
+"ÑA":{items:[["ARAÑA","🕷️"],["NIÑA","👧"],["MUÑECO","👶"],["CABAÑA","🏠"]],ej:"A - RA - ÑA"}
 };
-let actual="GA", juego="empareja", puntos=0, memoria=[], first=null, lock=false;
-function renderTabs(){ document.getElementById("tabs").innerHTML=Object.keys(DATA).map(k=>`<button class="tab ${k==actual?'active':''}" onclick="setSilaba('${k}')">${k}</button>`).join(""); }
-function setSilaba(s){ actual=s; juego="empareja"; renderTabs(); render(); }
+let actual="GA", juego="unir", puntos=0, selPal=null, selImg=null, parejas=0, memoria=[], first=null, lock=false, angulo=0;
 function hablar(t){ let u=new SpeechSynthesisUtterance(t); u.lang="es-ES"; u.rate=0.8; speechSynthesis.speak(u); }
+function renderTabs(){ document.getElementById("tabs").innerHTML=Object.keys(DATA).map(k=>`<button class="tab ${k==actual?'active':''}" onclick="setSilaba('${k}')">${k}</button>`).join(""); }
+function setSilaba(s){ actual=s; juego="unir"; selPal=null; selImg=null; parejas=0; renderTabs(); render(); }
+function setJuego(j){ juego=j; if(j=="memoria") memoria=[]; render(); }
+
 function render(){
  const d=DATA[actual];
- let h=`<h2>Sílaba ${actual}</h2><div class="big">${actual} ${d.emo}</div><p style="font-size:24px">${d.ej}</p><div class="audio" onclick="hablar('${actual}')">🔊 ESCUCHA ${actual}</div><p>⭐ Puntos: <span class="score">${puntos}</span></p><div><button onclick="setJuego('empareja')">🎯 JUEGO 1 - Empareja</button><button class="yellow" onclick="setJuego('ruleta')">🎡 JUEGO 2 - Ruleta</button><button class="pink" onclick="setJuego('memoria')">🧠 JUEGO 3 - Memoria</button></div><hr>`;
- if(juego=="empareja"){ let ops=[...d.pal].sort(()=>Math.random()-0.5).slice(0,4); h+=`<h3>🎯 JUEGO 1 - Empareja: ¿Qué dibujo es con ${actual}?</h3><div class="grid">`+ops.map(o=>`<div class="opt" onclick="check(this,'${o[0]}')">${o[1]}</div>`).join("")+`</div><p id="msg">Pulsa el dibujo correcto</p>`; }
- if(juego=="ruleta"){ h+=`<h3>🎡 JUEGO 2 - Ruleta de ${actual}</h3><div style="font-size:90px" id="ruleta">❓</div><button onclick="girar()">🎡 ¡GIRAR RULETA!</button><p id="msg">Pulsa GIRAR y di en voz alta qué es</p>`; }
- if(juego=="memoria"){ if(memoria.length==0) crearMemoria(); h+=`<h3>🧠 JUEGO 3 - Memoria: Busca la pareja</h3><div class="memory">`+memoria.map((c,i)=>`<div class="mem ${c.open||c.done?'open':''} ${c.done?'done':''}" onclick="voltear(${i})">${c.open||c.done?c.txt:'❓'}</div>`).join("")+`</div><button onclick="resetMemoria()">🔄 Otra vez</button>`; }
+ let h=`<h2>Sílaba ${actual}</h2><div class="big">${actual}</div><p style="font-size:24px">${d.ej}</p><div class="audio" onclick="hablar('${actual}')">🔊 ESCUCHA ${actual}</div><p>⭐ Puntos: <span class="score">${puntos}</span> | ✅ Unidas: ${parejas}/4</p>
+ <div><button onclick="setJuego('unir')">🔗 JUEGO 1 - Unir palabra e imagen</button><button class="yellow" onclick="setJuego('ruleta')">🎡 JUEGO 2 - Ruleta</button><button class="pink" onclick="setJuego('memoria')">🧠 JUEGO 3 - Memoria</button></div><hr>`;
+
+ if(juego=="unir"){
+   let pals=[...d.items].sort(()=>Math.random()-0.5);
+   let imgs=[...d.items].sort(()=>Math.random()-0.5);
+   h+=`<h3>🔗 JUEGO 1 - Une cada PALABRA con su IMAGEN</h3><p>1️⃣ Pulsa la palabra 🔊 se escucha &nbsp; 2️⃣ Pulsa su imagen</p><div class="unir"><div class="col"><b>PALABRA 🔊</b>${pals.map((p,i)=>`<div class="palabra" id="p${i}" onclick="eligePal(${i},'${p[0]}','${p[1]}')">${p[0]} 🔊</div>`).join("")}</div><div class="col"><b>IMAGEN</b>${imgs.map((p,i)=>`<div class="imagen" id="i${i}" onclick="eligeImg(${i},'${p[0]}')">${p[1]}</div>`).join("")}</div></div><p id="msgUnir">Pulsa una palabra para escucharla</p>`;
+   window._pals=pals; window._imgs=imgs;
+ }
+ if(juego=="ruleta"){
+   // Ruleta con 6 sectores: sílabas de la familia
+   let silabas = [actual, actual, actual, "MA","SA","TA"]; // se repite para que siempre pueda salir la actual
+   h+=`<h3>🎡 JUEGO 2 - Ruleta: ¿Qué sílaba te toca?</h3>
+   <div class="ruleta-wrap"><div class="flecha">⬇️</div><div id="ruleta">${["GA","MA","NA","SA","TA","VA"].map((s,i)=>`<span style="transform:rotate(${i*60+30}deg) translate(105px) rotate(90deg)">${s}</span>`).join("")}</div></div>
+   <button class="yellow" onclick="girarRuleta()">🎡 ¡GIRAR RULETA!</button>
+   <div class="res-ruleta" id="resRuleta">Pulsa GIRAR y di la sílaba y la palabra en voz alta</div>
+   <button onclick="hablar('Te ha tocado '+actual)">🔊 Escuchar otra vez</button>`;
+ }
+ if(juego=="memoria"){
+   if(memoria.length==0) crearMemoria();
+   h+=`<h3>🧠 JUEGO 3 - Memoria: Une palabra e imagen</h3><div class="memory">`+memoria.map((c,i)=>`<div class="mem ${c.open||c.done?'open':''} ${c.done?'done':''}" onclick="voltear(${i})">${c.open||c.done?c.txt:'❓'}</div>`).join("")+`</div><button onclick="resetMemoria()">🔄 Otra vez</button><p>Pulsa una carta, escucha 🔊 y busca su pareja</p>`;
+ }
  document.getElementById("main").innerHTML=h;
 }
-function setJuego(j){ juego=j; if(j=="memoria") memoria=[]; render(); }
-function check(el,sil){ if(sil==actual||sil[0]==actual[0]){ el.classList.add("correct"); puntos+=10; document.getElementById("msg").innerHTML="🎉 ¡MUY BIEN! +10 puntos"; hablar("Muy bien"); } else { el.classList.add("wrong"); document.getElementById("msg").innerHTML="😊 Casi, inténtalo otra vez"; } }
-function girar(){ const d=DATA[actual]; let p=d.pal[Math.floor(Math.random()*d.pal.length)]; document.getElementById("ruleta").textContent=p[1].split(" ")[0]; document.getElementById("msg").innerHTML=`¿Qué palabra es? ¡Es ${p[1]}! Di: <b>${p[0]}</b> 🔊`; hablar(p[1]); }
-function crearMemoria(){ let cartas=[]; DATA[actual].pal.slice(0,4).forEach(p=>{ cartas.push({txt:p[0],par:p[1],open:false,done:false}); cartas.push({txt:p[1],par:p[1],open:false,done:false}); }); memoria=cartas.sort(()=>Math.random()-0.5); }
+// JUEGO 1 LOGICA
+function eligePal(i,pal,emo){
+  hablar(pal); selPal={i,pal}; document.querySelectorAll(".palabra").forEach(e=>e.classList.remove("sel")); document.getElementById("p"+i).classList.add("sel");
+  document.getElementById("msgUnir").innerHTML=`Has elegido <b>${pal}</b> 🔊 Ahora pulsa su imagen ${emo} ¿cuál es?`;
+  comprobarUnir();
+}
+function eligeImg(i,pal){
+  selImg={i,pal}; document.querySelectorAll(".imagen").forEach(e=>e.classList.remove("sel")); document.getElementById("i"+i).classList.add("sel");
+  comprobarUnir();
+}
+function comprobarUnir(){
+  if(!selPal||!selImg) return;
+  if(selPal.pal==selImg.pal){
+    document.getElementById("p"+selPal.i).classList.add("ok"); document.getElementById("i"+selImg.i).classList.add("ok");
+    puntos+=10; parejas++; hablar("Muy bien, "+selPal.pal); document.getElementById("msgUnir").innerHTML=`🎉 ¡MUY BIEN! ${selPal.pal} +10 puntos`;
+    selPal=null; selImg=null;
+    if(parejas==4) setTimeout(()=>{ alert("🎉 ¡HAS UNIDO TODAS! ¡ERES UN CAMPEÓN!"); },500);
+  } else {
+    document.getElementById("msgUnir").innerHTML=`😊 Esa no es, ${selPal.pal} no es esa imagen. Inténtalo otra vez`;
+    let p=selPal, im=selImg; setTimeout(()=>{ document.getElementById("p"+p.i).classList.remove("sel"); document.getElementById("i"+im.i).classList.remove("sel"); },600);
+    selPal=null; selImg=null;
+  }
+}
+// RULETA LOGICA
+function girarRuleta(){
+  let vueltas = 360*5 + Math.floor(Math.random()*360);
+  angulo+=vueltas;
+  document.getElementById("ruleta").style.transform=`rotate(${angulo}deg)`;
+  document.getElementById("resRuleta").innerHTML=`🎡 Girando...`;
+  setTimeout(()=>{
+    let d=DATA[actual]; let item=d.items[Math.floor(Math.random()*d.items.length)];
+    document.getElementById("resRuleta").innerHTML=`🎉 ¡Te ha tocado <b>${actual}</b>!<br>Palabra: <b>${item[0]}</b> ${item[1]}<br>Di en voz alta: <b>${d.ej}</b><br><span onclick="hablar('${item[0]}')" style="cursor:pointer">🔊 ESCUCHAR ${item[0]}</span>`;
+    hablar("Te ha tocado "+actual+", "+item[0]);
+    puntos+=5;
+  },3100);
+}
+// MEMORIA
+function crearMemoria(){ let c=[]; DATA[actual].items.forEach(p=>{ c.push({txt:p[0],par:p[0],open:false,done:false}); c.push({txt:p[1],par:p[0],open:false,done:false}); }); memoria=c.sort(()=>Math.random()-0.5); }
 function resetMemoria(){ memoria=[]; crearMemoria(); render(); }
-function voltear(i){ if(lock||memoria[i].open||memoria[i].done) return; memoria[i].open=true; render(); if(!first){ first=i; return; } if(memoria[first].par==memoria[i].par){ memoria[first].done=memoria[i].done=true; puntos+=20; hablar("Muy bien"); first=null; setTimeout(render,500); } else { lock=true; setTimeout(()=>{ memoria[first].open=memoria[i].open=false; first=null; lock=false; render(); },900); } }
+function voltear(i){ if(lock||memoria[i].open||memoria[i].done) return; memoria[i].open=true; hablar(memoria[i].txt); render(); if(first===null){ first=i; return; } if(memoria[first].par==memoria[i].par){ memoria[first].done=memoria[i].done=true; puntos+=20; hablar("Muy bien"); first=null; setTimeout(render,500); } else { lock=true; setTimeout(()=>{ memoria[first].open=memoria[i].open=false; first=null; lock=false; render(); },1000); } }
 renderTabs(); render();
 </script>
 </body>
