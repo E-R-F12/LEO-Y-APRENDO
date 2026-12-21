@@ -25,7 +25,7 @@ button.yellow{background:#FFC107;color:#333} button.pink{background:#E91E63}
 #ruleta{width:300px;height:300px;border-radius:50%;border:8px solid #1a3a8f;transition:transform 3s cubic-bezier(.15,.9,.25,1);position:relative;overflow:hidden;background:conic-gradient(#FFCDD2 0 60deg,#C8E6C9 60deg 120deg,#BBDEFB 120deg 180deg,#FFF9C4 180deg 240deg,#E1BEE7 240deg 300deg,#FFE0B2 300deg 360deg)}
 #ruleta span{position:absolute;left:50%;top:50%;font-size:22px;font-weight:bold;transform-origin:0 0}
 .flecha{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:40px;z-index:2}
-.res-ruleta{font-size:28px;font-weight:bold;color:#1a3a8f;min-height:100px}
+.res-ruleta{font-size:28px;font-weight:bold;color:#1a3a8f;min-height:110px}
 .memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
 .mem{height:90px;background:#1a3a8f;color:white;font-size:22px;display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer}
 .mem.open{background:#FFC107;color:#333} .mem.done{background:#00A651;color:white}
@@ -38,32 +38,31 @@ button.yellow{background:#FFC107;color:#333} button.pink{background:#E91E63}
 <div class="card" id="main"></div>
 <div class="card"><h2>🖨️ FICHAS</h2><button class="yellow" onclick="window.print()">🖨️ IMPRIMIR FICHA</button></div>
 <script>
-// TODAS LAS SÍLABAS DIRECTAS
 const DATA={
-"PA":{familia:["PA","PE","PI","PO","PU"],items:[["PATO","🦆"],["PAPA","🥔"],["PIE","🦶"],["PINO","🌲"],["PUMA","🐆"],["PERA","🍐"]],ej:"PA - TO"},
-"BA":{familia:["BA","BE","BI","BO","BU"],items:[["BARCO","⛵"],["BEBÉ","👶"],["BICI","🚲"],["BOCA","👄"],["BURRO","🐴"],["BOTA","👢"]],ej:"BA - CO"},
-"CA":{familia:["CA","CE","CI","CO","CU"],items:[["CASA","🏠"],["CEBRA","🦓"],["CINE","🎬"],["COLA","🐄"],["CUNA","🛏️"],["CEREZA","🍒"]],ej:"CA - SA"},
-"CHA":{familia:["CHA","CHE","CHI","CHO","CHU"],items:[["CHOCOLATE","🍫"],["CHEPA","🐪"],["CHINO","👦"],["CHOCO","🍫"],["CHUPETE","🍼"],["CHICA","👧"]],ej:"CHA - CO"},
-"DA":{familia:["DA","DE","DI","DO","DU"],items:[["DADO","🎲"],["DEDO","👆"],["DÍA","☀️"],["DOMINGO","📅"],["DUCHA","🚿"],["DAMA","👸"]],ej:"DA - DO"},
-"FA":{familia:["FA","FE","FI","FO","FU"],items:[["FOCA","🦭"],["FEO","😖"],["FILA","🧍"],["FOTO","📸"],["FUEGO","🔥"],["FARO","🗼"]],ej:"FO - CA"},
-"GA":{familia:["GA","GO","GU","GUE","GUI"],items:[["GATO","🐱"],["GOTA","💧"],["GUSANO","🐛"],["GUERRA","⚔️"],["GUITARRA","🎸"],["GOMA","🩹"]],ej:"GA - TO"},
-"GÜE":{familia:["GÜE","GÜI","GA","GO","GU"],items:[["PINGÜINO","🐧"],["CIGÜEÑA","🪶"],["AGÜITA","💧"],["JUGÜETE","🧸"],["GATO","🐱"],["GOTA","💧"]],ej:"PIN - GÜI - NO"},
-"HA":{familia:["HA","HE","HI","HO","HU"],items:[["HADA","🧚"],["HELADO","🍦"],["HIJO","👦"],["HOJA","🍃"],["HUMO","💨"],["HUEVO","🥚"]],ej:"HA - DA"},
-"JA":{familia:["JA","JE","JI","JO","JU"],items:[["JABÓN","🧼"],["JEFE","👨"],["JIRAFA","🦒"],["JOYA","💎"],["JUEGO","🎮"],["JARRA","🏺"]],ej:"JA - BÓN"},
-"KA":{familia:["KA","KE","KI","KO","KU"],items:[["KARATE","🥋"],["KILO","⚖️"],["KIWI","🥝"],["KOALA","🐨"],["KURDO","🧒"],["KETCHUP","🍅"]],ej:"KA - RA - TE"},
-"LA":{familia:["LA","LE","LI","LO","LU"],items:[["LUNA","🌙"],["LECHE","🥛"],["LIBRO","📖"],["LOBO","🐺"],["LUPA","🔍"],["LADO","↔️"]],ej:"LU - NA"},
-"MA":{familia:["MA","ME","MI","MO","MU"],items:[["MANO","🤚"],["MESA","🪑"],["MONO","🐵"],["MELÓN","🍈"],["MUÑECO","👶"],["MAMA","👩"]],ej:"MA - NO"},
-"NA":{familia:["NA","NE","NI","NO","NU"],items:[["NARIZ","👃"],["NENE","👦"],["NUBE","☁️"],["NIDO","🪹"],["NUEZ","🌰"],["NIÑA","👧"]],ej:"NA - RIZ"},
-"ÑA":{familia:["ÑA","ÑE","ÑI","ÑO","ÑU"],items:[["ARAÑA","🕷️"],["NIÑA","👧"],["MUÑECO","👶"],["CABAÑA","🏠"],["NIÑO","👦"],["ARAÑA","🕷️"]],ej:"A - RA - ÑA"},
-"QA":{familia:["QUE","QUI","QA","QO","QU"],items:[["QUESO","🧀"],["QUIOSCO","🏪"],["QUESO","🧀"],["QUINCE","1️⃣5️⃣"],["QUERER","❤️"],["QUINTO","5️⃣"]],ej:"QUE - SO"},
-"RA":{familia:["RA","RE","RI","RO","RU"],items:[["RANA","🐸"],["RELOJ","⏰"],["RÍO","🏞️"],["ROSA","🌹"],["RUEDA","🛞"],["RATA","🐀"]],ej:"RA - NA"},
-"SA":{familia:["SA","SE","SI","SO","SU"],items:[["SAPO","🐸"],["SOL","☀️"],["SOPA","🍲"],["SILLA","🪑"],["SUEÑO","💤"],["SETA","🍄"]],ej:"SA - PO"},
-"TA":{familia:["TA","TE","TI","TO","TU"],items:[["TARTA","🍰"],["TORTUGA","🐢"],["TIGRE","🐯"],["TÉ","☕"],["TOMATE","🍅"],["TUBO","🪈"]],ej:"TA - ZA"},
-"VA":{familia:["VA","VE","VI","VO","VU"],items:[["VACA","🐄"],["VELA","🕯️"],["VASO","🥛"],["VIOLÍN","🎻"],["VINO","🍷"],["VUELTA","🔄"]],ej:"VA - CA"},
-"YA":{familia:["YA","YE","YI","YO","YU"],items:[["YATE","⛵"],["YEMA","🥚"],["YOGUR","🥄"],["YOYÓ","🪀"],["YATE","⛵"],["YEMA","🥚"]],ej:"YA - TE"},
-"ZA":{familia:["ZA","ZE","ZI","ZO","ZU"],items:[["ZAPATO","👟"],["ZANAHORIA","🥕"],["ZORRO","🦊"],["ZUMO","🧃"],["CEBRA","🦓"],["PIZZA","🍕"]],ej:"ZA - PA - TO"}
+"PA":{familia:["PA","PE","PI","PO","PU"],items:[["PATO","🦆","PA"],["PAPA","🥔","PA"],["PERA","🍐","PE"],["PIE","🦶","PI"],["PINO","🌲","PI"],["POLLO","🐔","PO"],["PUMA","🐆","PU"],["PULPO","🐙","PU"]],ej:"PA - TO"},
+"BA":{familia:["BA","BE","BI","BO","BU"],items:[["BARCO","⛵","BA"],["BEBÉ","👶","BE"],["BICI","🚲","BI"],["BOCA","👄","BO"],["BURRO","🐴","BU"],["BOTA","👢","BO"]],ej:"BA - CO"},
+"CA":{familia:["CA","CE","CI","CO","CU"],items:[["CASA","🏠","CA"],["CAMA","🛏️","CA"],["CEBRA","🦓","CE"],["CEREZA","🍒","CE"],["CINE","🎬","CI"],["COLA","🐄","CO"],["CUNA","🛏️","CU"],["CUBO","🪣","CU"]],ej:"CA - SA"},
+"CHA":{familia:["CHA","CHE","CHI","CHO","CHU"],items:[["CHOCOLATE","🍫","CHO"],["CHICA","👧","CHI"],["CHUPETE","🍼","CHU"],["CHINO","👦","CHI"],["CHEPA","🐪","CHE"]],ej:"CHA - CO"},
+"DA":{familia:["DA","DE","DI","DO","DU"],items:[["DADO","🎲","DA"],["DEDO","👆","DE"],["DÍA","☀️","DI"],["DOMINGO","📅","DO"],["DUCHA","🚿","DU"],["DAMA","👸","DA"]],ej:"DA - DO"},
+"FA":{familia:["FA","FE","FI","FO","FU"],items:[["FOCA","🦭","FO"],["FARO","🗼","FA"],["FEO","😖","FE"],["FILA","🧍","FI"],["FOTO","📸","FO"],["FUEGO","🔥","FU"]],ej:"FO - CA"},
+"GA":{familia:["GA","GO","GU","GUE","GUI"],items:[["GATO","🐱","GA"],["GOTA","💧","GO"],["GUSANO","🐛","GU"],["GUITARRA","🎸","GUI"],["GOMA","🩹","GO"],["GUERRA","⚔️","GUE"]],ej:"GA - TO"},
+"GÜE":{familia:["GÜE","GÜI","GA","GO","GU"],items:[["PINGÜINO","🐧","GÜI"],["CIGÜEÑA","🪶","GÜE"],["AGÜITA","💧","GÜI"],["GATO","🐱","GA"],["GOTA","💧","GO"]],ej:"PIN - GÜI - NO"},
+"HA":{familia:["HA","HE","HI","HO","HU"],items:[["HADA","🧚","HA"],["HELADO","🍦","HE"],["HIJO","👦","HI"],["HOJA","🍃","HO"],["HUMO","💨","HU"],["HUEVO","🥚","HU"]],ej:"HA - DA"},
+"JA":{familia:["JA","JE","JI","JO","JU"],items:[["JABÓN","🧼","JA"],["JEFE","👨","JE"],["JIRAFA","🦒","JI"],["JOYA","💎","JO"],["JUEGO","🎮","JU"],["JARRA","🏺","JA"]],ej:"JA - BÓN"},
+"KA":{familia:["KA","KE","KI","KO","KU"],items:[["KARATE","🥋","KA"],["KILO","⚖️","KI"],["KIWI","🥝","KI"],["KOALA","🐨","KO"]],ej:"KA - RA - TE"},
+"LA":{familia:["LA","LE","LI","LO","LU"],items:[["LUNA","🌙","LU"],["LECHE","🥛","LE"],["LIBRO","📖","LI"],["LOBO","🐺","LO"],["LUPA","🔍","LU"],["LADO","↔️","LA"]],ej:"LU - NA"},
+"MA":{familia:["MA","ME","MI","MO","MU"],items:[["MANO","🤚","MA"],["MESA","🪑","ME"],["MONO","🐵","MO"],["MELÓN","🍈","ME"],["MUÑECO","👶","MU"],["MAMA","👩","MA"]],ej:"MA - NO"},
+"NA":{familia:["NA","NE","NI","NO","NU"],items:[["NARIZ","👃","NA"],["NENE","👦","NE"],["NUBE","☁️","NU"],["NIDO","🪹","NI"],["NUEZ","🌰","NU"],["NIÑA","👧","NI"]],ej:"NA - RIZ"},
+"ÑA":{familia:["ÑA","ÑE","ÑI","ÑO","ÑU"],items:[["ARAÑA","🕷️","ÑA"],["NIÑA","👧","ÑA"],["MUÑECO","👶","ÑE"],["CABAÑA","🏠","ÑA"],["NIÑO","👦","ÑO"]],ej:"A - RA - ÑA"},
+"QA":{familia:["QUE","QUI"],items:[["QUESO","🧀","QUE"],["QUIOSCO","🏪","QUI"],["QUINCE","1️⃣5️⃣","QUI"],["QUERER","❤️","QUE"]],ej:"QUE - SO"},
+"RA":{familia:["RA","RE","RI","RO","RU"],items:[["RANA","🐸","RA"],["RELOJ","⏰","RE"],["RÍO","🏞️","RI"],["ROSA","🌹","RO"],["RUEDA","🛞","RU"],["RATA","🐀","RA"]],ej:"RA - NA"},
+"SA":{familia:["SA","SE","SI","SO","SU"],items:[["SAPO","🐸","SA"],["SOL","☀️","SO"],["SOPA","🍲","SO"],["SILLA","🪑","SI"],["SUEÑO","💤","SU"],["SETA","🍄","SE"]],ej:"SA - PO"},
+"TA":{familia:["TA","TE","TI","TO","TU"],items:[["TARTA","🍰","TA"],["TORTUGA","🐢","TO"],["TIGRE","🐯","TI"],["TÉ","☕","TE"],["TOMATE","🍅","TO"],["TUBO","🪈","TU"]],ej:"TA - ZA"},
+"VA":{familia:["VA","VE","VI","VO","VU"],items:[["VACA","🐄","VA"],["VASO","🥛","VA"],["VELA","🕯️","VE"],["VERDE","🟢","VE"],["VIOLÍN","🎻","VI"],["VINO","🍷","VI"],["VOTO","🗳️","VO"],["VUELTA","🔄","VU"],["VUELO","✈️","VU"]],ej:"VA - CA"},
+"YA":{familia:["YA","YE","YI","YO","YU"],items:[["YATE","⛵","YA"],["YEMA","🥚","YE"],["YOGUR","🥄","YO"],["YOYÓ","🪀","YO"]],ej:"YA - TE"},
+"ZA":{familia:["ZA","ZE","ZI","ZO","ZU"],items:[["ZAPATO","👟","ZA"],["ZANAHORIA","🥕","ZA"],["ZORRO","🦊","ZO"],["ZUMO","🧃","ZU"],["CEBRA","🦓","ZE"],["PIZZA","🍕","ZA"]],ej:"ZA - PA - TO"}
 };
-let actual="PA", juego="unir", puntos=0, selPal=null, selImg=null, parejas=0, memoria=[], first=null, lock=false, angulo=0;
+let actual="PA", juego="unir", puntos=0, selPal=null, selImg=null, parejas=0, memoria=[], first=null, lock=false, angulo=0, silabaTocada=null;
 function hablar(t){ let u=new SpeechSynthesisUtterance(t); u.lang="es-ES"; u.rate=0.8; speechSynthesis.speak(u); }
 function renderTabs(){ document.getElementById("tabs").innerHTML=Object.keys(DATA).map(k=>`<button class="tab ${k==actual?'active':''}" onclick="setSilaba('${k}')">${k}</button>`).join(""); }
 function setSilaba(s){ actual=s; juego="unir"; selPal=null; selImg=null; parejas=0; renderTabs(); render(); }
@@ -78,7 +77,12 @@ function render(){
    h+=`<h3>🔗 JUEGO 1 - Une cada PALABRA con su IMAGEN</h3><p>1️⃣ Pulsa la palabra 🔊 se escucha &nbsp; 2️⃣ Pulsa su imagen</p><div class="unir"><div class="col"><b>PALABRA 🔊</b>${pals.map((p,i)=>`<div class="palabra" id="p${i}" onclick="eligePal(${i},'${p[0]}')">${p[0]} 🔊</div>`).join("")}</div><div class="col"><b>IMAGEN</b>${imgs.map((p,i)=>`<div class="imagen" id="i${i}" onclick="eligeImg(${i},'${p[0]}')">${p[1]}</div>`).join("")}</div></div><p id="msgUnir">Pulsa una palabra para escucharla</p>`;
  }
  if(juego=="ruleta"){
+   // Ruleta con 6 huecos: si la familia tiene 5, repetimos la primera para completar 6
    let fam = d.familia.length==5 ? [...d.familia, d.familia[0]] : d.familia;
+   // Si familia tiene 2 (QUE-QUI) la repetimos para 6 huecos
+   while(fam.length<6) fam=[...fam, ...d.familia];
+   fam=fam.slice(0,6);
+   window._famRuleta=fam;
    h+=`<h3>🎡 JUEGO 2 - Ruleta de la familia ${actual}</h3><p>En esta ruleta solo salen: ${d.familia.join(" - ")}</p>
    <div class="ruleta-wrap"><div class="flecha">⬇️</div><div id="ruleta">${fam.map((s,i)=>`<span style="transform:rotate(${i*60+30}deg) translate(100px) rotate(90deg)">${s}</span>`).join("")}</div></div>
    <button class="yellow" onclick="girarRuleta()">🎡 ¡GIRAR RULETA!</button>
@@ -97,14 +101,27 @@ function comprobarUnir(){
   if(selPal.pal==selImg.pal){ document.getElementById("p"+selPal.i).classList.add("ok"); document.getElementById("i"+selImg.i).classList.add("ok"); puntos+=10; parejas++; hablar("Muy bien, "+selPal.pal); document.getElementById("msgUnir").innerHTML=`🎉 ¡MUY BIEN! ${selPal.pal} +10 puntos`; selPal=null; selImg=null; if(parejas==4) setTimeout(()=>{ alert("🎉 ¡HAS UNIDO TODAS!"); },500); }
   else { document.getElementById("msgUnir").innerHTML=`😊 Esa no es, inténtalo otra vez`; let p=selPal, im=selImg; setTimeout(()=>{ document.getElementById("p"+p.i).classList.remove("sel"); document.getElementById("i"+im.i).classList.remove("sel"); },600); selPal=null; selImg=null; }
 }
+// --- RULETA CORREGIDA: la palabra sale de la sílaba que marca la flecha ---
 function girarRuleta(){
-  let vueltas=360*5+Math.floor(Math.random()*360); angulo+=vueltas;
+  let fam = window._famRuleta;
+  // 1. Elegimos qué casilla va a quedar bajo la flecha
+  let indiceTocada = Math.floor(Math.random()*fam.length);
+  silabaTocada = fam[indiceTocada];
+  // 2. Calculamos el giro para que esa casilla quede arriba (flecha)
+  // Cada casilla ocupa 60º, el centro de la casilla 0 está a 30º. Para llevar la casilla X arriba, giramos 360 - (X*60+30)
+  let giroExacto = 360 - (indiceTocada*60 + 30) + 15; // +15 para que no quede justo en el borde
+  angulo = angulo + 360*5 + giroExacto - (angulo % 360);
+  if(angulo < 360*5) angulo += 360*5;
   document.getElementById("ruleta").style.transform=`rotate(${angulo}deg)`;
   document.getElementById("resRuleta").innerHTML=`🎡 Girando...`;
   setTimeout(()=>{
-    let d=DATA[actual]; let item=d.items[Math.floor(Math.random()*d.items.length)];
-    document.getElementById("resRuleta").innerHTML=`🎉 ¡Te ha tocado!<br>Palabra: <b>${item[0]}</b> ${item[1]}<br>Di en voz alta: <b>${item[0]}</b><br><span onclick="hablar('${item[0]}')" style="cursor:pointer">🔊 ESCUCHAR ${item[0]}</span>`;
-    hablar("Te ha tocado "+item[0]); puntos+=5;
+    // 3. Buscamos solo palabras que empiezan por esa sílaba
+    let opciones = DATA[actual].items.filter(p=>p[2]==silabaTocada);
+    if(opciones.length==0) opciones = DATA[actual].items.filter(p=>p[0].startsWith(silabaTocada.substring(0,2)));
+    if(opciones.length==0) opciones = DATA[actual].items;
+    let item = opciones[Math.floor(Math.random()*opciones.length)];
+    document.getElementById("resRuleta").innerHTML=`🎉 ¡Te ha tocado <b>${silabaTocada}</b>!<br>Palabra: <b>${item[0]}</b> ${item[1]}<br>Di en voz alta: <b>${item[0]}</b><br><span onclick="hablar('${item[0]}')" style="cursor:pointer">🔊 ESCUCHAR ${item[0]}</span>`;
+    hablar("Te ha tocado "+silabaTocada+", "+item[0]); puntos+=5;
   },3100);
 }
 function crearMemoria(){ let c=[]; DATA[actual].items.slice(0,4).forEach(p=>{ c.push({txt:p[0],par:p[0],open:false,done:false}); c.push({txt:p[1],par:p[0],open:false,done:false}); }); memoria=c.sort(()=>Math.random()-0.5); }
