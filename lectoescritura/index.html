@@ -22,7 +22,9 @@ button.yellow{background:#FFC107;color:#333} button.pink{background:#E91E63}
 .sel{border-color:#E91E63!important;background:#F8BBD0}
 .ok{background:#C8E6C9!important;border-color:green!important}
 .ruleta-wrap{position:relative;width:300px;height:300px;margin:20px auto}
-#ruleta{width:300px;height:300px;border-radius:50%;border:8px solid #1a3a8f;transition:transform 3s cubic-bezier(.15,.9,.25,1);position:relative;overflow:hidden;background:conic-gradient(#FFCDD2 0 60deg,#C8E6C9 60deg 120deg,#BBDEFB 120deg 180deg,#FFF9C4 180deg 240deg,#E1BEE7 240deg 300deg,#FFE0B2 300deg 360deg)}
+#ruleta{width:300px;height:300px;border-radius:50%;border:8px solid #1a3a8f;transition:transform 3s cubic-bezier(.15,.9,.25,1);position:relative;overflow:hidden;
+/* CORREGIDO: from 90deg para que los colores coincidan con las letras y la flecha caiga en medio, no en la raya */
+background:conic-gradient(from 90deg,#FFCDD2 0 60deg,#C8E6C9 60deg 120deg,#BBDEFB 120deg 180deg,#FFF9C4 180deg 240deg,#E1BEE7 240deg 300deg,#FFE0B2 300deg 360deg)}
 #ruleta span{position:absolute;left:50%;top:50%;font-size:22px;font-weight:bold;transform-origin:0 0}
 .flecha{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:40px;z-index:2}
 .res-ruleta{font-size:28px;font-weight:bold;color:#1a3a8f;min-height:110px}
@@ -99,16 +101,13 @@ function comprobarUnir(){
   if(selPal.pal==selImg.pal){ document.getElementById("p"+selPal.i).classList.add("ok"); document.getElementById("i"+selImg.i).classList.add("ok"); puntos+=10; parejas++; hablar("Muy bien, "+selPal.pal); document.getElementById("msgUnir").innerHTML=`🎉 ¡MUY BIEN! ${selPal.pal} +10 puntos`; selPal=null; selImg=null; if(parejas==4) setTimeout(()=>{ alert("🎉 ¡HAS UNIDO TODAS!"); },500); }
   else { document.getElementById("msgUnir").innerHTML=`😊 Esa no es, inténtalo otra vez`; let p=selPal, im=selImg; setTimeout(()=>{ document.getElementById("p"+p.i).classList.remove("sel"); document.getElementById("i"+im.i).classList.remove("sel"); },600); selPal=null; selImg=null; }
 }
-// --- RULETA CORREGIDA 2: la flecha está ARRIBA (270º) ---
 function girarRuleta(){
   let fam = window._famRuleta;
   let indiceTocada = Math.floor(Math.random()*fam.length);
   silabaTocada = fam[indiceTocada];
-  // Cada casilla i tiene su centro en i*60+30 grados contando desde la derecha, en sentido horario.
-  // La flecha está arriba = 270 grados. Para que la casilla i quede arriba: giro final = 270 - (i*60+30) = 240 - i*60
   let giroFinalDeseado = (240 - indiceTocada*60 + 360*10) % 360;
   let restoActual = ((angulo % 360) + 360) % 360;
-  let delta = (giroFinalDeseado - restoActual + 360) % 360 + 360*5; // 5 vueltas completas + ajuste exacto
+  let delta = (giroFinalDeseado - restoActual + 360) % 360 + 360*5;
   angulo = angulo + delta;
   document.getElementById("ruleta").style.transform=`rotate(${angulo}deg)`;
   document.getElementById("resRuleta").innerHTML=`🎡 Girando...`;
