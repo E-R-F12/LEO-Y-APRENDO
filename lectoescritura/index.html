@@ -11,10 +11,14 @@ header{background:#E91E63;color:white;padding:20px} header h1{margin:0;font-size
 .tab{padding:12px 16px;border:none;border-radius:20px;background:white;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 2px 5px #ccc;color:#333}
 .tab.active{background:#E91E63;color:white}
 .card{background:white;margin:15px auto;max-width:850px;padding:20px;border-radius:20px;box-shadow:0 3px 10px #ddd}
-h2{color:#E91E63} .big{font-size:60px;font-weight:bold;color:#1a3a8f}
+h2{color:#E91E63} h2.verde{color:#00A651} h2.naranja{color:#FF6D00}
+.big{font-size:70px;font-weight:bold;color:#1a3a8f}
 button{padding:13px 22px;font-size:18px;border:none;border-radius:12px;background:#00A651;color:white;cursor:pointer;margin:5px}
-button.yellow{background:#FFC107;color:#333} button.pink{background:#E91E63}
+button.yellow{background:#FFC107;color:#333} button.pink{background:#E91E63} button.azul{background:#1a3a8f}
 .audio{font-size:42px;cursor:pointer}
+.palabras{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.pal{background:#FFF3E0;padding:15px;font-size:24px;border-radius:12px;cursor:pointer}
+.pal:hover{background:#FFE0B2}
 .unir{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:15px 0}
 .col{display:flex;flex-direction:column;gap:10px}
 .palabra{background:#FFE0EC;padding:18px;font-size:24px;font-weight:bold;border-radius:14px;cursor:pointer;border:3px solid transparent}
@@ -22,9 +26,7 @@ button.yellow{background:#FFC107;color:#333} button.pink{background:#E91E63}
 .sel{border-color:#E91E63!important;background:#F8BBD0}
 .ok{background:#C8E6C9!important;border-color:green!important}
 .ruleta-wrap{position:relative;width:300px;height:300px;margin:20px auto}
-#ruleta{width:300px;height:300px;border-radius:50%;border:8px solid #1a3a8f;transition:transform 3s cubic-bezier(.15,.9,.25,1);position:relative;overflow:hidden;
-/* CORREGIDO: from 90deg para que los colores coincidan con las letras y la flecha caiga en medio, no en la raya */
-background:conic-gradient(from 90deg,#FFCDD2 0 60deg,#C8E6C9 60deg 120deg,#BBDEFB 120deg 180deg,#FFF9C4 180deg 240deg,#E1BEE7 240deg 300deg,#FFE0B2 300deg 360deg)}
+#ruleta{width:300px;height:300px;border-radius:50%;border:8px solid #1a3a8f;transition:transform 3s cubic-bezier(.15,.9,.25,1);position:relative;overflow:hidden;background:conic-gradient(from 90deg,#FFCDD2 0 60deg,#C8E6C9 60deg 120deg,#BBDEFB 120deg 180deg,#FFF9C4 180deg 240deg,#E1BEE7 240deg 300deg,#FFE0B2 300deg 360deg)}
 #ruleta span{position:absolute;left:50%;top:50%;font-size:22px;font-weight:bold;transform-origin:0 0}
 .flecha{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:40px;z-index:2}
 .res-ruleta{font-size:28px;font-weight:bold;color:#1a3a8f;min-height:110px}
@@ -35,10 +37,18 @@ background:conic-gradient(from 90deg,#FFCDD2 0 60deg,#C8E6C9 60deg 120deg,#BBDEF
 </style>
 </head>
 <body>
-<header><h1>🔤 LEO Y APRENDO - LECTOESCRITURA</h1><p>Todas las sílabas directas 🔊 Une palabra con imagen y gira la ruleta 🎡</p></header>
+<header><h1>🔤 LEO Y APRENDO - LECTOESCRITURA</h1><p>Aprende 🔊 - Juega 🎮 - Imprime 🖨️ - Todo en la misma web</p></header>
 <div class="tabs" id="tabs"></div>
-<div class="card" id="main"></div>
-<div class="card"><h2>🖨️ FICHAS</h2><button class="yellow" onclick="window.print()">🖨️ IMPRIMIR FICHA</button></div>
+
+<!-- 1. APRENDE - FORMATO ANTERIOR QUE YA TENÍAS -->
+<div class="card" id="aprende"></div>
+
+<!-- 2. JUEGA - JUEGOS INTEGRADOS, NO SUSTITUYEN LO ANTERIOR -->
+<div class="card" id="juega"></div>
+
+<!-- 3. FICHAS - COMO ANTES -->
+<div class="card"><h2 class="naranja">🖨️ FICHAS PARA IMPRIMIR</h2><p>La ficha de la sílaba que estás viendo</p><button class="yellow" onclick="window.print()">🖨️ IMPRIMIR FICHA</button></div>
+
 <script>
 const DATA={
 "PA":{familia:["PA","PE","PI","PO","PU"],items:[["PATO","🦆","PA"],["PAPA","🥔","PA"],["PERA","🍐","PE"],["PIE","🦶","PI"],["PINO","🌲","PI"],["POLLO","🐔","PO"],["PUMA","🐆","PU"],["PULPO","🐙","PU"]],ej:"PA - TO"},
@@ -67,32 +77,34 @@ const DATA={
 let actual="PA", juego="unir", puntos=0, selPal=null, selImg=null, parejas=0, memoria=[], first=null, lock=false, angulo=0, silabaTocada=null;
 function hablar(t){ let u=new SpeechSynthesisUtterance(t); u.lang="es-ES"; u.rate=0.8; speechSynthesis.speak(u); }
 function renderTabs(){ document.getElementById("tabs").innerHTML=Object.keys(DATA).map(k=>`<button class="tab ${k==actual?'active':''}" onclick="setSilaba('${k}')">${k}</button>`).join(""); }
-function setSilaba(s){ actual=s; juego="unir"; selPal=null; selImg=null; parejas=0; renderTabs(); render(); }
-function setJuego(j){ juego=j; if(j=="memoria") memoria=[]; render(); }
+function setSilaba(s){ actual=s; juego="unir"; selPal=null; selImg=null; parejas=0; memoria=[]; renderTabs(); render(); }
+function setJuego(j){ juego=j; if(j=="memoria") memoria=[]; renderJuega(); }
+
 function render(){
- const d=DATA[actual];
- let h=`<h2>Sílaba ${actual} - Familia ${actual}</h2><div class="big">${actual}</div><p style="font-size:24px">${d.ej} - Familia: ${d.familia.join(" - ")}</p><div class="audio" onclick="hablar('${actual}')">🔊 ESCUCHA ${actual}</div><p>⭐ Puntos: <span class="score">${puntos}</span> | ✅ Unidas: ${parejas}/4</p>
- <div><button onclick="setJuego('unir')">🔗 JUEGO 1 - Unir palabra e imagen</button><button class="yellow" onclick="setJuego('ruleta')">🎡 JUEGO 2 - Ruleta</button><button class="pink" onclick="setJuego('memoria')">🧠 JUEGO 3 - Memoria</button></div><hr>`;
- if(juego=="unir"){
-   let pals=[...d.items].sort(()=>Math.random()-0.5).slice(0,4);
-   let imgs=[...pals].sort(()=>Math.random()-0.5);
-   h+=`<h3>🔗 JUEGO 1 - Une cada PALABRA con su IMAGEN</h3><p>1️⃣ Pulsa la palabra 🔊 se escucha &nbsp; 2️⃣ Pulsa su imagen</p><div class="unir"><div class="col"><b>PALABRA 🔊</b>${pals.map((p,i)=>`<div class="palabra" id="p${i}" onclick="eligePal(${i},'${p[0]}')">${p[0]} 🔊</div>`).join("")}</div><div class="col"><b>IMAGEN</b>${imgs.map((p,i)=>`<div class="imagen" id="i${i}" onclick="eligeImg(${i},'${p[0]}')">${p[1]}</div>`).join("")}</div></div><p id="msgUnir">Pulsa una palabra para escucharla</p>`;
- }
- if(juego=="ruleta"){
-   let fam = d.familia.length==5 ? [...d.familia, d.familia[0]] : d.familia;
-   while(fam.length<6) fam=[...fam, ...d.familia];
-   fam=fam.slice(0,6);
-   window._famRuleta=fam;
-   h+=`<h3>🎡 JUEGO 2 - Ruleta de la familia ${actual}</h3><p>En esta ruleta solo salen: ${d.familia.join(" - ")}</p>
-   <div class="ruleta-wrap"><div class="flecha">⬇️</div><div id="ruleta">${fam.map((s,i)=>`<span style="transform:rotate(${i*60+30}deg) translate(100px) rotate(90deg)">${s}</span>`).join("")}</div></div>
-   <button class="yellow" onclick="girarRuleta()">🎡 ¡GIRAR RULETA!</button>
-   <div class="res-ruleta" id="resRuleta">Pulsa GIRAR y di la sílaba y la palabra en voz alta</div>`;
- }
- if(juego=="memoria"){
-   if(memoria.length==0) crearMemoria();
-   h+=`<h3>🧠 JUEGO 3 - Memoria: Une palabra e imagen</h3><div class="memory">`+memoria.map((c,i)=>`<div class="mem ${c.open||c.done?'open':''} ${c.done?'done':''}" onclick="voltear(${i})">${c.open||c.done?c.txt:'❓'}</div>`).join("")+`</div><button onclick="resetMemoria()">🔄 Otra vez</button><p>Pulsa una carta, escucha 🔊 y busca su pareja</p>`;
- }
- document.getElementById("main").innerHTML=h;
+  const d=DATA[actual];
+  // 1. APRENDE - formato anterior
+  document.getElementById("aprende").innerHTML=`<h2>📖 1. APRENDE - Sílaba ${actual}</h2><div class="big">${actual}</div><p style="font-size:24px">${d.ej} - Familia: ${d.familia.join(" - ")}</p><div class="audio" onclick="hablar('${actual}')">🔊 ESCUCHA ${actual}</div><p>Pulsa cada palabra para escucharla 🔊 y repetir</p><div class="palabras">${d.items.map(p=>`<div class="pal" onclick="hablar('${p[0]}')">${p[1]}<br><b>${p[0]}</b><br>🔊</div>`).join("")}</div><p>⭐ Puntos: <span class="score">${puntos}</span></p>`;
+  renderJuega();
+}
+function renderJuega(){
+  const d=DATA[actual];
+  let h=`<h2 class="verde">🎮 2. JUEGA - Los 3 juegos de ${actual}</h2><div><button onclick="setJuego('unir')">🔗 JUEGO 1 - Unir palabra e imagen</button><button class="yellow" onclick="setJuego('ruleta')">🎡 JUEGO 2 - Ruleta</button><button class="pink" onclick="setJuego('memoria')">🧠 JUEGO 3 - Memoria</button></div><hr>`;
+  if(juego=="unir"){
+    let pals=[...d.items].sort(()=>Math.random()-0.5).slice(0,4);
+    let imgs=[...pals].sort(()=>Math.random()-0.5);
+    h+=`<h3>🔗 JUEGO 1 - Une cada PALABRA con su IMAGEN</h3><p>1️⃣ Pulsa la palabra 🔊 se escucha &nbsp; 2️⃣ Pulsa su imagen</p><div class="unir"><div class="col"><b>PALABRA 🔊</b>${pals.map((p,i)=>`<div class="palabra" id="p${i}" onclick="eligePal(${i},'${p[0]}')">${p[0]} 🔊</div>`).join("")}</div><div class="col"><b>IMAGEN</b>${imgs.map((p,i)=>`<div class="imagen" id="i${i}" onclick="eligeImg(${i},'${p[0]}')">${p[1]}</div>`).join("")}</div></div><p id="msgUnir">Pulsa una palabra para escucharla</p><p>✅ Unidas: ${parejas}/4</p>`;
+  }
+  if(juego=="ruleta"){
+    let fam = d.familia.length==5 ? [...d.familia, d.familia[0]] : d.familia;
+    while(fam.length<6) fam=[...fam, ...d.familia];
+    fam=fam.slice(0,6); window._famRuleta=fam;
+    h+=`<h3>🎡 JUEGO 2 - Ruleta de la familia ${actual}</h3><p>En esta ruleta solo salen: ${d.familia.join(" - ")}</p><div class="ruleta-wrap"><div class="flecha">⬇️</div><div id="ruleta">${fam.map((s,i)=>`<span style="transform:rotate(${i*60+30}deg) translate(100px) rotate(90deg)">${s}</span>`).join("")}</div></div><button class="yellow" onclick="girarRuleta()">🎡 ¡GIRAR RULETA!</button><div class="res-ruleta" id="resRuleta">Pulsa GIRAR y di la sílaba y la palabra en voz alta</div>`;
+  }
+  if(juego=="memoria"){
+    if(memoria.length==0) crearMemoria();
+    h+=`<h3>🧠 JUEGO 3 - Memoria: Une palabra e imagen</h3><div class="memory">`+memoria.map((c,i)=>`<div class="mem ${c.open||c.done?'open':''} ${c.done?'done':''}" onclick="voltear(${i})">${c.open||c.done?c.txt:'❓'}</div>`).join("")+`</div><button onclick="resetMemoria()">🔄 Otra vez</button><p>Pulsa una carta, escucha 🔊 y busca su pareja</p>`;
+  }
+  document.getElementById("juega").innerHTML=h;
 }
 function eligePal(i,pal){ hablar(pal); selPal={i,pal}; document.querySelectorAll(".palabra").forEach(e=>e.classList.remove("sel")); document.getElementById("p"+i).classList.add("sel"); document.getElementById("msgUnir").innerHTML=`Has elegido <b>${pal}</b> 🔊 Ahora pulsa su imagen`; comprobarUnir(); }
 function eligeImg(i,pal){ selImg={i,pal}; document.querySelectorAll(".imagen").forEach(e=>e.classList.remove("sel")); document.getElementById("i"+i).classList.add("sel"); comprobarUnir(); }
@@ -121,8 +133,8 @@ function girarRuleta(){
   },3100);
 }
 function crearMemoria(){ let c=[]; DATA[actual].items.slice(0,4).forEach(p=>{ c.push({txt:p[0],par:p[0],open:false,done:false}); c.push({txt:p[1],par:p[0],open:false,done:false}); }); memoria=c.sort(()=>Math.random()-0.5); }
-function resetMemoria(){ memoria=[]; crearMemoria(); render(); }
-function voltear(i){ if(lock||memoria[i].open||memoria[i].done) return; memoria[i].open=true; hablar(memoria[i].txt); render(); if(first===null){ first=i; return; } if(memoria[first].par==memoria[i].par){ memoria[first].done=memoria[i].done=true; puntos+=20; hablar("Muy bien"); first=null; setTimeout(render,500); } else { lock=true; setTimeout(()=>{ memoria[first].open=memoria[i].open=false; first=null; lock=false; render(); },1000); } }
+function resetMemoria(){ memoria=[]; crearMemoria(); renderJuega(); }
+function voltear(i){ if(lock||memoria[i].open||memoria[i].done) return; memoria[i].open=true; hablar(memoria[i].txt); renderJuega(); if(first===null){ first=i; return; } if(memoria[first].par==memoria[i].par){ memoria[first].done=memoria[i].done=true; puntos+=20; hablar("Muy bien"); first=null; setTimeout(renderJuega,500); } else { lock=true; setTimeout(()=>{ memoria[first].open=memoria[i].open=false; first=null; lock=false; renderJuega(); },1000); } }
 renderTabs(); render();
 </script>
 </body>
