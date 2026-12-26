@@ -26,7 +26,7 @@ button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#f
 .flecha{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:34px;z-index:2}
 .ruleta{width:280px;height:280px;border-radius:50%;border:8px solid #1a3a8f;position:relative;overflow:hidden;transition:transform 3s cubic-bezier(.15,.9,.25,1);
 background:conic-gradient(from -36deg,#ffcdd2 0 72deg,#c8e6c9 72deg 144deg,#bbdefb 144deg 216deg,#fff9c4 216deg 288deg,#e1bee7 288deg 360deg)}
-.ruleta span{position:absolute;left:50%;top:50%;font-weight:bold;font-size:22px;transform-origin:0 0}
+.ruleta span{position:absolute;left:50%;top:50%;font-weight:bold;font-size:20px;transform-origin:0 0}
 .memoria{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .mem{height:80px;background:#1a3a8f;color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:bold}
 .mem.open{background:#ffc107;color:#333}.mem.done{background:#00a651;color:#fff}
@@ -42,8 +42,14 @@ function hablar(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t
 const tarjeta=(s,p,i)=>`<div class="card" onclick="hablar('${p}')"><div class="icono">${i}</div><div><b class="rojo">${s}</b> - ${p}</div>🔊</div>`;
 const seccion=(id,t,cont)=>`<section id="${id}"><h2 class="titulo">${t}</h2>${cont}</section>`;
 const grupo=(t,items)=>`<h3 class="sub">${t}</h3><div class="grid">${items.map(x=>tarjeta(x[0],x[1],x[2])).join('')}</div>`;
+function bloqueJuegos(g,i){
+ return grupo(g[0],g[1])+`<div class="juegos"><h3>🎮 JUEGOS DE ${g[0]}</h3>
+ <button onclick="juegoUnir(${i})">🔗 Unir palabra e imagen</button>
+ <button class="amarillo" onclick="juegoRuleta(${i})">🎡 Ruleta</button>
+ <button class="rosaB" onclick="juegoMemoria(${i})">🧠 Memoria</button>
+ <div id="juego${i}"></div></div>`;
+}
 
-// DIRECTAS: cada grupo con iconos, audios y juegos debajo
 const DIRECTAS=[
 ["BA BE BI BO BU",[["ba","barco","🚢"],["be","bebé","👶"],["bi","bici","🚲"],["bo","boca","👄"],["bu","burro","🐴"]]],
 ["CA CE CI CO CU",[["ca","casa","🏠"],["ce","cena","🍽️"],["ci","cine","🎬"],["co","coco","🥥"],["cu","cuna","🛏️"]]],
@@ -67,37 +73,50 @@ const DIRECTAS=[
 ["ZA ZE ZI ZO ZU",[["za","zapato","👞"],["ze","zeta","🔤"],["zi","zip","🤐"],["zo","zorro","🦊"],["zu","zumo","🧃"]]]
 ];
 
+const TRABADAS=[
+["BLA BLE BLI BLO BLU",[["bla","blanco","⬜"],["ble","pueblo","🏘️"],["bli","público","👥"],["blo","bloque","🧱"],["blu","blusa","👚"]]],
+["CLA CLE CLI CLO CLU",[["cla","clase","🏫"],["cle","bicicleta","🚲"],["cli","clima","🌤️"],["clo","clavo","🔩"],["clu","club","🏟️"]]],
+["FLA FLE FLI FLO FLU",[["fla","flan","🍮"],["fle","flecha","🏹"],["fli","flipar","🤪"],["flo","flor","🌸"],["flu","flauta","🎶"]]],
+["GLA GLE GLI GLO GLU",[["gla","glaciar","🧊"],["gle","iglesia","⛪"],["gli","glifo","🪨"],["glo","globo","🎈"],["glu","gluten","🍞"]]],
+["PLA PLE PLI PLO PLU",[["pla","playa","🏖️"],["ple","pleno","✅"],["pli","pliego","📄"],["plo","plomo","🪨"],["plu","pluma","🪶"]]],
+["TLA TLE TLI TLO TLU",[["tla","atlas","🗺️"],["tle","atleta","🏃"],["tli","atlántico","🌊"],["tlo","título","📖"],["tlu","tul","👗"]]],
+["BRA BRE BRI BRO BRU",[["bra","brazo","💪"],["bre","breve","⏱️"],["bri","brisa","🍃"],["bro","broma","😂"],["bru","bruja","🧙"]]],
+["CRA CRE CRI CRO CRU",[["cra","cráneo","💀"],["cre","crema","🍦"],["cri","cristal","💎"],["cro","cromo","🎨"],["cru","cruz","✝️"]]],
+["DRA DRE DRI DRO DRU",[["dra","dragón","🐉"],["dre","madre","👩"],["dri","Madrid","🏙️"],["dro","dromedario","🐪"],["dru","druida","🧙"]]],
+["FRA FRE FRI FRO FRU",[["fra","frase","💬"],["fre","fresa","🍓"],["fri","frío","❄️"],["fro","frota","🧽"],["fru","fruta","🍎"]]],
+["GRA GRE GRI GRO GRU",[["gra","grano","🌾"],["gre","gremio","👷"],["gri","grito","📣"],["gro","ogro","👹"],["gru","grupo","👧"]]],
+["PRA PRE PRI PRO PRU",[["pra","prado","🌿"],["pre","premio","🏆"],["pri","primo","👦"],["pro","profe","👩‍🏫"],["pru","prueba","📝"]]],
+["TRA TRE TRI TRO TRU",[["tra","tren","🚂"],["tre","trece","1️⃣3️⃣"],["tri","triciclo","🚲"],["tro","tronco","🪵"],["tru","trueno","⛈️"]]]
+];
+
+// Todos los grupos con juegos, en orden
+const TODOS=[...DIRECTAS,...TRABADAS];
+
 let html='';
-// 1 LETRAS
 html+=seccion('letras','1. LETRAS',`<div class="letras">${'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').map(l=>`<div class="letra" onclick="hablar('${l} mayúscula, ${l.toLowerCase()} minúscula')">${l} <span>${l.toLowerCase()}</span></div>`).join('')}</div>`);
-// 2 GRUPOS
 html+=seccion('grupos','2. GRUPOS',
 grupo('VOCALES - a e i o u',[["a","avión","✈️"],["e","elefante","🐘"],["i","isla","🏝️"],["o","oso","🐻"],["u","uva","🍇"]])+
 grupo('DIPTONGOS',[["ai","aire","💨"],["au","auto","🚗"],["ei","seis","6️⃣"],["eo","león","🦁"],["ia","piano","🎹"],["ie","cielo","☁️"],["io","piojo","🪲"],["ua","agua","💧"],["ue","cueva","🕳️"],["ui","ruido","📣"]]));
-// 3 DIRECTAS + JUEGOS DEBAJO DE CADA GRUPO
+
+// 3 DIRECTAS + juegos debajo de cada grupo
 html+=`<section id="directas"><h2 class="titulo">3. SÍLABAS DIRECTAS</h2>`;
-DIRECTAS.forEach((g,i)=>{
- html+=grupo(g[0],g[1]);
- html+=`<div class="juegos"><h3>🎮 JUEGOS DE ${g[0]}</h3>
- <button onclick="juegoUnir(${i})">🔗 Unir palabra e imagen</button>
- <button class="amarillo" onclick="juegoRuleta(${i})">🎡 Ruleta</button>
- <button class="rosaB" onclick="juegoMemoria(${i})">🧠 Memoria</button>
- <div id="juego${i}"></div></div>`;
-});
+DIRECTAS.forEach((g,i)=>{ html+=bloqueJuegos(g,i); });
 html+='</section>';
-// 4 TRABADAS
-const TRAB=[["BL","blanco","⬜"],["CL","clase","🏫"],["FL","flor","🌸"],["GL","globo","🎈"],["PL","playa","🏖️"],["BR","brazo","💪"],["CR","cruz","✝️"],["DR","dragón","🐉"],["FR","fresa","🍓"],["GR","grupo","👧"],["PR","premio","🏆"],["TR","tren","🚂"]];
-html+=seccion('trabadas','4. SÍLABAS TRABADAS',grupo('BL CL FL GL PL BR CR DR FR GR PR TR',TRAB.map(x=>[x[0].toLowerCase(),x[1],x[2]])));
-// 5 INVERSAS
+
+// 4 TRABADAS + juegos debajo de cada grupo
+html+=`<section id="trabadas"><h2 class="titulo">4. SÍLABAS TRABADAS</h2>`;
+TRABADAS.forEach((g,n)=>{ html+=bloqueJuegos(g,DIRECTAS.length+n); });
+html+='</section>';
+
 const INV=[["al","alto","🏔️"],["el","papel","📄"],["as","asno","🐴"],["es","estrella","⭐"],["is","isla","🏝️"],["an","antojo","🍬"],["en","ente","👤"],["ar","arte","🎨"],["er","verde","🟢"],["or","corto","✂️"]];
 html+=seccion('inversas','5. SÍLABAS INVERSAS',grupo('AL EL AS ES IS AN EN AR ER OR',INV));
-// 6 MASCULINO Y FEMENINO
+
 const MASC=[["el perro","🐶"],["el gato","🐱"],["el sol","☀️"],["el libro","📖"],["el coche","🚗"],["el árbol","🌳"],["el queso","🧀"],["el zapato","👞"],["el ojo","👁️"],["el balón","⚽"]];
 const FEM=[["la mamá","👩"],["la casa","🏠"],["la luna","🌙"],["la leche","🥛"],["la mesa","🪑"],["la puerta","🚪"],["la flor","🌸"],["la manzana","🍎"],["la mano","🤚"],["la estrella","⭐"]];
 html+=seccion('palabras','6. MASCULINO Y FEMENINO - El / La',
 `<h3 class="sub">🔵 EL - Masculino</h3><div class="grid">${MASC.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div><b class="azul">${x[0]}</b><br>🔊</div>`).join('')}</div>
 <h3 class="sub">🔴 LA - Femenino</h3><div class="grid">${FEM.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div><b class="rosa">${x[0]}</b><br>🔊</div>`).join('')}</div>`);
-// 7 ORACIONES
+
 const OR=[["Mamá me ama","❤️"],["El sol brilla","☀️"],["Mi perro corre","🐶"],["Me gusta la playa","🏖️"],["El tren va rápido","🚂"]];
 html+=seccion('oraciones','7. ORACIONES',`<div class="grid">${OR.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div>${x[0]}<br>🔊</div>`).join('')}</div>`);
 document.getElementById('app').innerHTML=html;
@@ -105,7 +124,7 @@ document.getElementById('app').innerHTML=html;
 // JUEGOS
 let sel={},angulo={};
 function juegoUnir(i){
- let items=[...DIRECTAS[i][1]].sort(()=>Math.random()-.5).slice(0,4);
+ let items=[...TODOS[i][1]].sort(()=>Math.random()-.5).slice(0,4);
  let imgs=[...items].sort(()=>Math.random()-.5); sel[i]=null;
  document.getElementById('juego'+i).innerHTML=`<div class="unir"><div>${items.map((x,n)=>`<div class="pal" id="p${i}-${n}" onclick="eligePal(${i},${n},'${x[1]}')">${x[1].toUpperCase()} 🔊</div>`).join('')}</div>
  <div>${imgs.map((x,n)=>`<div class="img" id="im${i}-${n}" onclick="eligeImg(${i},${n},'${x[1]}')">${x[2]}</div>`).join('')}</div></div><p id="msg${i}">Pulsa una palabra</p>`;
@@ -115,7 +134,7 @@ function eligeImg(i,n,p){if(!sel[i])return;let m=document.getElementById('msg'+i
  if(sel[i].p===p){document.getElementById(`p${i}-${sel[i].n}`).classList.add('ok');document.getElementById(`im${i}-${n}`).classList.add('ok');m.textContent='🎉 ¡Muy bien! '+p.toUpperCase();hablar('Muy bien, '+p);sel[i]=null}
  else{m.textContent='😊 Esa no es, inténtalo otra vez'}}
 function juegoRuleta(i){
- let sil=DIRECTAS[i][1].slice(0,5); window['sil'+i]=sil;
+ let sil=TODOS[i][1].slice(0,5); window['sil'+i]=sil;
  document.getElementById('juego'+i).innerHTML=`<div class="ruletaWrap"><div class="flecha">⬇️</div>
  <div class="ruleta" id="ruleta${i}">${sil.map((x,n)=>`<span style="transform:rotate(${n*72-90}deg) translate(95px) rotate(90deg)">${x[0].toUpperCase()}</span>`).join('')}</div></div>
  <button class="amarillo" onclick="girar(${i})">🎡 ¡GIRAR!</button><div id="res${i}"></div>`;
@@ -129,9 +148,8 @@ function girar(i){
 }
 let mem={},primera={},bloqueo={};
 function juegoMemoria(i){
- let c=[];DIRECTAS[i][1].slice(0,4).forEach(x=>{c.push({t:x[1].toUpperCase(),p:x[1]});c.push({t:x[2],p:x[1]})});
- mem[i]=c.sort(()=>Math.random()-.5);primera[i]=null;
- pintarMem(i);
+ let c=[];TODOS[i][1].slice(0,4).forEach(x=>{c.push({t:x[1].toUpperCase(),p:x[1]});c.push({t:x[2],p:x[1]})});
+ mem[i]=c.sort(()=>Math.random()-.5);primera[i]=null;pintarMem(i);
 }
 function pintarMem(i){
  document.getElementById('juego'+i).innerHTML=`<div class="memoria">${mem[i].map((c,n)=>`<div class="mem ${c.open?'open':''} ${c.done?'done':''}" onclick="voltear(${i},${n})">${c.open||c.done?c.t:'❓'}</div>`).join('')}</div>`;
