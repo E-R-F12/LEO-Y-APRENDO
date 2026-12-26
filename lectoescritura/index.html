@@ -85,7 +85,25 @@ const TRABADAS=[
 ["PRA PRE PRI PRO PRU",[["pra","prado","🌿"],["pre","premio","🏆"],["pri","primo","👦"],["pro","profe","👩‍🏫"],["pru","prueba","📝"]]],
 ["TRA TRE TRI TRO TRU",[["tra","tren","🚂"],["tre","trece","1️⃣3️⃣"],["tri","triciclo","🚲"],["tro","tronco","🪵"],["tru","trueno","⛈️"]]]
 ];
-const TODOS=[...DIRECTAS,...TRABADAS];
+const INVERSAS=[
+["AB EB IB OB UB",[["ab","abdomen","🧍"],["eb","Ebro","🏞️"],["ib","Ibsen","📖"],["ob","objeto","🧸"],["ub","submarino","🚢"]]],
+["AC EC IC OC UC",[["ac","acción","🎬"],["ec","ectoplasma","👻"],["ic","ictericia","🟡"],["oc","octubre","🍂"],["uc","ducto","🛣️"]]],
+["AD ED ID OD UD",[["ad","adjetivo","📝"],["ed","Edgar","👦"],["id","identidad","🪪"],["od","odre","🍷"],["ud","virtud","⭐"]]],
+["AF EF IF OF UF",[["af","Afganistán","🇦🇫"],["ef","efecto","✨"],["if","Ifni","🗺️"],["of","oftalmólogo","👁️"],["uf","uf","😮‍💨"]]],
+["AG EG IG OG UG",[["ag","magma","🌋"],["eg","segmento","🧩"],["ig","ignorar","🙈"],["og","dogma","📜"],["ug","pugna","⚔️"]]],
+["AJ EJ IJ OJ UJ",[["aj","carcaj","🏹"],["ej","almofrej","🎒"],["ij","Fiyi","🏝️"],["oj","reloj","⏰"],["uj","boj","🌿"]]],
+["AK EK IK OK UK",[["ak","aikido","🥋"],["ek","ekeko","🗿"],["ik","ikebana","💐"],["ok","ok","👌"],["uk","ukelele","🎸"]]],
+["AL EL IL OL UL",[["al","alto","🏔️"],["el","elefante","🐘"],["il","ilusión","✨"],["ol","olmo","🌳"],["ul","último","🏁"]]],
+["AM EM IM OM UM",[["am","ambulancia","🚑"],["em","empanada","🥟"],["im","imán","🧲"],["om","ombligo","👶"],["um","umbral","🚪"]]],
+["AN EN IN ON UN",[["an","ancla","⚓"],["en","ensalada","🥗"],["in","invierno","❄️"],["on","once","1️⃣1️⃣"],["un","untar","🧈"]]],
+["AP EP IP OP UP",[["ap","apto","✅"],["ep","reptil","🦎"],["ip","elipse","⭕"],["op","opción","🔘"],["up","erupción","🌋"]]],
+["AR ER IR OR UR",[["ar","árbol","🌳"],["er","ermita","⛪"],["ir","Irlanda","🇮🇪"],["or","orquesta","🎻"],["ur","urna","🏺"]]],
+["AS ES IS OS US",[["as","astronauta","👨‍🚀"],["es","espejo","🪞"],["is","isla","🏝️"],["os","ostra","🦪"],["us","usted","🙂"]]],
+["AT ET IT OT UT",[["at","atlas","🗺️"],["et","etnia","👥"],["it","ritmo","🎵"],["ot","otoño","🍂"],["ut","fútbol","⚽"]]],
+["AX EX IX OX UX",[["ax","taxi","🚕"],["ex","examen","📝"],["ix","fénix","🐦‍🔥"],["ox","oxígeno","💨"],["ux","lux","💡"]]],
+["AZ EZ IZ OZ UZ",[["az","paz","🕊️"],["ez","pez","🐟"],["iz","nariz","👃"],["oz","arroz","🍚"],["uz","luz","💡"]]]
+];
+const TODOS=[...DIRECTAS,...TRABADAS,...INVERSAS];
 let html='';
 html+=seccion('letras','1. LETRAS',`<div class="letras">${'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').map(l=>`<div class="letra" onclick="hablar('${l} mayúscula, ${l.toLowerCase()} minúscula')">${l} <span>${l.toLowerCase()}</span></div>`).join('')}</div>`);
 html+=seccion('grupos','2. GRUPOS',
@@ -97,8 +115,9 @@ html+='</section>';
 html+=`<section id="trabadas"><h2 class="titulo">4. SÍLABAS TRABADAS</h2>`;
 TRABADAS.forEach((g,n)=>{ html+=bloqueJuegos(g,DIRECTAS.length+n); });
 html+='</section>';
-const INV=[["al","alto","🏔️"],["el","papel","📄"],["as","asno","🐴"],["es","estrella","⭐"],["is","isla","🏝️"],["an","antojo","🍬"],["en","ente","👤"],["ar","arte","🎨"],["er","verde","🟢"],["or","corto","✂️"]];
-html+=seccion('inversas','5. SÍLABAS INVERSAS',grupo('AL EL AS ES IS AN EN AR ER OR',INV));
+html+=`<section id="inversas"><h2 class="titulo">5. SÍLABAS INVERSAS</h2>`;
+INVERSAS.forEach((g,n)=>{ html+=bloqueJuegos(g,DIRECTAS.length+TRABADAS.length+n); });
+html+='</section>';
 const MASC=[["el perro","🐶"],["el gato","🐱"],["el sol","☀️"],["el libro","📖"],["el coche","🚗"],["el árbol","🌳"],["el queso","🧀"],["el zapato","👞"],["el ojo","👁️"],["el balón","⚽"]];
 const FEM=[["la mamá","👩"],["la casa","🏠"],["la luna","🌙"],["la leche","🥛"],["la mesa","🪑"],["la puerta","🚪"],["la flor","🌸"],["la manzana","🍎"],["la mano","🤚"],["la estrella","⭐"]];
 html+=seccion('palabras','6. MASCULINO Y FEMENINO - El / La',
