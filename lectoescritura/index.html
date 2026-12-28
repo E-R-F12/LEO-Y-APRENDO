@@ -10,6 +10,9 @@ header{background:#fff;padding:15px;position:sticky;top:0;z-index:10;box-shadow:
 h1{color:#1a3a8f;margin:0}nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 nav a{background:#eef2ff;padding:8px 14px;border-radius:20px;text-decoration:none;color:#1a3a8f;font-weight:bold;font-size:14px}
 nav a.dossier{background:#e91e63;color:#fff}nav a.creo{background:#00a651;color:#fff}nav a.cuentos{background:#7b1fa2;color:#fff}
+#app section{display:none}
+#app section.activa{display:block}
+nav a.activa{outline:3px solid #1a3a8f;outline-offset:2px}
 .titulo{background:#ffcc00;padding:12px;border-radius:10px;margin:25px 10px 10px;color:#1a3a8f}
 .sub{background:#fff3c4;padding:8px;border-radius:8px;margin:15px 10px 5px;color:#1a3a8f}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:10px}
@@ -327,7 +330,6 @@ html+=`<div class="constructor"><h3>🏗️ CONSTRUCTOR DE ORACIONES</h3>
 <div class="miOracion" id="miOracion">Elige arriba 👆</div>
 <button onclick="escucharMia()">🔊 Escuchar mi oración</button></div></section>`;
 
-// 8 CUENTOS
 html+=`<section id="cuentos"><h2 class="titulo">8. 📚 CUENTOS</h2>
 <p>Toca cada oración para escucharla, o escucha el cuento entero.</p>`;
 CUENTOS.forEach((c,i)=>{
@@ -515,4 +517,19 @@ function voltear(i,n){
  if(mem[i][a].p===mem[i][n].p){mem[i][a].done=mem[i][n].done=true;primera[i]=null;hablar('Muy bien');setTimeout(()=>pintarMem(i),400)}
  else{bloqueo[i]=true;setTimeout(()=>{mem[i][a].open=mem[i][n].open=false;primera[i]=null;bloqueo[i]=false;pintarMem(i)},900)}
 }
+
+// Pestañas independientes: solo se ve la elegida
+function mostrarPestana(){
+  let id=(location.hash||'#letras').slice(1);
+  if(!document.getElementById(id)) id='letras';
+  document.querySelectorAll('#app section').forEach(s=>{
+    s.classList.toggle('activa',s.id===id);
+  });
+  document.querySelectorAll('nav a').forEach(a=>{
+    a.classList.toggle('activa',a.getAttribute('href')==='#'+id);
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',mostrarPestana);
+mostrarPestana();
 </script></body></html>
