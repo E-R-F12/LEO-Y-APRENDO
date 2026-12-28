@@ -45,6 +45,8 @@ button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#f
 .oracion{background:#fff;margin:10px;padding:18px;border-radius:15px;font-size:28px;cursor:pointer;box-shadow:0 2px 5px #0001}
 .pieza{display:inline-block;padding:6px 14px;border-radius:12px;margin:3px;font-weight:bold}
 .det{background:#fff59d}.sust{background:#eeeeee;color:#000}.adj{background:#bbdefb;color:#0d47a1}.verbo{background:#ffcdd2;color:#b71c1c}
+.prep{background:#c8e6c9;color:#1b5e20}.adv{background:#ffe0b2;color:#e65100}.conj{background:#f8bbd0;color:#880e4f}
+.pron{background:#d1c4e9;color:#4527a0}
 .leyenda{margin:10px;font-size:16px}
 .constructor{background:#fff;margin:10px;padding:18px;border-radius:15px;border:3px solid #1a3a8f}
 .miOracion{font-size:32px;min-height:60px;margin:15px 0}
@@ -58,7 +60,7 @@ button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#f
 <a href="#letras">LETRAS</a><a href="#grupos">GRUPOS</a><a href="#directas">DIRECTAS</a>
 <a href="#trabadas">TRABADAS</a><a href="#inversas">INVERSAS</a>
 <a href="#palabras">MASCULINO-FEMENINO / SINGULAR-PLURAL</a>
-<a class="creo" href="#creo">🧩 CREO ORACIONES</a>
+<a class="creo" href="#creo">🧩 CONSTRUYO ORACIONES</a>
 <a class="dossier" href="#dossier">📂 DOSSIER</a>
 </nav></header>
 <div id="app"></div><footer style="padding:20px">LEO Y APRENDO - Lectoescritura</footer>
@@ -134,9 +136,9 @@ const INVERSAS=[
 ["AX EX IX OX UX",[["ax","taxi","🚕"],["ex","examen","📝"],["ix","fénix","🐦‍🔥"],["ox","oxígeno","💨"],["ux","lux","💡"]]],
 ["AZ EZ IZ OZ UZ",[["az","paz","🕊️"],["ez","pez","🐟"],["iz","nariz","👃"],["oz","arroz","🍚"],["uz","luz","💡"]]]
 ];
-// [singular, plural, icono]
 const MASC=[["el perro","los perros","🐶"],["el gato","los gatos","🐱"],["el sol","los soles","☀️"],["el libro","los libros","📖"],["el coche","los coches","🚗"],["el árbol","los árboles","🌳"],["el queso","los quesos","🧀"],["el zapato","los zapatos","👞"],["el ojo","los ojos","👁️"],["el balón","los balones","⚽"]];
 const FEM=[["la mamá","las mamás","👩"],["la casa","las casas","🏠"],["la luna","las lunas","🌙"],["la leche","las leches","🥛"],["la mesa","las mesas","🪑"],["la puerta","las puertas","🚪"],["la flor","las flores","🌸"],["la manzana","las manzanas","🍎"],["la mano","las manos","🤚"],["la estrella","las estrellas","⭐"]];
+
 const NIVELES=[
 {titulo:"NIVEL 1 - Sustantivo + Verbo",ejemplos:[
  {icono:"🐶",palabras:[["El","det"],["perro","sust"],["corre","verbo"]]},
@@ -159,7 +161,68 @@ const NIVELES=[
  {icono:"🐱",palabras:[["El","det"],["gato","sust"],["negro","adj"],["duerme","verbo"]]},
  {icono:"🌸",palabras:[["La","det"],["flor","sust"],["roja","adj"],["crece","verbo"]]},
  {icono:"🚗",palabras:[["El","det"],["coche","sust"],["azul","adj"],["va","verbo"],["rápido","adj"]]}
-],correcta:["La flor roja crece","La flor rojo crece"],hueco:{antes:"El perro",despues:"corre",opciones:["pequeño","pequeña","pequeños"],buena:"pequeño"}}
+],correcta:["La flor roja crece","La flor rojo crece"],hueco:{antes:"El perro",despues:"corre",opciones:["pequeño","pequeña","pequeños"],buena:"pequeño"}},
+{titulo:"NIVEL 4 - Demostrativos y posesivos: este, ese, aquel / mi, tu, su, nuestro",ejemplos:[
+ {icono:"🐶",palabras:[["Este","det"],["perro","sust"],["corre","verbo"]]},
+ {icono:"🐱",palabras:[["Ese","det"],["gato","sust"],["duerme","verbo"]]},
+ {icono:"🚗",palabras:[["Aquel","det"],["coche","sust"],["va","verbo"],["rápido","adj"]]},
+ {icono:"🏠",palabras:[["Mi","det"],["casa","sust"],["es","verbo"],["grande","adj"]]},
+ {icono:"📖",palabras:[["Tu","det"],["libro","sust"],["es","verbo"],["nuevo","adj"]]},
+ {icono:"⚽",palabras:[["Su","det"],["pelota","sust"],["rueda","verbo"]]},
+ {icono:"🌳",palabras:[["Nuestro","det"],["parque","sust"],["es","verbo"],["bonito","adj"]]}
+],correcta:["Esta casa es grande","Este casa es grande"],hueco:{antes:"",despues:"perro corre",opciones:["Este","Esta","Estas"],buena:"Este"}},
+{titulo:"NIVEL 5 - Preposiciones: en, a, sobre, bajo, con, de",ejemplos:[
+ {icono:"🐶🌳",palabras:[["El","det"],["perro","sust"],["corre","verbo"],["en","prep"],["el","det"],["parque","sust"]]},
+ {icono:"👧🏫",palabras:[["La","det"],["niña","sust"],["va","verbo"],["a","prep"],["la","det"],["escuela","sust"]]},
+ {icono:"📖🪑",palabras:[["El","det"],["libro","sust"],["está","verbo"],["sobre","prep"],["la","det"],["mesa","sust"]]},
+ {icono:"🐱🪑",palabras:[["El","det"],["gato","sust"],["duerme","verbo"],["bajo","prep"],["la","det"],["silla","sust"]]},
+ {icono:"👧🐶",palabras:[["La","det"],["niña","sust"],["juega","verbo"],["con","prep"],["el","det"],["perro","sust"]]},
+ {icono:"🧀🐭",palabras:[["El","det"],["queso","sust"],["es","verbo"],["de","prep"],["el","det"],["ratón","sust"]]}
+],correcta:["El libro está sobre la mesa","El libro está sobre el mesa"],hueco:{antes:"El perro corre",despues:"el parque",opciones:["en","sobre","bajo"],buena:"en"}},
+{titulo:"NIVEL 6 - Adverbios: hoy, aquí, fuera, dentro, bien, rápido, mucho",ejemplos:[
+ {icono:"📅",palabras:[["Hoy","adv"],["el","det"],["perro","sust"],["corre","verbo"]]},
+ {icono:"📍",palabras:[["El","det"],["gato","sust"],["está","verbo"],["aquí","adv"]]},
+ {icono:"🌳",palabras:[["La","det"],["niña","sust"],["juega","verbo"],["fuera","adv"]]},
+ {icono:"🏠",palabras:[["El","det"],["bebé","sust"],["duerme","verbo"],["dentro","adv"]]},
+ {icono:"🎤",palabras:[["Mi","det"],["mamá","sust"],["canta","verbo"],["bien","adv"]]},
+ {icono:"🏃",palabras:[["El","det"],["niño","sust"],["corre","verbo"],["rápido","adv"]]},
+ {icono:"🍎",palabras:[["La","det"],["niña","sust"],["come","verbo"],["mucho","adv"]]}
+],correcta:["Hoy el perro corre","Hoy el perro corren"],hueco:{antes:"Mi mamá canta",despues:"",opciones:["bien","bueno","buena"],buena:"bien"}},
+{titulo:"NIVEL 7 - Conjunciones: y, o, pero, porque",ejemplos:[
+ {icono:"🐶🐱",palabras:[["El","det"],["perro","sust"],["y","conj"],["el","det"],["gato","sust"],["juegan","verbo"]]},
+ {icono:"🍞🧀",palabras:[["Quiero","verbo"],["pan","sust"],["o","conj"],["queso","sust"]]},
+ {icono:"🍞🧀",palabras:[["Quiero","verbo"],["pan","sust"],["pero","conj"],["no","adv"],["quiero","verbo"],["queso","sust"]]},
+ {icono:"🍽️",palabras:[["Como","verbo"],["porque","conj"],["tengo","verbo"],["hambre","sust"]]},
+ {icono:"👧👦",palabras:[["La","det"],["niña","sust"],["y","conj"],["el","det"],["niño","sust"],["leen","verbo"]]}
+],correcta:["El perro y el gato juegan","El perro y el gato juega"],hueco:{antes:"El perro",despues:"el gato juegan",opciones:["y","o","pero"],buena:"y"}},
+{titulo:"NIVEL 8 - Verbos: yo, tú, él, ella, nosotros, vosotros, ellos",ejemplos:[
+ {icono:"🙋🍽️",palabras:[["Yo","pron"],["como","verbo"]]},
+ {icono:"👉🍽️",palabras:[["Tú","pron"],["comes","verbo"]]},
+ {icono:"👦🍽️",palabras:[["Él","pron"],["come","verbo"]]},
+ {icono:"👧🍽️",palabras:[["Ella","pron"],["come","verbo"]]},
+ {icono:"👧👦🍽️",palabras:[["Nosotros","pron"],["comemos","verbo"]]},
+ {icono:"👧👦👧🍽️",palabras:[["Vosotros","pron"],["coméis","verbo"]]},
+ {icono:"👥🍽️",palabras:[["Ellos","pron"],["comen","verbo"]]},
+ {icono:"🙋🏃",palabras:[["Yo","pron"],["corro","verbo"],["en","prep"],["el","det"],["parque","sust"]]}
+],correcta:["Yo como","Yo comes"],hueco:{antes:"Tú",despues:"",opciones:["comes","como","comen"],buena:"comes"}},
+{titulo:"NIVEL 9 - Verbos: ayer, hoy, mañana",ejemplos:[
+ {icono:"⬅️📅🍽️",palabras:[["Ayer","adv"],["yo","pron"],["comí","verbo"]]},
+ {icono:"📅🍽️",palabras:[["Hoy","adv"],["yo","pron"],["como","verbo"]]},
+ {icono:"➡️📅🍽️",palabras:[["Mañana","adv"],["yo","pron"],["comeré","verbo"]]},
+ {icono:"⬅️🏃",palabras:[["Ayer","adv"],["el","det"],["perro","sust"],["corrió","verbo"]]},
+ {icono:"🏃",palabras:[["Hoy","adv"],["el","det"],["perro","sust"],["corre","verbo"]]},
+ {icono:"➡️🏃",palabras:[["Mañana","adv"],["el","det"],["perro","sust"],["correrá","verbo"]]}
+],correcta:["Mañana yo comeré","Mañana yo comí"],hueco:{antes:"Ayer yo",despues:"",opciones:["comí","como","comeré"],buena:"comí"}},
+{titulo:"NIVEL 10 - Verbos compuestos: he comido, voy a comer",ejemplos:[
+ {icono:"✅🍽️",palabras:[["Yo","pron"],["he","verbo"],["comido","verbo"]]},
+ {icono:"✅🍽️",palabras:[["Tú","pron"],["has","verbo"],["comido","verbo"]]},
+ {icono:"✅🍽️",palabras:[["Él","pron"],["ha","verbo"],["comido","verbo"]]},
+ {icono:"✅🍽️",palabras:[["Nosotros","pron"],["hemos","verbo"],["comido","verbo"]]},
+ {icono:"➡️🍽️",palabras:[["Yo","pron"],["voy","verbo"],["a","prep"],["comer","verbo"]]},
+ {icono:"➡️🍽️",palabras:[["Tú","pron"],["vas","verbo"],["a","prep"],["comer","verbo"]]},
+ {icono:"➡️🍽️",palabras:[["Él","pron"],["va","verbo"],["a","prep"],["comer","verbo"]]},
+ {icono:"➡️🏃",palabras:[["Nosotros","pron"],["vamos","verbo"],["a","prep"],["correr","verbo"]]}
+],correcta:["Yo he comido","Yo has comido"],hueco:{antes:"Yo voy",despues:"comer",opciones:["a","en","de"],buena:"a"}}
 ];
 const BLOQUES=[["El","perro","pequeño","🐶"],["La","perra","pequeña","🐶"],["Los","perros","pequeños","🐶🐶"],["Las","perras","pequeñas","🐶🐶"],
 ["El","gato","negro","🐱"],["La","gata","negra","🐱"],["La","casa","grande","🏠"],["El","coche","azul","🚗"],["La","flor","roja","🌸"],["El","sol","amarillo","☀️"]];
@@ -183,7 +246,6 @@ html+=`<section id="inversas"><h2 class="titulo">5. SÍLABAS INVERSAS</h2>`;
 INVERSAS.forEach((g,n)=>{ html+=bloqueJuegos(g,GRUPOS.length+DIRECTAS.length+TRABADAS.length+n); });
 html+='</section>';
 
-// 6 MASCULINO-FEMENINO / SINGULAR-PLURAL
 function pareja(x,clase){
  return `<div class="pareja">
  <div class="card" onclick="hablar('${x[0]}, singular, uno')"><div class="icono">${x[2]}</div><b class="${clase}">${x[0]}</b><div class="uno">SINGULAR - uno</div>🔊</div>
@@ -210,8 +272,8 @@ function fraseHTML(e){
  return `<div class="oracion" onclick="hablar('${texto}')"><span style="font-size:40px">${e.icono}</span><br>
  ${e.palabras.map(p=>`<span class="pieza ${p[1]}">${p[0]}</span>`).join('')} 🔊</div>`;
 }
-html+=`<section id="creo"><h2 class="titulo">7. 🧩 CREO ORACIONES</h2>
-<div class="leyenda"><span class="pieza det">determinante</span><span class="pieza sust">sustantivo</span><span class="pieza adj">adjetivo</span><span class="pieza verbo">verbo</span></div>`;
+html+=`<section id="creo"><h2 class="titulo">7. 🧩 CONSTRUYO ORACIONES</h2>
+<div class="leyenda"><span class="pieza det">determinante</span><span class="pieza sust">sustantivo</span><span class="pieza adj">adjetivo</span><span class="pieza pron">yo, tú, él</span><span class="pieza verbo">verbo</span><span class="pieza prep">preposición</span><span class="pieza adv">adverbio</span><span class="pieza conj">conjunción</span></div>`;
 NIVELES.forEach((n,i)=>{
  html+=`<h3 class="sub">${n.titulo}</h3>`+n.ejemplos.map(fraseHTML).join('');
  html+=`<div class="juegos"><h3>🎮 JUEGOS DEL NIVEL ${i+1}</h3>
@@ -257,12 +319,11 @@ ${INVERSAS.map(g=>ficha(g[0],g[1])).join('')}
 <h3 class="sub">MASCULINO-FEMENINO / SINGULAR-PLURAL</h3>
 ${ficha('EL - LOS / Singular - Plural',MASC.map(x=>[x[0],x[1],x[2]]))}
 ${ficha('LA - LAS / Singular - Plural',FEM.map(x=>[x[0],x[1],x[2]]))}
-<h3 class="sub">CREO ORACIONES</h3>
+<h3 class="sub">CONSTRUYO ORACIONES</h3>
 ${NIVELES.map(n=>ficha(n.titulo,n.ejemplos.map(e=>['🧩',e.palabras.map(p=>p[0]).join(' ')+'.',e.icono]))).join('')}
 </div></section>`;
 document.getElementById('app').innerHTML=html;
 
-// Juego singular o plural
 let respuestaNumero='';
 function juegoNumero(){
  let todas=[...MASC,...FEM],x=todas[Math.floor(Math.random()*todas.length)];
