@@ -50,11 +50,14 @@ button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#f
 .miOracion{font-size:32px;min-height:60px;margin:15px 0}
 .opcion{background:#eef2ff;color:#1a3a8f;border:2px solid #1a3a8f}
 .opcion.elegida{background:#1a3a8f;color:#fff}
+.pareja{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:#fff;margin:10px;padding:12px;border-radius:15px}
+.flecha2{font-size:30px;color:#00a651;font-weight:bold}
+.uno{font-size:15px;color:#666}.muchos{font-size:15px;color:#00a651;font-weight:bold}
 </style></head><body>
 <header><h1>📖 LEO Y APRENDO</h1><nav>
 <a href="#letras">LETRAS</a><a href="#grupos">GRUPOS</a><a href="#directas">DIRECTAS</a>
 <a href="#trabadas">TRABADAS</a><a href="#inversas">INVERSAS</a>
-<a href="#palabras">MASCULINO Y FEMENINO</a>
+<a href="#palabras">MASCULINO-FEMENINO / SINGULAR-PLURAL</a>
 <a class="creo" href="#creo">🧩 CREO ORACIONES</a>
 <a class="dossier" href="#dossier">📂 DOSSIER</a>
 </nav></header>
@@ -131,10 +134,9 @@ const INVERSAS=[
 ["AX EX IX OX UX",[["ax","taxi","🚕"],["ex","examen","📝"],["ix","fénix","🐦‍🔥"],["ox","oxígeno","💨"],["ux","lux","💡"]]],
 ["AZ EZ IZ OZ UZ",[["az","paz","🕊️"],["ez","pez","🐟"],["iz","nariz","👃"],["oz","arroz","🍚"],["uz","luz","💡"]]]
 ];
-const MASC=[["el perro","🐶"],["el gato","🐱"],["el sol","☀️"],["el libro","📖"],["el coche","🚗"],["el árbol","🌳"],["el queso","🧀"],["el zapato","👞"],["el ojo","👁️"],["el balón","⚽"]];
-const FEM=[["la mamá","👩"],["la casa","🏠"],["la luna","🌙"],["la leche","🥛"],["la mesa","🪑"],["la puerta","🚪"],["la flor","🌸"],["la manzana","🍎"],["la mano","🤚"],["la estrella","⭐"]];
-
-// CREO ORACIONES niveles 1 a 3. Cada palabra: [palabra, tipo]
+// [singular, plural, icono]
+const MASC=[["el perro","los perros","🐶"],["el gato","los gatos","🐱"],["el sol","los soles","☀️"],["el libro","los libros","📖"],["el coche","los coches","🚗"],["el árbol","los árboles","🌳"],["el queso","los quesos","🧀"],["el zapato","los zapatos","👞"],["el ojo","los ojos","👁️"],["el balón","los balones","⚽"]];
+const FEM=[["la mamá","las mamás","👩"],["la casa","las casas","🏠"],["la luna","las lunas","🌙"],["la leche","las leches","🥛"],["la mesa","las mesas","🪑"],["la puerta","las puertas","🚪"],["la flor","las flores","🌸"],["la manzana","las manzanas","🍎"],["la mano","las manos","🤚"],["la estrella","las estrellas","⭐"]];
 const NIVELES=[
 {titulo:"NIVEL 1 - Sustantivo + Verbo",ejemplos:[
  {icono:"🐶",palabras:[["El","det"],["perro","sust"],["corre","verbo"]]},
@@ -180,11 +182,29 @@ html+='</section>';
 html+=`<section id="inversas"><h2 class="titulo">5. SÍLABAS INVERSAS</h2>`;
 INVERSAS.forEach((g,n)=>{ html+=bloqueJuegos(g,GRUPOS.length+DIRECTAS.length+TRABADAS.length+n); });
 html+='</section>';
-html+=seccion('palabras','6. MASCULINO Y FEMENINO - El / La',
-`<h3 class="sub">🔵 EL - Masculino</h3><div class="grid">${MASC.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div><b class="azul">${x[0]}</b><br>🔊</div>`).join('')}</div>
-<h3 class="sub">🔴 LA - Femenino</h3><div class="grid">${FEM.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div><b class="rosa">${x[0]}</b><br>🔊</div>`).join('')}</div>`);
 
-// 7 CREO ORACIONES
+// 6 MASCULINO-FEMENINO / SINGULAR-PLURAL
+function pareja(x,clase){
+ return `<div class="pareja">
+ <div class="card" onclick="hablar('${x[0]}, singular, uno')"><div class="icono">${x[2]}</div><b class="${clase}">${x[0]}</b><div class="uno">SINGULAR - uno</div>🔊</div>
+ <div class="flecha2">➡️</div>
+ <div class="card" onclick="hablar('${x[1]}, plural, muchos')"><div class="icono">${x[2]}${x[2]}${x[2]}</div><b class="${clase}">${x[1]}</b><div class="muchos">PLURAL - muchos</div>🔊</div>
+ </div>`;
+}
+html+=`<section id="palabras"><h2 class="titulo">6. MASCULINO Y FEMENINO / SINGULAR Y PLURAL</h2>
+<p><b>SINGULAR</b> es uno. <b>PLURAL</b> es muchos.</p>
+<h3 class="sub">🔵 EL - Masculino singular ➡️ LOS - Masculino plural</h3>
+${MASC.map(x=>pareja(x,'azul')).join('')}
+<h3 class="sub">🔴 LA - Femenino singular ➡️ LAS - Femenino plural</h3>
+${FEM.map(x=>pareja(x,'rosa')).join('')}
+<h3 class="sub">¿CÓMO SE HACE EL PLURAL?</h3>
+<div class="oracion" onclick="hablar('Si termina en vocal, se añade ese. Perro, perros. Casa, casas')">1. Termina en vocal ➡️ se añade <b class="rojo">-s</b><br>perro ➡️ perro<b class="rojo">s</b> &nbsp; casa ➡️ casa<b class="rojo">s</b> 🔊</div>
+<div class="oracion" onclick="hablar('Si termina en consonante, se añade es. Sol, soles. Flor, flores')">2. Termina en consonante ➡️ se añade <b class="rojo">-es</b><br>sol ➡️ sol<b class="rojo">es</b> &nbsp; flor ➡️ flor<b class="rojo">es</b> 🔊</div>
+<div class="oracion" onclick="hablar('Si termina en zeta, la zeta cambia a ce. Pez, peces. Luz, luces')">3. Termina en <b>z</b> ➡️ la z cambia a <b class="rojo">c</b> y se añade <b class="rojo">-es</b><br>pe<b>z</b> ➡️ pe<b class="rojo">ces</b> &nbsp; lu<b>z</b> ➡️ lu<b class="rojo">ces</b> 🔊</div>
+<div class="juegos"><h3>🎮 JUEGO - ¿SINGULAR O PLURAL?</h3>
+<button onclick="juegoNumero()">▶️ Jugar</button><div id="juegoNumero"></div></div>
+</section>`;
+
 function fraseHTML(e){
  let texto=e.palabras.map(p=>p[0]).join(' ');
  return `<div class="oracion" onclick="hablar('${texto}')"><span style="font-size:40px">${e.icono}</span><br>
@@ -206,7 +226,6 @@ html+=`<div class="constructor"><h3>🏗️ CONSTRUCTOR DE ORACIONES</h3>
 <div class="miOracion" id="miOracion">Elige arriba 👆</div>
 <button onclick="escucharMia()">🔊 Escuchar mi oración</button></div></section>`;
 
-// 8 DOSSIER
 function ficha(titulo,items){
  return `<div class="ficha"><h3>✏️ ${titulo}</h3><div class="nombre">Nombre: ______________________ &nbsp; Fecha: __________</div>
  ${items.map(x=>`<div class="fila"><div class="ic">${x[2]}</div><div class="modelo">${x[0]}<small>${x[1]}</small></div><div class="repasar">${x[1]} ${x[1]}</div><div class="linea"></div></div>`).join('')}
@@ -235,15 +254,34 @@ ${DIRECTAS.map(g=>ficha(g[0],g[1])).join('')}
 ${TRABADAS.map(g=>ficha(g[0],g[1])).join('')}
 <h3 class="sub">SÍLABAS INVERSAS</h3>
 ${INVERSAS.map(g=>ficha(g[0],g[1])).join('')}
-<h3 class="sub">MASCULINO Y FEMENINO</h3>
-${ficha('EL - Masculino',MASC.map(x=>['el',x[0],x[1]]))}
-${ficha('LA - Femenino',FEM.map(x=>['la',x[0],x[1]]))}
+<h3 class="sub">MASCULINO-FEMENINO / SINGULAR-PLURAL</h3>
+${ficha('EL - LOS / Singular - Plural',MASC.map(x=>[x[0],x[1],x[2]]))}
+${ficha('LA - LAS / Singular - Plural',FEM.map(x=>[x[0],x[1],x[2]]))}
 <h3 class="sub">CREO ORACIONES</h3>
 ${NIVELES.map(n=>ficha(n.titulo,n.ejemplos.map(e=>['🧩',e.palabras.map(p=>p[0]).join(' ')+'.',e.icono]))).join('')}
 </div></section>`;
 document.getElementById('app').innerHTML=html;
 
-// Juegos de CREO ORACIONES
+// Juego singular o plural
+let respuestaNumero='';
+function juegoNumero(){
+ let todas=[...MASC,...FEM],x=todas[Math.floor(Math.random()*todas.length)];
+ let plural=Math.random()<.5;
+ respuestaNumero=plural?'plural':'singular';
+ let palabra=plural?x[1]:x[0], iconos=plural?x[2]+x[2]+x[2]:x[2];
+ hablar(palabra);
+ document.getElementById('juegoNumero').innerHTML=
+ `<div style="font-size:50px;margin:15px">${iconos}</div><div class="miOracion">${palabra} 🔊</div>
+ <button class="opcion" onclick="respondeNumero('singular')">1️⃣ SINGULAR - uno</button>
+ <button class="opcion" onclick="respondeNumero('plural')">👥 PLURAL - muchos</button>
+ <p id="msgNumero"></p>`;
+}
+function respondeNumero(r){
+ let bien=r===respuestaNumero;
+ document.getElementById('msgNumero').textContent=bien?'🎉 ¡Muy bien!':'😊 Prueba otra vez';
+ hablar(bien?'Muy bien':'Prueba otra vez');
+}
+
 let orden={},miBloque=null,miVerbo=null;
 function juegoOrdenar(i){
  let e=NIVELES[i].ejemplos[Math.floor(Math.random()*NIVELES[i].ejemplos.length)];
