@@ -2,6 +2,8 @@
 <html lang="es"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LEO Y APRENDO - Lectoescritura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+ES:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{font-family:Arial;margin:0;background:#fff8e1;color:#333;text-align:center}
 header{background:#fff;padding:15px;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px #0002}
@@ -32,14 +34,14 @@ button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#f
 .mem{height:80px;background:#1a3a8f;color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:bold}
 .mem.open{background:#ffc107;color:#333}.mem.done{background:#00a651;color:#fff}
 .ficha{background:#fff;margin:15px 10px;padding:20px;border-radius:15px;text-align:left;border:2px dashed #e91e63}
-.ficha h3{color:#1a3a8f;text-align:center;margin:5px 0 15px}
-.fila{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eee}
+.ficha h3{color:#1a3a8f;text-align:center;margin:5px 0 15px;font-family:'Playwrite ES',cursive}
+.fila{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
 .fila .ic{font-size:34px;width:45px;text-align:center}
-.modelo{font-size:26px;font-weight:bold;color:#1a3a8f;min-width:150px}
-.modelo small{display:block;font-size:18px;color:#d50000}
-.repasar{font-size:34px;letter-spacing:4px;color:#ccc;font-weight:bold;flex:1}
-.linea{flex:1;border-bottom:3px solid #999;height:42px}
-.nombre{margin:10px 0 20px;font-size:18px}
+.modelo{font-family:'Playwrite ES',cursive;font-size:28px;color:#1a3a8f;min-width:170px;line-height:1.5}
+.modelo small{display:block;font-size:22px;color:#d50000}
+.repasar{font-family:'Playwrite ES',cursive;font-size:36px;color:#ccc;flex:1;line-height:1.5}
+.linea{flex:1;border-bottom:3px solid #999;height:50px}
+.nombre{margin:10px 0 20px;font-size:18px;font-family:'Playwrite ES',cursive}
 </style></head><body>
 <header><h1>📖 LEO Y APRENDO</h1><nav>
 <a href="#letras">LETRAS</a><a href="#grupos">GRUPOS</a><a href="#directas">DIRECTAS</a>
@@ -146,7 +148,7 @@ html+=seccion('palabras','6. MASCULINO Y FEMENINO - El / La',
 <h3 class="sub">🔴 LA - Femenino</h3><div class="grid">${FEM.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div><b class="rosa">${x[0]}</b><br>🔊</div>`).join('')}</div>`);
 html+=seccion('oraciones','7. ORACIONES',`<div class="grid">${OR.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div>${x[0]}<br>🔊</div>`).join('')}</div>`);
 
-// 8 DOSSIER fotocopiable, una ficha por letra
+// 8 DOSSIER en letra enlazada tipo Rubio
 function ficha(titulo,items){
  return `<div class="ficha"><h3>✏️ ${titulo}</h3><div class="nombre">Nombre: ______________________ &nbsp; Fecha: __________</div>
  ${items.map(x=>`<div class="fila"><div class="ic">${x[2]}</div><div class="modelo">${x[0]}<small>${x[1]}</small></div><div class="repasar">${x[1]} ${x[1]}</div><div class="linea"></div></div>`).join('')}
@@ -165,7 +167,7 @@ function fichaLetra(l){
  ]);
 }
 html+=`<section id="dossier"><h2 class="titulo">8. 📂 DOSSIER - Fichas para copiar y escribir</h2>
-<p>Repasa las palabras en gris y cópialas en la línea. Puedes imprimir cada ficha o todo el dossier.</p>
+<p>Letra enlazada tipo Rubio. Repasa las palabras en gris y cópialas en la línea.</p>
 <button class="rosaB" onclick="imprimirTodo()">🖨️ Imprimir todo el DOSSIER</button>
 <div id="fichas">
 <h3 class="sub">VOCALES</h3>
@@ -190,14 +192,20 @@ document.getElementById('app').innerHTML=html;
 
 function imprimirHTML(contenido){
  let w=window.open('','_blank');
- w.document.write(`<html><head><title>DOSSIER - LEO Y APRENDO</title><style>
+ w.document.write(`<html><head><title>DOSSIER - LEO Y APRENDO</title>
+ <link href="https://fonts.googleapis.com/css2?family=Playwrite+ES:wght@400;700&display=swap" rel="stylesheet">
+ <style>
  body{font-family:Arial;color:#333}.ficha{page-break-after:always;padding:20px}
- .ficha h3{color:#1a3a8f;text-align:center}.fila{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eee}
- .ic{font-size:34px;width:45px;text-align:center}.modelo{font-size:26px;font-weight:bold;color:#1a3a8f;min-width:150px}
- .modelo small{display:block;font-size:18px;color:#d50000}.repasar{font-size:34px;letter-spacing:4px;color:#ccc;font-weight:bold;flex:1}
- .linea{flex:1;border-bottom:3px solid #999;height:42px}.nombre{margin:10px 0 20px;font-size:18px}button{display:none}
+ .ficha h3{color:#1a3a8f;text-align:center;font-family:'Playwrite ES',cursive}
+ .fila{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
+ .ic{font-size:34px;width:45px;text-align:center}
+ .modelo{font-family:'Playwrite ES',cursive;font-size:28px;color:#1a3a8f;min-width:170px;line-height:1.5}
+ .modelo small{display:block;font-size:22px;color:#d50000}
+ .repasar{font-family:'Playwrite ES',cursive;font-size:36px;color:#ccc;flex:1;line-height:1.5}
+ .linea{flex:1;border-bottom:3px solid #999;height:50px}
+ .nombre{margin:10px 0 20px;font-size:18px;font-family:'Playwrite ES',cursive}button{display:none}
  </style></head><body>${contenido}</body></html>`);
- w.document.close();w.focus();setTimeout(()=>w.print(),400);
+ w.document.close();w.focus();setTimeout(()=>w.print(),900);
 }
 function imprimirFicha(btn){imprimirHTML(btn.closest('.ficha').outerHTML)}
 function imprimirTodo(){imprimirHTML(document.getElementById('fichas').innerHTML)}
