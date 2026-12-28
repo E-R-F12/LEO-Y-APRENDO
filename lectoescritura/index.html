@@ -9,7 +9,7 @@
 header{background:#fff;padding:15px;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px #0002}
 h1{color:#1a3a8f;margin:0}nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 nav a{background:#eef2ff;padding:8px 14px;border-radius:20px;text-decoration:none;color:#1a3a8f;font-weight:bold;font-size:14px}
-nav a.dossier{background:#e91e63;color:#fff}
+nav a.dossier{background:#e91e63;color:#fff}nav a.creo{background:#00a651;color:#fff}
 .titulo{background:#ffcc00;padding:12px;border-radius:10px;margin:25px 10px 10px;color:#1a3a8f}
 .sub{background:#fff3c4;padding:8px;border-radius:8px;margin:15px 10px 5px;color:#1a3a8f}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:10px}
@@ -42,11 +42,20 @@ button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#f
 .repasar{font-family:'Playwrite ES',cursive;font-size:36px;color:#ccc;flex:1;line-height:1.5}
 .linea{flex:1;border-bottom:3px solid #999;height:50px}
 .nombre{margin:10px 0 20px;font-size:18px;font-family:'Playwrite ES',cursive}
+.oracion{background:#fff;margin:10px;padding:18px;border-radius:15px;font-size:28px;cursor:pointer;box-shadow:0 2px 5px #0001}
+.pieza{display:inline-block;padding:6px 14px;border-radius:12px;margin:3px;font-weight:bold}
+.det{background:#fff59d}.sust{background:#eeeeee;color:#000}.adj{background:#bbdefb;color:#0d47a1}.verbo{background:#ffcdd2;color:#b71c1c}
+.leyenda{margin:10px;font-size:16px}
+.constructor{background:#fff;margin:10px;padding:18px;border-radius:15px;border:3px solid #1a3a8f}
+.miOracion{font-size:32px;min-height:60px;margin:15px 0}
+.opcion{background:#eef2ff;color:#1a3a8f;border:2px solid #1a3a8f}
+.opcion.elegida{background:#1a3a8f;color:#fff}
 </style></head><body>
 <header><h1>📖 LEO Y APRENDO</h1><nav>
 <a href="#letras">LETRAS</a><a href="#grupos">GRUPOS</a><a href="#directas">DIRECTAS</a>
 <a href="#trabadas">TRABADAS</a><a href="#inversas">INVERSAS</a>
-<a href="#palabras">MASCULINO Y FEMENINO</a><a href="#oraciones">ORACIONES</a>
+<a href="#palabras">MASCULINO Y FEMENINO</a>
+<a class="creo" href="#creo">🧩 CREO ORACIONES</a>
 <a class="dossier" href="#dossier">📂 DOSSIER</a>
 </nav></header>
 <div id="app"></div><footer style="padding:20px">LEO Y APRENDO - Lectoescritura</footer>
@@ -124,7 +133,35 @@ const INVERSAS=[
 ];
 const MASC=[["el perro","🐶"],["el gato","🐱"],["el sol","☀️"],["el libro","📖"],["el coche","🚗"],["el árbol","🌳"],["el queso","🧀"],["el zapato","👞"],["el ojo","👁️"],["el balón","⚽"]];
 const FEM=[["la mamá","👩"],["la casa","🏠"],["la luna","🌙"],["la leche","🥛"],["la mesa","🪑"],["la puerta","🚪"],["la flor","🌸"],["la manzana","🍎"],["la mano","🤚"],["la estrella","⭐"]];
-const OR=[["Mamá me ama","❤️"],["El sol brilla","☀️"],["Mi perro corre","🐶"],["Me gusta la playa","🏖️"],["El tren va rápido","🚂"]];
+
+// CREO ORACIONES niveles 1 a 3. Cada palabra: [palabra, tipo]
+const NIVELES=[
+{titulo:"NIVEL 1 - Sustantivo + Verbo",ejemplos:[
+ {icono:"🐶",palabras:[["El","det"],["perro","sust"],["corre","verbo"]]},
+ {icono:"👧",palabras:[["La","det"],["niña","sust"],["duerme","verbo"]]},
+ {icono:"🐱",palabras:[["El","det"],["gato","sust"],["salta","verbo"]]},
+ {icono:"☀️",palabras:[["El","det"],["sol","sust"],["brilla","verbo"]]},
+ {icono:"🐦",palabras:[["El","det"],["pájaro","sust"],["vuela","verbo"]]}
+],correcta:["El perro corre","La perro corre"],hueco:{antes:"El",despues:"corre",opciones:["perro","casa","mesa"],buena:"perro"}},
+{titulo:"NIVEL 2 - Determinante + Sustantivo + Verbo",ejemplos:[
+ {icono:"🐶",palabras:[["Un","det"],["perro","sust"],["corre","verbo"]]},
+ {icono:"👧",palabras:[["Una","det"],["niña","sust"],["duerme","verbo"]]},
+ {icono:"🐶🐶",palabras:[["Los","det"],["perros","sust"],["corren","verbo"]]},
+ {icono:"👧👧",palabras:[["Las","det"],["niñas","sust"],["duermen","verbo"]]},
+ {icono:"🐱🐱",palabras:[["Unos","det"],["gatos","sust"],["saltan","verbo"]]},
+ {icono:"🌸🌸",palabras:[["Unas","det"],["flores","sust"],["crecen","verbo"]]}
+],correcta:["Las niñas duermen","La niñas duermen"],hueco:{antes:"",despues:"perros corren",opciones:["Los","La","Una"],buena:"Los"}},
+{titulo:"NIVEL 3 - Determinante + Sustantivo + Adjetivo + Verbo",ejemplos:[
+ {icono:"🐶",palabras:[["El","det"],["perro","sust"],["pequeño","adj"],["corre","verbo"]]},
+ {icono:"🏠",palabras:[["La","det"],["casa","sust"],["grande","adj"],["es","verbo"],["bonita","adj"]]},
+ {icono:"🐱",palabras:[["El","det"],["gato","sust"],["negro","adj"],["duerme","verbo"]]},
+ {icono:"🌸",palabras:[["La","det"],["flor","sust"],["roja","adj"],["crece","verbo"]]},
+ {icono:"🚗",palabras:[["El","det"],["coche","sust"],["azul","adj"],["va","verbo"],["rápido","adj"]]}
+],correcta:["La flor roja crece","La flor rojo crece"],hueco:{antes:"El perro",despues:"corre",opciones:["pequeño","pequeña","pequeños"],buena:"pequeño"}}
+];
+const BLOQUES=[["El","perro","pequeño","🐶"],["La","perra","pequeña","🐶"],["Los","perros","pequeños","🐶🐶"],["Las","perras","pequeñas","🐶🐶"],
+["El","gato","negro","🐱"],["La","gata","negra","🐱"],["La","casa","grande","🏠"],["El","coche","azul","🚗"],["La","flor","roja","🌸"],["El","sol","amarillo","☀️"]];
+const VERBOS=["corre","corren","duerme","duermen","salta","saltan","brilla","crece","crecen","vuela","vuelan"];
 const TODOS=[...GRUPOS,...DIRECTAS,...TRABADAS,...INVERSAS];
 let html='';
 const VOCALES=[["A","a","avión","✈️"],["E","e","elefante","🐘"],["I","i","isla","🏝️"],["O","o","oso","🐻"],["U","u","uva","🍇"]];
@@ -146,9 +183,30 @@ html+='</section>';
 html+=seccion('palabras','6. MASCULINO Y FEMENINO - El / La',
 `<h3 class="sub">🔵 EL - Masculino</h3><div class="grid">${MASC.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div><b class="azul">${x[0]}</b><br>🔊</div>`).join('')}</div>
 <h3 class="sub">🔴 LA - Femenino</h3><div class="grid">${FEM.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div><b class="rosa">${x[0]}</b><br>🔊</div>`).join('')}</div>`);
-html+=seccion('oraciones','7. ORACIONES',`<div class="grid">${OR.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div>${x[0]}<br>🔊</div>`).join('')}</div>`);
 
-// 8 DOSSIER en letra enlazada tipo Rubio
+// 7 CREO ORACIONES
+function fraseHTML(e){
+ let texto=e.palabras.map(p=>p[0]).join(' ');
+ return `<div class="oracion" onclick="hablar('${texto}')"><span style="font-size:40px">${e.icono}</span><br>
+ ${e.palabras.map(p=>`<span class="pieza ${p[1]}">${p[0]}</span>`).join('')} 🔊</div>`;
+}
+html+=`<section id="creo"><h2 class="titulo">7. 🧩 CREO ORACIONES</h2>
+<div class="leyenda"><span class="pieza det">determinante</span><span class="pieza sust">sustantivo</span><span class="pieza adj">adjetivo</span><span class="pieza verbo">verbo</span></div>`;
+NIVELES.forEach((n,i)=>{
+ html+=`<h3 class="sub">${n.titulo}</h3>`+n.ejemplos.map(fraseHTML).join('');
+ html+=`<div class="juegos"><h3>🎮 JUEGOS DEL NIVEL ${i+1}</h3>
+ <button onclick="juegoOrdenar(${i})">🧩 Ordenar la oración</button>
+ <button class="amarillo" onclick="juegoHueco(${i})">⬜ Completar el hueco</button>
+ <button class="rosaB" onclick="juegoCorrecta(${i})">✅ Elige la correcta</button>
+ <div id="crea${i}"></div></div>`;
+});
+html+=`<div class="constructor"><h3>🏗️ CONSTRUCTOR DE ORACIONES</h3>
+<p>1. Elige quién:</p><div>${BLOQUES.map((b,i)=>`<button class="opcion bloque" onclick="eligeBloque(${i},this)">${b[3]} ${b[0]} ${b[1]} ${b[2]}</button>`).join('')}</div>
+<p>2. Elige qué hace:</p><div>${VERBOS.map((v,i)=>`<button class="opcion verboBtn" onclick="eligeVerbo(${i},this)">${v}</button>`).join('')}</div>
+<div class="miOracion" id="miOracion">Elige arriba 👆</div>
+<button onclick="escucharMia()">🔊 Escuchar mi oración</button></div></section>`;
+
+// 8 DOSSIER
 function ficha(titulo,items){
  return `<div class="ficha"><h3>✏️ ${titulo}</h3><div class="nombre">Nombre: ______________________ &nbsp; Fecha: __________</div>
  ${items.map(x=>`<div class="fila"><div class="ic">${x[2]}</div><div class="modelo">${x[0]}<small>${x[1]}</small></div><div class="repasar">${x[1]} ${x[1]}</div><div class="linea"></div></div>`).join('')}
@@ -158,13 +216,8 @@ const EJEMPLO={A:["avión","✈️"],B:["barco","🚢"],C:["casa","🏠"],D:["da
 function fichaLetra(l){
  let m=l.toLowerCase(),e=EJEMPLO[l];
  return ficha(`LETRA ${l} ${m} - ${e[0]}`,[
-  [l+' '+m,l+' '+m,e[1]],
-  [l+' MAYÚSCULA',l+' '+l+' '+l,'🔠'],
-  [m+' minúscula',m+' '+m+' '+m,'🔡'],
-  [l+' '+m,e[0],e[1]],
-  [e[0].toUpperCase(),e[0].toUpperCase(),e[1]],
-  ['copia tú',e[0],e[1]]
- ]);
+  [l+' '+m,l+' '+m,e[1]],[l+' MAYÚSCULA',l+' '+l+' '+l,'🔠'],[m+' minúscula',m+' '+m+' '+m,'🔡'],
+  [l+' '+m,e[0],e[1]],[e[0].toUpperCase(),e[0].toUpperCase(),e[1]],['copia tú',e[0],e[1]]]);
 }
 html+=`<section id="dossier"><h2 class="titulo">8. 📂 DOSSIER - Fichas para copiar y escribir</h2>
 <p>Letra enlazada tipo Rubio. Repasa las palabras en gris y cópialas en la línea.</p>
@@ -185,10 +238,61 @@ ${INVERSAS.map(g=>ficha(g[0],g[1])).join('')}
 <h3 class="sub">MASCULINO Y FEMENINO</h3>
 ${ficha('EL - Masculino',MASC.map(x=>['el',x[0],x[1]]))}
 ${ficha('LA - Femenino',FEM.map(x=>['la',x[0],x[1]]))}
-<h3 class="sub">ORACIONES</h3>
-${ficha('ORACIONES para copiar',OR.map(x=>['✏️',x[0],x[1]]))}
+<h3 class="sub">CREO ORACIONES</h3>
+${NIVELES.map(n=>ficha(n.titulo,n.ejemplos.map(e=>['🧩',e.palabras.map(p=>p[0]).join(' ')+'.',e.icono]))).join('')}
 </div></section>`;
 document.getElementById('app').innerHTML=html;
+
+// Juegos de CREO ORACIONES
+let orden={},miBloque=null,miVerbo=null;
+function juegoOrdenar(i){
+ let e=NIVELES[i].ejemplos[Math.floor(Math.random()*NIVELES[i].ejemplos.length)];
+ orden[i]={buena:e.palabras.map(p=>p[0]),puesta:[]};
+ let mezcladas=[...e.palabras].sort(()=>Math.random()-.5);
+ document.getElementById('crea'+i).innerHTML=`<p style="font-size:40px">${e.icono}</p><p>Toca las palabras en orden:</p>
+ <div>${mezcladas.map(p=>`<button class="opcion" onclick="ponPalabra(${i},'${p[0]}',this)">${p[0]}</button>`).join('')}</div>
+ <div class="miOracion" id="orden${i}"></div><p id="msgCrea${i}"></p>`;
+}
+function ponPalabra(i,p,btn){
+ orden[i].puesta.push(p);btn.disabled=true;btn.style.opacity=.3;hablar(p);
+ document.getElementById('orden'+i).textContent=orden[i].puesta.join(' ');
+ if(orden[i].puesta.length===orden[i].buena.length){
+  let bien=orden[i].puesta.join(' ')===orden[i].buena.join(' ');
+  document.getElementById('msgCrea'+i).textContent=bien?'🎉 ¡Muy bien!':'😊 Casi, inténtalo otra vez';
+  hablar(bien?'Muy bien. '+orden[i].buena.join(' '):'Inténtalo otra vez');
+ }
+}
+function juegoHueco(i){
+ let h=NIVELES[i].hueco;
+ document.getElementById('crea'+i).innerHTML=`<div class="miOracion">${h.antes} <span class="pieza adj">______</span> ${h.despues}</div>
+ <div>${h.opciones.map(o=>`<button class="opcion" onclick="respondeHueco(${i},'${o}')">${o}</button>`).join('')}</div><p id="msgCrea${i}"></p>`;
+}
+function respondeHueco(i,o){
+ let bien=o===NIVELES[i].hueco.buena;
+ document.getElementById('msgCrea'+i).textContent=bien?'🎉 ¡Muy bien!':'😊 Esa no es, prueba otra';
+ hablar(bien?'Muy bien':'Prueba otra');
+}
+function juegoCorrecta(i){
+ let c=[...NIVELES[i].correcta].sort(()=>Math.random()-.5);
+ document.getElementById('crea'+i).innerHTML=`<p>¿Cuál está bien?</p>
+ <div>${c.map(o=>`<button class="opcion" style="font-size:20px" onclick="respondeCorrecta(${i},'${o}')">${o}</button>`).join('')}</div><p id="msgCrea${i}"></p>`;
+}
+function respondeCorrecta(i,o){
+ let bien=o===NIVELES[i].correcta[0];hablar(o);
+ document.getElementById('msgCrea'+i).textContent=bien?'🎉 ¡Muy bien!':'😊 Esa no está bien, prueba la otra';
+}
+function eligeBloque(i,btn){miBloque=BLOQUES[i];document.querySelectorAll('.bloque').forEach(b=>b.classList.remove('elegida'));btn.classList.add('elegida');pintaMia()}
+function eligeVerbo(i,btn){miVerbo=VERBOS[i];document.querySelectorAll('.verboBtn').forEach(b=>b.classList.remove('elegida'));btn.classList.add('elegida');pintaMia()}
+function pintaMia(){
+ if(!miBloque)return;
+ document.getElementById('miOracion').innerHTML=
+ `<span style="font-size:40px">${miBloque[3]}</span><br><span class="pieza det">${miBloque[0]}</span><span class="pieza sust">${miBloque[1]}</span><span class="pieza adj">${miBloque[2]}</span>`+
+ (miVerbo?`<span class="pieza verbo">${miVerbo}</span>`:'');
+}
+function escucharMia(){
+ if(miBloque&&miVerbo)hablar(miBloque[0]+' '+miBloque[1]+' '+miBloque[2]+' '+miVerbo);
+ else hablar('Elige quién y qué hace');
+}
 
 function imprimirHTML(contenido){
  let w=window.open('','_blank');
