@@ -7,6 +7,7 @@
 header{background:#fff;padding:15px;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px #0002}
 h1{color:#1a3a8f;margin:0}nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 nav a{background:#eef2ff;padding:8px 14px;border-radius:20px;text-decoration:none;color:#1a3a8f;font-weight:bold;font-size:14px}
+nav a.dossier{background:#e91e63;color:#fff}
 .titulo{background:#ffcc00;padding:12px;border-radius:10px;margin:25px 10px 10px;color:#1a3a8f}
 .sub{background:#fff3c4;padding:8px;border-radius:8px;margin:15px 10px 5px;color:#1a3a8f}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:10px}
@@ -30,11 +31,21 @@ button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#f
 .memoria{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .mem{height:80px;background:#1a3a8f;color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:bold}
 .mem.open{background:#ffc107;color:#333}.mem.done{background:#00a651;color:#fff}
+.ficha{background:#fff;margin:15px 10px;padding:20px;border-radius:15px;text-align:left;border:2px dashed #e91e63}
+.ficha h3{color:#1a3a8f;text-align:center;margin:5px 0 15px}
+.fila{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eee}
+.fila .ic{font-size:34px;width:45px;text-align:center}
+.modelo{font-size:26px;font-weight:bold;color:#1a3a8f;min-width:150px}
+.modelo small{display:block;font-size:18px;color:#d50000}
+.repasar{font-size:34px;letter-spacing:4px;color:#ccc;font-weight:bold;flex:1}
+.linea{flex:1;border-bottom:3px solid #999;height:42px}
+.nombre{margin:10px 0 20px;font-size:18px}
 </style></head><body>
 <header><h1>📖 LEO Y APRENDO</h1><nav>
 <a href="#letras">LETRAS</a><a href="#grupos">GRUPOS</a><a href="#directas">DIRECTAS</a>
 <a href="#trabadas">TRABADAS</a><a href="#inversas">INVERSAS</a>
 <a href="#palabras">MASCULINO Y FEMENINO</a><a href="#oraciones">ORACIONES</a>
+<a class="dossier" href="#dossier">📂 DOSSIER</a>
 </nav></header>
 <div id="app"></div><footer style="padding:20px">LEO Y APRENDO - Lectoescritura</footer>
 <script>
@@ -109,6 +120,9 @@ const INVERSAS=[
 ["AX EX IX OX UX",[["ax","taxi","🚕"],["ex","examen","📝"],["ix","fénix","🐦‍🔥"],["ox","oxígeno","💨"],["ux","lux","💡"]]],
 ["AZ EZ IZ OZ UZ",[["az","paz","🕊️"],["ez","pez","🐟"],["iz","nariz","👃"],["oz","arroz","🍚"],["uz","luz","💡"]]]
 ];
+const MASC=[["el perro","🐶"],["el gato","🐱"],["el sol","☀️"],["el libro","📖"],["el coche","🚗"],["el árbol","🌳"],["el queso","🧀"],["el zapato","👞"],["el ojo","👁️"],["el balón","⚽"]];
+const FEM=[["la mamá","👩"],["la casa","🏠"],["la luna","🌙"],["la leche","🥛"],["la mesa","🪑"],["la puerta","🚪"],["la flor","🌸"],["la manzana","🍎"],["la mano","🤚"],["la estrella","⭐"]];
+const OR=[["Mamá me ama","❤️"],["El sol brilla","☀️"],["Mi perro corre","🐶"],["Me gusta la playa","🏖️"],["El tren va rápido","🚂"]];
 const TODOS=[...GRUPOS,...DIRECTAS,...TRABADAS,...INVERSAS];
 let html='';
 const VOCALES=[["A","a","avión","✈️"],["E","e","elefante","🐘"],["I","i","isla","🏝️"],["O","o","oso","🐻"],["U","u","uva","🍇"]];
@@ -127,14 +141,67 @@ html+='</section>';
 html+=`<section id="inversas"><h2 class="titulo">5. SÍLABAS INVERSAS</h2>`;
 INVERSAS.forEach((g,n)=>{ html+=bloqueJuegos(g,GRUPOS.length+DIRECTAS.length+TRABADAS.length+n); });
 html+='</section>';
-const MASC=[["el perro","🐶"],["el gato","🐱"],["el sol","☀️"],["el libro","📖"],["el coche","🚗"],["el árbol","🌳"],["el queso","🧀"],["el zapato","👞"],["el ojo","👁️"],["el balón","⚽"]];
-const FEM=[["la mamá","👩"],["la casa","🏠"],["la luna","🌙"],["la leche","🥛"],["la mesa","🪑"],["la puerta","🚪"],["la flor","🌸"],["la manzana","🍎"],["la mano","🤚"],["la estrella","⭐"]];
 html+=seccion('palabras','6. MASCULINO Y FEMENINO - El / La',
 `<h3 class="sub">🔵 EL - Masculino</h3><div class="grid">${MASC.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div><b class="azul">${x[0]}</b><br>🔊</div>`).join('')}</div>
 <h3 class="sub">🔴 LA - Femenino</h3><div class="grid">${FEM.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div><b class="rosa">${x[0]}</b><br>🔊</div>`).join('')}</div>`);
-const OR=[["Mamá me ama","❤️"],["El sol brilla","☀️"],["Mi perro corre","🐶"],["Me gusta la playa","🏖️"],["El tren va rápido","🚂"]];
 html+=seccion('oraciones','7. ORACIONES',`<div class="grid">${OR.map(x=>`<div class="card" onclick="hablar('${x[0]}')"><div class="icono">${x[1]}</div>${x[0]}<br>🔊</div>`).join('')}</div>`);
+
+// 8 DOSSIER fotocopiable, una ficha por letra
+function ficha(titulo,items){
+ return `<div class="ficha"><h3>✏️ ${titulo}</h3><div class="nombre">Nombre: ______________________ &nbsp; Fecha: __________</div>
+ ${items.map(x=>`<div class="fila"><div class="ic">${x[2]}</div><div class="modelo">${x[0]}<small>${x[1]}</small></div><div class="repasar">${x[1]} ${x[1]}</div><div class="linea"></div></div>`).join('')}
+ <div style="text-align:center;margin-top:15px"><button class="rosaB" onclick="imprimirFicha(this)">🖨️ Imprimir esta ficha</button></div></div>`;
+}
+const EJEMPLO={A:["avión","✈️"],B:["barco","🚢"],C:["casa","🏠"],D:["dado","🎲"],E:["elefante","🐘"],F:["faro","🗼"],G:["gato","🐱"],H:["helado","🍦"],I:["isla","🏝️"],J:["jirafa","🦒"],K:["kiwi","🥝"],L:["luna","🌙"],M:["mamá","👩"],N:["nube","☁️"],"Ñ":["niño","👦"],O:["oso","🐻"],P:["pato","🦆"],Q:["queso","🧀"],R:["rosa","🌹"],S:["sol","☀️"],T:["tigre","🐯"],U:["uva","🍇"],V:["vaca","🐄"],W:["waterpolo","🤽"],X:["taxi","🚕"],Y:["yate","🛥️"],Z:["zorro","🦊"]};
+function fichaLetra(l){
+ let m=l.toLowerCase(),e=EJEMPLO[l];
+ return ficha(`LETRA ${l} ${m} - ${e[0]}`,[
+  [l+' '+m,l+' '+m,e[1]],
+  [l+' MAYÚSCULA',l+' '+l+' '+l,'🔠'],
+  [m+' minúscula',m+' '+m+' '+m,'🔡'],
+  [l+' '+m,e[0],e[1]],
+  [e[0].toUpperCase(),e[0].toUpperCase(),e[1]],
+  ['copia tú',e[0],e[1]]
+ ]);
+}
+html+=`<section id="dossier"><h2 class="titulo">8. 📂 DOSSIER - Fichas para copiar y escribir</h2>
+<p>Repasa las palabras en gris y cópialas en la línea. Puedes imprimir cada ficha o todo el dossier.</p>
+<button class="rosaB" onclick="imprimirTodo()">🖨️ Imprimir todo el DOSSIER</button>
+<div id="fichas">
+<h3 class="sub">VOCALES</h3>
+${ficha('VOCALES - A a, E e, I i, O o, U u',VOCALES.map(v=>[v[0]+' '+v[1],v[2],v[3]]))}
+<h3 class="sub">LETRAS - UNA FICHA POR LETRA</h3>
+${'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').map(fichaLetra).join('')}
+<h3 class="sub">GRUPOS VOCÁLICOS</h3>
+${GRUPOS.map(g=>ficha(g[0],g[1])).join('')}
+<h3 class="sub">SÍLABAS DIRECTAS</h3>
+${DIRECTAS.map(g=>ficha(g[0],g[1])).join('')}
+<h3 class="sub">SÍLABAS TRABADAS</h3>
+${TRABADAS.map(g=>ficha(g[0],g[1])).join('')}
+<h3 class="sub">SÍLABAS INVERSAS</h3>
+${INVERSAS.map(g=>ficha(g[0],g[1])).join('')}
+<h3 class="sub">MASCULINO Y FEMENINO</h3>
+${ficha('EL - Masculino',MASC.map(x=>['el',x[0],x[1]]))}
+${ficha('LA - Femenino',FEM.map(x=>['la',x[0],x[1]]))}
+<h3 class="sub">ORACIONES</h3>
+${ficha('ORACIONES para copiar',OR.map(x=>['✏️',x[0],x[1]]))}
+</div></section>`;
 document.getElementById('app').innerHTML=html;
+
+function imprimirHTML(contenido){
+ let w=window.open('','_blank');
+ w.document.write(`<html><head><title>DOSSIER - LEO Y APRENDO</title><style>
+ body{font-family:Arial;color:#333}.ficha{page-break-after:always;padding:20px}
+ .ficha h3{color:#1a3a8f;text-align:center}.fila{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eee}
+ .ic{font-size:34px;width:45px;text-align:center}.modelo{font-size:26px;font-weight:bold;color:#1a3a8f;min-width:150px}
+ .modelo small{display:block;font-size:18px;color:#d50000}.repasar{font-size:34px;letter-spacing:4px;color:#ccc;font-weight:bold;flex:1}
+ .linea{flex:1;border-bottom:3px solid #999;height:42px}.nombre{margin:10px 0 20px;font-size:18px}button{display:none}
+ </style></head><body>${contenido}</body></html>`);
+ w.document.close();w.focus();setTimeout(()=>w.print(),400);
+}
+function imprimirFicha(btn){imprimirHTML(btn.closest('.ficha').outerHTML)}
+function imprimirTodo(){imprimirHTML(document.getElementById('fichas').innerHTML)}
+
 let sel={},angulo={};
 function juegoUnir(i){
  let items=[...TODOS[i][1]].sort(()=>Math.random()-.5).slice(0,4);
