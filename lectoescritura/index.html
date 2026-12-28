@@ -9,7 +9,7 @@
 header{background:#fff;padding:15px;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px #0002}
 h1{color:#1a3a8f;margin:0}nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 nav a{background:#eef2ff;padding:8px 14px;border-radius:20px;text-decoration:none;color:#1a3a8f;font-weight:bold;font-size:14px}
-nav a.dossier{background:#e91e63;color:#fff}nav a.creo{background:#00a651;color:#fff}
+nav a.dossier{background:#e91e63;color:#fff}nav a.creo{background:#00a651;color:#fff}nav a.cuentos{background:#7b1fa2;color:#fff}
 .titulo{background:#ffcc00;padding:12px;border-radius:10px;margin:25px 10px 10px;color:#1a3a8f}
 .sub{background:#fff3c4;padding:8px;border-radius:8px;margin:15px 10px 5px;color:#1a3a8f}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:10px}
@@ -21,7 +21,7 @@ nav a.dossier{background:#e91e63;color:#fff}nav a.creo{background:#00a651;color:
 .letra span{color:#d50000}
 .juegos{background:#fff;margin:10px;padding:15px;border-radius:15px;border:3px solid #00a651}
 button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#fff;font-weight:bold;margin:4px;cursor:pointer}
-.amarillo{background:#ffc107;color:#333}.rosaB{background:#e91e63}
+.amarillo{background:#ffc107;color:#333}.rosaB{background:#e91e63}.morado{background:#7b1fa2}
 .unir{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:10px}
 .pal{background:#ffe0ec;padding:15px;border-radius:12px;font-weight:bold;cursor:pointer;margin:6px}
 .img{background:#e0f2f1;padding:15px;border-radius:12px;font-size:34px;cursor:pointer;margin:6px}
@@ -39,8 +39,9 @@ button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#f
 .fila .ic{font-size:34px;width:45px;text-align:center}
 .modelo{font-family:'Playwrite ES',cursive;font-size:28px;color:#1a3a8f;min-width:170px;line-height:1.5}
 .modelo small{display:block;font-size:22px;color:#d50000}
-.repasar{font-family:'Playwrite ES',cursive;font-size:36px;color:#ccc;flex:1;line-height:1.5}
-.linea{flex:1;border-bottom:3px solid #999;height:50px}
+.pauta{flex:1;height:72px;position:relative;border-top:2px solid #90caf9;border-bottom:3px solid #1a3a8f;
+background:linear-gradient(to bottom,transparent 34px,#f8bbd0 35px,#f8bbd0 36px,transparent 37px)}
+.pauta span{font-family:'Playwrite ES',cursive;font-size:34px;color:#ccc;position:absolute;left:6px;top:14px;white-space:nowrap}
 .nombre{margin:10px 0 20px;font-size:18px;font-family:'Playwrite ES',cursive}
 .oracion{background:#fff;margin:10px;padding:18px;border-radius:15px;font-size:28px;cursor:pointer;box-shadow:0 2px 5px #0001;line-height:1.7}
 .respuesta{font-size:24px;margin-top:10px;color:#555}
@@ -56,12 +57,17 @@ button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#f
 .pareja{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:#fff;margin:10px;padding:12px;border-radius:15px}
 .flecha2{font-size:30px;color:#00a651;font-weight:bold}
 .uno{font-size:15px;color:#666}.muchos{font-size:15px;color:#00a651;font-weight:bold}
+.cuento{background:#fff;margin:15px 10px;padding:20px;border-radius:15px;border:3px solid #7b1fa2;text-align:left}
+.cuento h3{color:#7b1fa2;text-align:center;font-size:28px;margin:5px 0}
+.fraseCuento{font-size:28px;line-height:1.8;padding:10px;border-radius:12px;cursor:pointer}
+.fraseCuento:hover{background:#f3e5f5}
 </style></head><body>
 <header><h1>📖 LEO Y APRENDO</h1><nav>
 <a href="#letras">LETRAS</a><a href="#grupos">GRUPOS</a><a href="#directas">DIRECTAS</a>
 <a href="#trabadas">TRABADAS</a><a href="#inversas">INVERSAS</a>
 <a href="#palabras">MASCULINO-FEMENINO / SINGULAR-PLURAL</a>
 <a class="creo" href="#creo">🧩 CONSTRUYO ORACIONES</a>
+<a class="cuentos" href="#cuentos">📚 CUENTOS</a>
 <a class="dossier" href="#dossier">📂 DOSSIER</a>
 </nav></header>
 <div id="app"></div><footer style="padding:20px">LEO Y APRENDO - Lectoescritura</footer>
@@ -241,6 +247,20 @@ const NIVELES=[
  {icono:"🍽️🍎",palabras:[["Ayer","adv"],["yo","pron"],["comí","verbo"],["una","det"],["manzana.","sust"],["Hoy","adv"],["voy","verbo"],["a","prep"],["comer","verbo"],["pan.","sust"]]}
 ],correcta:["El perro corre en el parque. Hoy hace sol.","El perro corre en el parque. Hoy hacen sol."],hueco:{antes:"El perro pequeño corre en el",despues:". La niña juega con el perro.",opciones:["parque","casa","mesa"],buena:"parque"}}
 ];
+const CUENTOS=[
+{titulo:"El perro y la niña",icono:"🐶👧🌳",
+ frases:["El perro pequeño se llama Toby.","Toby corre en el parque.","La niña juega con Toby.","Hoy hace sol y Toby está contento."],
+ pregunta:"¿Dónde corre Toby?",opciones:["En el parque","En la casa","En la escuela"],buena:"En el parque"},
+{titulo:"El gato negro",icono:"🐱🏠🌙",
+ frases:["Mi gato es negro y pequeño.","El gato duerme en la casa.","Por la noche mira la luna.","Yo juego con mi gato."],
+ pregunta:"¿De qué color es el gato?",opciones:["Negro","Rojo","Azul"],buena:"Negro"},
+{titulo:"La flor roja",icono:"🌸☀️💧",
+ frases:["La flor roja crece en el jardín.","El sol brilla mucho.","La niña da agua a la flor.","La flor es bonita y grande."],
+ pregunta:"¿Qué da la niña a la flor?",opciones:["Agua","Pan","Leche"],buena:"Agua"},
+{titulo:"El tren rápido",icono:"🚂🏙️👦",
+ frases:["El tren va rápido.","El niño va en el tren con su mamá.","El tren llega a la ciudad.","El niño está contento."],
+ pregunta:"¿Con quién va el niño en el tren?",opciones:["Con su mamá","Con el perro","Solo"],buena:"Con su mamá"}
+];
 const BLOQUES=[["El","perro","pequeño","🐶"],["La","perra","pequeña","🐶"],["Los","perros","pequeños","🐶🐶"],["Las","perras","pequeñas","🐶🐶"],
 ["El","gato","negro","🐱"],["La","gata","negra","🐱"],["La","casa","grande","🏠"],["El","coche","azul","🚗"],["La","flor","roja","🌸"],["El","sol","amarillo","☀️"]];
 const VERBOS=["corre","corren","duerme","duermen","salta","saltan","brilla","crece","crecen","vuela","vuelan"];
@@ -307,9 +327,23 @@ html+=`<div class="constructor"><h3>🏗️ CONSTRUCTOR DE ORACIONES</h3>
 <div class="miOracion" id="miOracion">Elige arriba 👆</div>
 <button onclick="escucharMia()">🔊 Escuchar mi oración</button></div></section>`;
 
+// 8 CUENTOS
+html+=`<section id="cuentos"><h2 class="titulo">8. 📚 CUENTOS</h2>
+<p>Toca cada oración para escucharla, o escucha el cuento entero.</p>`;
+CUENTOS.forEach((c,i)=>{
+ html+=`<div class="cuento"><div style="font-size:50px;text-align:center">${c.icono}</div>
+ <h3>${c.titulo}</h3>
+ ${c.frases.map(f=>`<div class="fraseCuento" onclick="hablar('${f}')">${f} 🔊</div>`).join('')}
+ <div style="text-align:center"><button class="morado" onclick="hablar('${c.titulo}. ${c.frases.join(' ')}')">🔊 Escuchar el cuento entero</button></div>
+ <div class="juegos"><h3>❓ ${c.pregunta}</h3>
+ <div>${c.opciones.map(o=>`<button class="opcion" onclick="respondeCuento(${i},'${o}')">${o}</button>`).join('')}</div>
+ <p id="msgCuento${i}"></p></div></div>`;
+});
+html+='</section>';
+
 function ficha(titulo,items){
  return `<div class="ficha"><h3>✏️ ${titulo}</h3><div class="nombre">Nombre: ______________________ &nbsp; Fecha: __________</div>
- ${items.map(x=>`<div class="fila"><div class="ic">${x[2]}</div><div class="modelo">${x[0]}<small>${x[1]}</small></div><div class="repasar">${x[1]} ${x[1]}</div><div class="linea"></div></div>`).join('')}
+ ${items.map(x=>`<div class="fila"><div class="ic">${x[2]}</div><div class="modelo">${x[0]}<small>${x[1]}</small></div><div class="pauta"><span>${x[1]}</span></div><div class="pauta"></div></div>`).join('')}
  <div style="text-align:center;margin-top:15px"><button class="rosaB" onclick="imprimirFicha(this)">🖨️ Imprimir esta ficha</button></div></div>`;
 }
 const EJEMPLO={A:["avión","✈️"],B:["barco","🚢"],C:["casa","🏠"],D:["dado","🎲"],E:["elefante","🐘"],F:["faro","🗼"],G:["gato","🐱"],H:["helado","🍦"],I:["isla","🏝️"],J:["jirafa","🦒"],K:["kiwi","🥝"],L:["luna","🌙"],M:["mamá","👩"],N:["nube","☁️"],"Ñ":["niño","👦"],O:["oso","🐻"],P:["pato","🦆"],Q:["queso","🧀"],R:["rosa","🌹"],S:["sol","☀️"],T:["tigre","🐯"],U:["uva","🍇"],V:["vaca","🐄"],W:["waterpolo","🤽"],X:["taxi","🚕"],Y:["yate","🛥️"],Z:["zorro","🦊"]};
@@ -319,8 +353,8 @@ function fichaLetra(l){
   [l+' '+m,l+' '+m,e[1]],[l+' MAYÚSCULA',l+' '+l+' '+l,'🔠'],[m+' minúscula',m+' '+m+' '+m,'🔡'],
   [l+' '+m,e[0],e[1]],[e[0].toUpperCase(),e[0].toUpperCase(),e[1]],['copia tú',e[0],e[1]]]);
 }
-html+=`<section id="dossier"><h2 class="titulo">8. 📂 DOSSIER - Fichas para copiar y escribir</h2>
-<p>Letra enlazada tipo Rubio. Repasa las palabras en gris y cópialas en la línea.</p>
+html+=`<section id="dossier"><h2 class="titulo">9. 📂 DOSSIER - Fichas para copiar y escribir</h2>
+<p>Letra enlazada tipo Rubio, con pauta de dos líneas. Repasa en la primera pauta y copia en la segunda.</p>
 <button class="rosaB" onclick="imprimirTodo()">🖨️ Imprimir todo el DOSSIER</button>
 <div id="fichas">
 <h3 class="sub">VOCALES</h3>
@@ -340,9 +374,15 @@ ${ficha('EL - LOS / Singular - Plural',MASC.map(x=>[x[0],x[1],x[2]]))}
 ${ficha('LA - LAS / Singular - Plural',FEM.map(x=>[x[0],x[1],x[2]]))}
 <h3 class="sub">CONSTRUYO ORACIONES</h3>
 ${NIVELES.map(n=>ficha(n.titulo,n.ejemplos.map(e=>['🧩',e.palabras.map(p=>p[0]).join(' ')+(/[.?]$/.test(e.palabras[e.palabras.length-1][0])?'':'.'),e.icono]))).join('')}
+<h3 class="sub">CUENTOS</h3>
+${CUENTOS.map(c=>ficha('CUENTO - '+c.titulo,c.frases.map(f=>['📚',f,c.icono]))).join('')}
 </div></section>`;
 document.getElementById('app').innerHTML=html;
 
+function respondeCuento(i,o){
+ let bien=o===CUENTOS[i].buena;hablar(o);
+ document.getElementById('msgCuento'+i).textContent=bien?'🎉 ¡Muy bien!':'😊 Prueba otra vez';
+}
 let respuestaNumero='';
 function juegoNumero(){
  let todas=[...MASC,...FEM],x=todas[Math.floor(Math.random()*todas.length)];
@@ -423,8 +463,9 @@ function imprimirHTML(contenido){
  .ic{font-size:34px;width:45px;text-align:center}
  .modelo{font-family:'Playwrite ES',cursive;font-size:28px;color:#1a3a8f;min-width:170px;line-height:1.5}
  .modelo small{display:block;font-size:22px;color:#d50000}
- .repasar{font-family:'Playwrite ES',cursive;font-size:36px;color:#ccc;flex:1;line-height:1.5}
- .linea{flex:1;border-bottom:3px solid #999;height:50px}
+ .pauta{flex:1;height:72px;position:relative;border-top:2px solid #90caf9;border-bottom:3px solid #1a3a8f;
+ background:linear-gradient(to bottom,transparent 34px,#f8bbd0 35px,#f8bbd0 36px,transparent 37px)}
+ .pauta span{font-family:'Playwrite ES',cursive;font-size:34px;color:#ccc;position:absolute;left:6px;top:14px;white-space:nowrap}
  .nombre{margin:10px 0 20px;font-size:18px;font-family:'Playwrite ES',cursive}button{display:none}
  </style></head><body>${contenido}</body></html>`);
  w.document.close();w.focus();setTimeout(()=>w.print(),900);
