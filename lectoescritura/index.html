@@ -43,10 +43,11 @@ button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#f
 .linea{flex:1;border-bottom:3px solid #999;height:50px}
 .nombre{margin:10px 0 20px;font-size:18px;font-family:'Playwrite ES',cursive}
 .oracion{background:#fff;margin:10px;padding:18px;border-radius:15px;font-size:28px;cursor:pointer;box-shadow:0 2px 5px #0001}
+.respuesta{font-size:24px;margin-top:10px;color:#555}
 .pieza{display:inline-block;padding:6px 14px;border-radius:12px;margin:3px;font-weight:bold}
 .det{background:#fff59d}.sust{background:#eeeeee;color:#000}.adj{background:#bbdefb;color:#0d47a1}.verbo{background:#ffcdd2;color:#b71c1c}
 .prep{background:#c8e6c9;color:#1b5e20}.adv{background:#ffe0b2;color:#e65100}.conj{background:#f8bbd0;color:#880e4f}
-.pron{background:#d1c4e9;color:#4527a0}
+.pron{background:#d1c4e9;color:#4527a0}.preg{background:#7b1fa2;color:#fff}
 .leyenda{margin:10px;font-size:16px}
 .constructor{background:#fff;margin:10px;padding:18px;border-radius:15px;border:3px solid #1a3a8f}
 .miOracion{font-size:32px;min-height:60px;margin:15px 0}
@@ -222,7 +223,16 @@ const NIVELES=[
  {icono:"➡️🍽️",palabras:[["Tú","pron"],["vas","verbo"],["a","prep"],["comer","verbo"]]},
  {icono:"➡️🍽️",palabras:[["Él","pron"],["va","verbo"],["a","prep"],["comer","verbo"]]},
  {icono:"➡️🏃",palabras:[["Nosotros","pron"],["vamos","verbo"],["a","prep"],["correr","verbo"]]}
-],correcta:["Yo he comido","Yo has comido"],hueco:{antes:"Yo voy",despues:"comer",opciones:["a","en","de"],buena:"a"}}
+],correcta:["Yo he comido","Yo has comido"],hueco:{antes:"Yo voy",despues:"comer",opciones:["a","en","de"],buena:"a"}},
+{titulo:"NIVEL 11 - Preguntas: ¿Qué? ¿Quién? ¿Dónde? ¿Cuándo? ¿Cómo? ¿Por qué? ¿Cuánto?",ejemplos:[
+ {icono:"❓🐶",respuesta:"Esto es un perro.",palabras:[["¿Qué","preg"],["es","verbo"],["esto?","pron"]]},
+ {icono:"❓🏃",respuesta:"El niño corre.",palabras:[["¿Quién","preg"],["corre?","verbo"]]},
+ {icono:"❓🐶🌳",respuesta:"El perro está en el parque.",palabras:[["¿Dónde","preg"],["está","verbo"],["el","det"],["perro?","sust"]]},
+ {icono:"❓🏫",respuesta:"Voy a la escuela mañana.",palabras:[["¿Cuándo","preg"],["vas","verbo"],["a","prep"],["la","det"],["escuela?","sust"]]},
+ {icono:"❓👧",respuesta:"La niña está bien.",palabras:[["¿Cómo","preg"],["está","verbo"],["la","det"],["niña?","sust"]]},
+ {icono:"❓🍽️",respuesta:"Como porque tengo hambre.",palabras:[["¿Por","preg"],["qué","preg"],["comes?","verbo"]]},
+ {icono:"❓🍎🍎🍎",respuesta:"Hay tres manzanas.",palabras:[["¿Cuántas","preg"],["manzanas","sust"],["hay?","verbo"]]}
+],correcta:["¿Dónde está el perro?","¿Dónde está la perro?"],hueco:{antes:"",despues:"está el perro?",opciones:["¿Dónde","¿Quién","¿Cuánto"],buena:"¿Dónde"}}
 ];
 const BLOQUES=[["El","perro","pequeño","🐶"],["La","perra","pequeña","🐶"],["Los","perros","pequeños","🐶🐶"],["Las","perras","pequeñas","🐶🐶"],
 ["El","gato","negro","🐱"],["La","gata","negra","🐱"],["La","casa","grande","🏠"],["El","coche","azul","🚗"],["La","flor","roja","🌸"],["El","sol","amarillo","☀️"]];
@@ -269,11 +279,13 @@ ${FEM.map(x=>pareja(x,'rosa')).join('')}
 
 function fraseHTML(e){
  let texto=e.palabras.map(p=>p[0]).join(' ');
- return `<div class="oracion" onclick="hablar('${texto}')"><span style="font-size:40px">${e.icono}</span><br>
- ${e.palabras.map(p=>`<span class="pieza ${p[1]}">${p[0]}</span>`).join('')} 🔊</div>`;
+ let audio=e.respuesta?texto+' '+e.respuesta:texto;
+ return `<div class="oracion" onclick="hablar('${audio}')"><span style="font-size:40px">${e.icono}</span><br>
+ ${e.palabras.map(p=>`<span class="pieza ${p[1]}">${p[0]}</span>`).join('')} 🔊
+ ${e.respuesta?`<div class="respuesta">➡️ ${e.respuesta}</div>`:''}</div>`;
 }
 html+=`<section id="creo"><h2 class="titulo">7. 🧩 CONSTRUYO ORACIONES</h2>
-<div class="leyenda"><span class="pieza det">determinante</span><span class="pieza sust">sustantivo</span><span class="pieza adj">adjetivo</span><span class="pieza pron">yo, tú, él</span><span class="pieza verbo">verbo</span><span class="pieza prep">preposición</span><span class="pieza adv">adverbio</span><span class="pieza conj">conjunción</span></div>`;
+<div class="leyenda"><span class="pieza det">determinante</span><span class="pieza sust">sustantivo</span><span class="pieza adj">adjetivo</span><span class="pieza pron">yo, tú, él</span><span class="pieza verbo">verbo</span><span class="pieza prep">preposición</span><span class="pieza adv">adverbio</span><span class="pieza conj">conjunción</span><span class="pieza preg">¿pregunta?</span></div>`;
 NIVELES.forEach((n,i)=>{
  html+=`<h3 class="sub">${n.titulo}</h3>`+n.ejemplos.map(fraseHTML).join('');
  html+=`<div class="juegos"><h3>🎮 JUEGOS DEL NIVEL ${i+1}</h3>
@@ -320,7 +332,7 @@ ${INVERSAS.map(g=>ficha(g[0],g[1])).join('')}
 ${ficha('EL - LOS / Singular - Plural',MASC.map(x=>[x[0],x[1],x[2]]))}
 ${ficha('LA - LAS / Singular - Plural',FEM.map(x=>[x[0],x[1],x[2]]))}
 <h3 class="sub">CONSTRUYO ORACIONES</h3>
-${NIVELES.map(n=>ficha(n.titulo,n.ejemplos.map(e=>['🧩',e.palabras.map(p=>p[0]).join(' ')+'.',e.icono]))).join('')}
+${NIVELES.map(n=>ficha(n.titulo,n.ejemplos.map(e=>['🧩',e.palabras.map(p=>p[0]).join(' ')+(e.palabras[e.palabras.length-1][0].includes('?')?'':'.'),e.icono]))).join('')}
 </div></section>`;
 document.getElementById('app').innerHTML=html;
 
