@@ -357,7 +357,8 @@ function ficha(titulo,items){
    let n=x[1].length;
    let clase=n>32?'pauta muylarga':(n>17?'pauta larga':'pauta');
    let segunda=n>17?'':'<div class="pauta"></div>';
-   return `<div class="fila"><div class="ic">${x[2]}</div><div class="modelo">${x[0]}<small>${x[1]}</small></div><div class="${clase}"><span>${conMayusculas(x[1])}</span></div>${segunda}</div>`;
+   let vacia=(n>17&&items.length<=5)?'<div class="fila"><div class="ic"></div><div class="modelo"></div><div class="pauta"></div></div>':'';
+   return `<div class="fila"><div class="ic">${x[2]}</div><div class="modelo">${x[0]}<small>${x[1]}</small></div><div class="${clase}"><span>${conMayusculas(x[1])}</span></div>${segunda}</div>${vacia}`;
  }).join('')}
  <div style="text-align:center;margin-top:15px"><button class="rosaB" onclick="imprimirFicha(this)">🖨️ Imprimir esta ficha</button></div></div>`;
 }
@@ -475,7 +476,7 @@ function imprimirHTML(contenido){
  @page{size:A4 landscape;margin:8mm}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
  body{font-family:Arial;color:#333;margin:0}
- .ficha{page-break-after:always;page-break-inside:avoid;padding:5px;width:100%;zoom:.78}
+ .ficha{page-break-after:always;page-break-inside:avoid;padding:5px;width:100%;zoom:.70}
  .ficha h3{color:#1a3a8f;text-align:center;font-family:'Playwrite ES',cursive;margin:0 0 5px}
  .fila{display:flex;align-items:center;gap:12px;padding:2px 0;border-bottom:1px solid #eee;page-break-inside:avoid}
  .ic{font-size:30px;width:40px;text-align:center}
