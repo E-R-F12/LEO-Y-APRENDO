@@ -8,8 +8,10 @@
 *{box-sizing:border-box}body{font-family:Arial;margin:0;background:#fff8e1;color:#333;text-align:center}
 header{background:#fff;padding:15px;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px #0002}
 h1{color:#1a3a8f;margin:0}nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-nav a{background:#eef2ff;padding:8px 14px;border-radius:20px;text-decoration:none;color:#1a3a8f;font-weight:bold;font-size:14px}
-nav a.dossier{background:#e91e63;color:#fff}nav a.creo{background:#00a651;color:#fff}nav a.cuentos{background:#7b1fa2;color:#fff}
+nav a{background:#eef2ff;padding:8px 14px;border-radius:20px;text-decoration:none;color:#fff;font-weight:bold;font-size:14px}
+nav a.letras{background:#f57c00}nav a.grupos{background:#00897b}nav a.directas{background:#1e88e5}
+nav a.trabadas{background:#5e35b1}nav a.inversas{background:#6d4c41}nav a.palabras{background:#00acc1}
+nav a.dossier{background:#e91e63}nav a.creo{background:#00a651}nav a.oraciones{background:#7b1fa2}
 #app section{display:none}
 #app section.activa{display:block}
 nav a.activa{outline:3px solid #1a3a8f;outline-offset:2px}
@@ -71,11 +73,11 @@ background:linear-gradient(to bottom,transparent 22px,#90caf9 23px,#90caf9 24px,
 .fraseCuento:hover{background:#f3e5f5}
 </style></head><body>
 <header><h1>📖 LEO Y APRENDO</h1><nav>
-<a href="#letras">LETRAS</a><a href="#grupos">GRUPOS</a><a href="#directas">DIRECTAS</a>
-<a href="#trabadas">TRABADAS</a><a href="#inversas">INVERSAS</a>
-<a href="#palabras">MASCULINO-FEMENINO / SINGULAR-PLURAL</a>
+<a class="letras" href="#letras">LETRAS</a><a class="grupos" href="#grupos">GRUPOS</a><a class="directas" href="#directas">DIRECTAS</a>
+<a class="trabadas" href="#trabadas">TRABADAS</a><a class="inversas" href="#inversas">INVERSAS</a>
+<a class="palabras" href="#palabras">MASCULINO-FEMENINO / SINGULAR-PLURAL</a>
 <a class="creo" href="#creo">🧩 CONSTRUYO ORACIONES</a>
-<a class="cuentos" href="#cuentos">📚 CUENTOS</a>
+<a class="oraciones" href="#oraciones">📚 ORACIONES</a>
 <a class="dossier" href="#dossier">📂 DOSSIER</a>
 </nav></header>
 <div id="app"></div><footer style="padding:20px">LEO Y APRENDO - Lectoescritura</footer>
@@ -335,13 +337,13 @@ html+=`<div class="constructor"><h3>🏗️ CONSTRUCTOR DE ORACIONES</h3>
 <div class="miOracion" id="miOracion">Elige arriba 👆</div>
 <button onclick="escucharMia()">🔊 Escuchar mi oración</button></div></section>`;
 
-html+=`<section id="cuentos"><h2 class="titulo">8. 📚 CUENTOS</h2>
-<p>Toca cada oración para escucharla, o escucha el cuento entero.</p>`;
+html+=`<section id="oraciones"><h2 class="titulo">8. 📚 ORACIONES</h2>
+<p>Toca cada oración para escucharla, o escucha todas seguidas.</p>`;
 CUENTOS.forEach((c,i)=>{
  html+=`<div class="cuento"><div style="font-size:50px;text-align:center">${c.icono}</div>
  <h3>${c.titulo}</h3>
  ${c.frases.map(f=>`<div class="fraseCuento" onclick="hablar('${f}')">${f} 🔊</div>`).join('')}
- <div style="text-align:center"><button class="morado" onclick="hablar('${c.titulo}. ${c.frases.join(' ')}')">🔊 Escuchar el cuento entero</button></div>
+ <div style="text-align:center"><button class="morado" onclick="hablar('${c.titulo}. ${c.frases.join(' ')}')">🔊 Escuchar todas seguidas</button></div>
  <div class="juegos"><h3>❓ ${c.pregunta}</h3>
  <div>${c.opciones.map(o=>`<button class="opcion" onclick="respondeCuento(${i},'${o}')">${o}</button>`).join('')}</div>
  <p id="msgCuento${i}"></p></div></div>`;
@@ -390,8 +392,8 @@ ${ficha('EL - LOS / Singular - Plural',MASC.map(x=>[x[0],x[1],x[2]]))}
 ${ficha('LA - LAS / Singular - Plural',FEM.map(x=>[x[0],x[1],x[2]]))}
 <h3 class="sub">CONSTRUYO ORACIONES</h3>
 ${NIVELES.map(n=>ficha(n.titulo,n.ejemplos.map(e=>['🧩',e.palabras.map(p=>p[0]).join(' ')+(/[.?]$/.test(e.palabras[e.palabras.length-1][0])?'':'.'),e.icono]))).join('')}
-<h3 class="sub">CUENTOS</h3>
-${CUENTOS.map(c=>ficha('CUENTO - '+c.titulo,c.frases.map(f=>['📚',f,c.icono]))).join('')}
+<h3 class="sub">ORACIONES</h3>
+${CUENTOS.map(c=>ficha('ORACIONES - '+c.titulo,c.frases.map(f=>['📚',f,c.icono]))).join('')}
 </div></section>`;
 document.getElementById('app').innerHTML=html;
 
@@ -545,6 +547,7 @@ function voltear(i,n){
 // Pestañas independientes: solo se ve la elegida
 function mostrarPestana(){
   let id=(location.hash||'#letras').slice(1);
+  if(id==='cuentos') id='oraciones';
   if(!document.getElementById(id)) id='letras';
   document.querySelectorAll('#app section').forEach(s=>{
     s.classList.toggle('activa',s.id===id);
