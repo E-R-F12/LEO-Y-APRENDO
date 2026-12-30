@@ -463,12 +463,12 @@ function imprimirHTML(contenido){
  w.document.write(`<html><head><title>DOSSIER - LEO Y APRENDO</title>
  <link href="https://fonts.googleapis.com/css2?family=Playwrite+ES:wght@400;700&display=swap" rel="stylesheet">
  <style>
- @page{size:A4 landscape;margin:10mm}
- *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4 landscape;margin:8mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
  body{font-family:Arial;color:#333;margin:0}
- .ficha{page-break-after:always;padding:10px;width:100%}
+ .ficha{page-break-after:always;page-break-inside:avoid;padding:5px;width:100%;zoom:.78}
  .ficha h3{color:#1a3a8f;text-align:center;font-family:'Playwrite ES',cursive;margin:0 0 5px}
- .fila{display:flex;align-items:center;gap:12px;padding:2px 0;border-bottom:1px solid #eee}
+ .fila{display:flex;align-items:center;gap:12px;padding:2px 0;border-bottom:1px solid #eee;page-break-inside:avoid}
  .ic{font-size:30px;width:40px;text-align:center}
  .modelo{font-family:'Playwrite ES',cursive;font-size:24px;color:#1a3a8f;min-width:150px;line-height:1.4}
  .modelo small{display:block;font-size:19px;color:#d50000}
