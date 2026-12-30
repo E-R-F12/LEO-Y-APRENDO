@@ -46,6 +46,10 @@ button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#f
 background:linear-gradient(to bottom,transparent 22px,#90caf9 23px,#90caf9 24px,transparent 25px,transparent 58px,#f8bbd0 59px,#f8bbd0 60px,transparent 61px,transparent 94px,#1a3a8f 95px,#1a3a8f 97px,transparent 98px)}
 .pauta>span{font-family:'Playwrite ES',cursive;font-size:64px;line-height:1;color:#ccc;position:absolute;left:6px;top:30px;white-space:nowrap;transform:scaleX(.8);transform-origin:left top}
 .pauta .may{font-size:64px}
+.pauta.larga>span{font-size:52px;top:38px;transform:scaleX(.7)}
+.pauta.larga .may{font-size:52px}
+.pauta.muylarga>span{font-size:44px;top:44px;transform:scaleX(.65)}
+.pauta.muylarga .may{font-size:44px}
 .nombre{margin:10px 0 20px;font-size:18px;font-family:'Playwrite ES',cursive}
 .oracion{background:#fff;margin:10px;padding:18px;border-radius:15px;font-size:28px;cursor:pointer;box-shadow:0 2px 5px #0001;line-height:1.7}
 .respuesta{font-size:24px;margin-top:10px;color:#555}
@@ -349,7 +353,12 @@ function conMayusculas(t){
 }
 function ficha(titulo,items){
  return `<div class="ficha"><h3>✏️ ${titulo}</h3><div class="nombre">Nombre: ______________________ &nbsp; Fecha: __________</div>
- ${items.map(x=>`<div class="fila"><div class="ic">${x[2]}</div><div class="modelo">${x[0]}<small>${x[1]}</small></div><div class="pauta"><span>${conMayusculas(x[1])}</span></div><div class="pauta"></div></div>`).join('')}
+ ${items.map(x=>{
+   let n=x[1].length;
+   let clase=n>32?'pauta muylarga':(n>17?'pauta larga':'pauta');
+   let segunda=n>17?'':'<div class="pauta"></div>';
+   return `<div class="fila"><div class="ic">${x[2]}</div><div class="modelo">${x[0]}<small>${x[1]}</small></div><div class="${clase}"><span>${conMayusculas(x[1])}</span></div>${segunda}</div>`;
+ }).join('')}
  <div style="text-align:center;margin-top:15px"><button class="rosaB" onclick="imprimirFicha(this)">🖨️ Imprimir esta ficha</button></div></div>`;
 }
 const EJEMPLO={A:["avión","✈️"],B:["barco","🚢"],C:["casa","🏠"],D:["dado","🎲"],E:["elefante","🐘"],F:["faro","🗼"],G:["gato","🐱"],H:["helado","🍦"],I:["isla","🏝️"],J:["jirafa","🦒"],K:["kiwi","🥝"],L:["luna","🌙"],M:["mamá","👩"],N:["nube","☁️"],"Ñ":["niño","👦"],O:["oso","🐻"],P:["pato","🦆"],Q:["queso","🧀"],R:["rosa","🌹"],S:["sol","☀️"],T:["tigre","🐯"],U:["uva","🍇"],V:["vaca","🐄"],W:["waterpolo","🤽"],X:["taxi","🚕"],Y:["yate","🛥️"],Z:["zorro","🦊"]};
@@ -478,6 +487,10 @@ function imprimirHTML(contenido){
  .pauta::after{content:'';position:absolute;left:0;right:0;top:59px;border-top:2px solid #f48fb1}
  .pauta>span{font-family:'Playwrite ES',cursive;font-size:64px;line-height:1;color:#bbb;position:absolute;left:6px;top:30px;white-space:nowrap;transform:scaleX(.8);transform-origin:left top;z-index:1}
  .pauta .may{font-size:64px}
+ .pauta.larga>span{font-size:52px;top:38px;transform:scaleX(.7)}
+ .pauta.larga .may{font-size:52px}
+ .pauta.muylarga>span{font-size:44px;top:44px;transform:scaleX(.65)}
+ .pauta.muylarga .may{font-size:44px}
  .nombre{margin:5px 0 10px;font-size:16px;font-family:'Playwrite ES',cursive}button{display:none}
  </style></head><body>${contenido}</body></html>`);
  w.document.close();w.focus();setTimeout(()=>w.print(),900);
