@@ -38,13 +38,13 @@ button{padding:11px 16px;border:0;border-radius:12px;background:#00a651;color:#f
 .mem.open{background:#ffc107;color:#333}.mem.done{background:#00a651;color:#fff}
 .ficha{background:#fff;margin:15px 10px;padding:20px;border-radius:15px;text-align:left;border:2px dashed #e91e63}
 .ficha h3{color:#1a3a8f;text-align:center;margin:5px 0 15px;font-family:'Playwrite ES',cursive}
-.fila{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
+.fila{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid #eee}
 .fila .ic{font-size:34px;width:45px;text-align:center}
 .modelo{font-family:'Playwrite ES',cursive;font-size:28px;color:#1a3a8f;min-width:170px;line-height:1.5}
 .modelo small{display:block;font-size:22px;color:#d50000}
-.pauta{flex:1;height:72px;position:relative;border-top:2px solid #90caf9;border-bottom:3px solid #1a3a8f;overflow:hidden;
-background:linear-gradient(to bottom,transparent 34px,#f8bbd0 35px,#f8bbd0 36px,transparent 37px)}
-.pauta>span{font-family:'Playwrite ES',cursive;font-size:74px;line-height:1;color:#ccc;position:absolute;left:6px;top:-9px;white-space:nowrap;transform:scaleX(.8);transform-origin:left top}
+.pauta{flex:1;height:118px;position:relative;overflow:hidden;
+background:linear-gradient(to bottom,transparent 22px,#90caf9 23px,#90caf9 24px,transparent 25px,transparent 58px,#f8bbd0 59px,#f8bbd0 60px,transparent 61px,transparent 94px,#1a3a8f 95px,#1a3a8f 97px,transparent 98px)}
+.pauta>span{font-family:'Playwrite ES',cursive;font-size:74px;line-height:1;color:#ccc;position:absolute;left:6px;top:14px;white-space:nowrap;transform:scaleX(.8);transform-origin:left top}
 .pauta .may{font-size:74px}
 .nombre{margin:10px 0 20px;font-size:18px;font-family:'Playwrite ES',cursive}
 .oracion{background:#fff;margin:10px;padding:18px;border-radius:15px;font-size:28px;cursor:pointer;box-shadow:0 2px 5px #0001;line-height:1.7}
@@ -451,7 +451,7 @@ function pintaMia(){
  if(!miBloque)return;
  document.getElementById('miOracion').innerHTML=
  `<span style="font-size:40px">${miBloque[3]}</span><br><span class="pieza det">${miBloque[0]}</span><span class="pieza sust">${miBloque[1]}</span><span class="pieza adj">${miBloque[2]}</span>`+
- (miVerbo?`<span class="pieza verbo">${miVerbo}</span>`:'');
+ (miVerbo?`<span class="pieza verbo">${miBloque[3]}</span>`:'');
 }
 function escucharMia(){
  if(miBloque&&miVerbo)hablar(miBloque[0]+' '+miBloque[1]+' '+miBloque[2]+' '+miVerbo);
@@ -465,13 +465,13 @@ function imprimirHTML(contenido){
  <style>
  body{font-family:Arial;color:#333}.ficha{page-break-after:always;padding:20px}
  .ficha h3{color:#1a3a8f;text-align:center;font-family:'Playwrite ES',cursive}
- .fila{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
+ .fila{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid #eee}
  .ic{font-size:34px;width:45px;text-align:center}
  .modelo{font-family:'Playwrite ES',cursive;font-size:28px;color:#1a3a8f;min-width:170px;line-height:1.5}
  .modelo small{display:block;font-size:22px;color:#d50000}
- .pauta{flex:1;height:72px;position:relative;border-top:2px solid #90caf9;border-bottom:3px solid #1a3a8f;overflow:hidden;
- background:linear-gradient(to bottom,transparent 34px,#f8bbd0 35px,#f8bbd0 36px,transparent 37px)}
- .pauta>span{font-family:'Playwrite ES',cursive;font-size:74px;line-height:1;color:#ccc;position:absolute;left:6px;top:-9px;white-space:nowrap;transform:scaleX(.8);transform-origin:left top}
+ .pauta{flex:1;height:118px;position:relative;overflow:hidden;
+ background:linear-gradient(to bottom,transparent 22px,#90caf9 23px,#90caf9 24px,transparent 25px,transparent 58px,#f8bbd0 59px,#f8bbd0 60px,transparent 61px,transparent 94px,#1a3a8f 95px,#1a3a8f 97px,transparent 98px)}
+ .pauta>span{font-family:'Playwrite ES',cursive;font-size:74px;line-height:1;color:#ccc;position:absolute;left:6px;top:14px;white-space:nowrap;transform:scaleX(.8);transform-origin:left top}
  .pauta .may{font-size:74px}
  .nombre{margin:10px 0 20px;font-size:18px;font-family:'Playwrite ES',cursive}button{display:none}
  </style></head><body>${contenido}</body></html>`);
