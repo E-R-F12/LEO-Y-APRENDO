@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloque 20 - Sentimientos y emociones / Sentiments et émotions</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#fff8e1;color:#333;text-align:center}
+header{background:#e91e63;color:#fff;padding:20px}h1{margin:0;font-size:30px}header p{margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:12px}
+.card{background:#fff;border-radius:15px;padding:15px 8px;box-shadow:0 2px 5px #0001}
+.icono{font-size:48px}.es{font-size:21px;font-weight:bold;color:#1a3a8f}.fr{font-size:20px;font-weight:bold;color:#c2185b}
+button{padding:10px 14px;border:0;border-radius:12px;background:#1a3a8f;color:#fff;font-weight:bold;margin:4px;cursor:pointer}
+button.frB{background:#c2185b}button.verde{background:#00a651}button.amarillo{background:#ffc107;color:#333}button.rosaB{background:#e91e63}
+.juegos{background:#fff;margin:12px;padding:15px;border-radius:15px;border:3px solid #00a651}
+.unir{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:10px}
+.pal{background:#ffe0ec;padding:15px;border-radius:12px;font-weight:bold;cursor:pointer;margin:6px}
+.img{background:#e0f2f1;padding:15px;border-radius:12px;font-size:38px;cursor:pointer;margin:6px}
+.sel{outline:3px solid #e91e63}.ok{background:#c8e6c9!important}
+.memoria{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.mem{height:82px;background:#1a3a8f;color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:bold;padding:4px}
+.mem.open{background:#ffc107;color:#333}.mem.done{background:#00a651;color:#fff}
+.opcion{background:#eef2ff;color:#1a3a8f;border:2px solid #1a3a8f;font-size:18px}
+.ruletaWrap{position:relative;width:280px;height:280px;margin:25px auto}
+.flecha{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:34px;z-index:2}
+.ruleta{width:280px;height:280px;border-radius:50%;border:8px solid #e91e63;position:relative;overflow:hidden;transition:transform 3s cubic-bezier(.15,.9,.25,1)}
+.ruleta span{position:absolute;left:50%;top:50%;font-size:30px;transform-origin:0 0}
+footer{padding:20px}
+</style></head><body>
+<header><h1>💖 Bloque 20 - Sentimientos y emociones</h1>
+<p>Sentiments et émotions</p>
+<p>🇪🇸 Toca el botón azul para escuchar en español · 🇫🇷 Touche le bouton rose pour écouter en français</p></header>
+
+<div class="grid" id="grid"></div>
+
+<div class="juegos"><h2>🎮 JUEGOS - JEUX</h2>
+<button class="verde" onclick="juegoUnir()">🔗 Unir palabra e imagen</button>
+<button class="amarillo" onclick="juegoRuleta()">🎡 Ruleta</button>
+<button class="rosaB" onclick="juegoMemoria()">🧠 Memoria</button>
+<button onclick="juegoEscucha()">👂 Escucha y elige</button>
+<div id="juego"></div></div>
+
+<footer>LEO Y APRENDO - Vocabulario temático</footer>
+<script>
+function hablar(t,idioma){
+ speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(t);
+ u.lang=idioma;u.rate=.85;speechSynthesis.speak(u);
+}
+const es=t=>hablar(t,'es-ES');
+const fr=t=>hablar(t,'fr-FR');
+
+const PALABRAS=[
+["la alegría","la joie","😄"],["la tristeza","la tristesse","😢"],["el miedo","la peur","😱"],
+["la ira","la colère","😡"],["el amor","l'amour","❤️"],["la vergüenza","la honte","🙈"],
+["la sorpresa","la surprise","😲"],["el asco","le dégoût","🤢"],["la calma","le calme","😌"],
+["la felicidad","le bonheur","🥰"],["el enfado","la colère","😠"],["la preocupación","l'inquiétude","😟"],
+["el nerviosismo","la nervosité","😬"],["la timidez","la timidité","☺️"],["el orgullo","la fierté","🦁"],
+["la envidia","l'envie","😒"],["los celos","la jalousie","😾"],["la soledad","la solitude","🥺"],
+["la confianza","la confiance","🤝"],["la esperanza","l'espoir","🌈"],["la paciencia","la patience","⏳"],
+["la risa","le rire","😂"],["el llanto","les pleurs","😭"],["la sonrisa","le sourire","🙂"],
+["el abrazo","le câlin","🤗"],["el beso","le bisou","😘"],["la amistad","l'amitié","👭"],
+["el cariño","la tendresse","💗"],["el cansancio","la fatigue","🥱"],["el aburrimiento","l'ennui","🥴"]
+];
+
+document.getElementById('grid').innerHTML=PALABRAS.map((p,i)=>`
+<div class="card"><div class="icono">${p[2]}</div>
+<div class="es">🇪🇸 ${p[0]}</div>
+<div class="fr">🇫🇷 ${p[1]}</div>
+<button onclick="es('${p[0]}')">🔊 Español</button>
+<button class="frB" onclick="fr('${p[1].replace(/'/g,"\\'")}')">🔊 Français</button>
+</div>`).join('');
+
+let sel=null;
+function juegoUnir(){
+ let items=[...PALABRAS].sort(()=>Math.random()-.5).slice(0,4);
+ let imgs=[...items].sort(()=>Math.random()-.5);sel=null;
+ document.getElementById('juego').innerHTML=`<div class="unir">
+ <div>${items.map((x,n)=>`<div class="pal" id="p${n}" onclick="eligePal(${n},'${x[0]}')">${x[0].toUpperCase()} 🔊</div>`).join('')}</div>
+ <div>${imgs.map((x,n)=>`<div class="img" id="im${n}" onclick="eligeImg(${n},'${x[0]}','${x[1].replace(/'/g,"\\'")}')">${x[2]}</div>`).join('')}</div>
+ </div><p id="msg">Pulsa una palabra</p>`;
+}
+function eligePal(n,p){
+ es(p);sel={n,p};
+ document.querySelectorAll('[id^="p"]').forEach(e=>e.classList.remove('sel'));
+ document.getElementById('p'+n).classList.add('sel');
+}
+function eligeImg(n,p,frances){
+ if(!sel)return;
+ let m=document.getElementById('msg');
+ if(sel.p===p){
+  document.getElementById('p'+sel.n).classList.add('ok');
+  document.getElementById('im'+n).classList.add('ok');
+  m.textContent='🎉 ¡Muy bien! '+p+' - '+frances;
+  es('Muy bien, '+p);setTimeout(()=>fr(frances),1200);sel=null;
+ }else m.textContent='😊 Esa no es, inténtalo otra vez';
+}
+
+let angulo=0,ruletaItems=[];
+function juegoRuleta(){
+ ruletaItems=[...PALABRAS].sort(()=>Math.random()-.5).slice(0,8);
+ let paso=360/ruletaItems.length;
+ let cols=['#ffcdd2','#c8e6c9','#bbdefb','#fff9c4','#e1bee7','#ffe0b2','#b2dfdb','#f8bbd0'];
+ let fondo=`conic-gradient(from ${-paso/2}deg,${ruletaItems.map((x,n)=>`${cols[n]} ${n*paso}deg ${(n+1)*paso}deg`).join(',')})`;
+ document.getElementById('juego').innerHTML=`<div class="ruletaWrap"><div class="flecha">⬇️</div>
+ <div class="ruleta" id="ruleta" style="background:${fondo}">
+ ${ruletaItems.map((x,n)=>`<span style="transform:rotate(${n*paso-90}deg) translate(95px) rotate(90deg)">${x[2]}</span>`).join('')}
+ </div></div>
+ <button class="amarillo" onclick="girar()">🎡 ¡GIRAR!</button><div id="res"></div>`;
+}
+function girar(){
+ let paso=360/ruletaItems.length,n=Math.floor(Math.random()*ruletaItems.length);
+ angulo+=1800+((360-n*paso)-(angulo%360)+360)%360;
+ document.getElementById('ruleta').style.transform=`rotate(${angulo}deg)`;
+ document.getElementById('res').innerHTML='🎡 Girando...';
+ setTimeout(()=>{
+  let x=ruletaItems[n];
+  document.getElementById('res').innerHTML=`<h3>${x[2]} 🇪🇸 ${x[0]} - 🇫🇷 ${x[1]}</h3>
+  <button onclick="es('${x[0]}')">🔊 Español</button>
+  <button class="frB" onclick="fr('${x[1].replace(/'/g,"\\'")}')">🔊 Français</button>`;
+  es(x[0]);setTimeout(()=>fr(x[1]),1200);
+ },3100);
+}
+
+let mem=[],primera=null,bloqueo=false;
+function juegoMemoria(){
+ let c=[];
+ [...PALABRAS].sort(()=>Math.random()-.5).slice(0,4).forEach(x=>{
+  c.push({t:x[0],p:x[0],idioma:'es'});c.push({t:x[2],p:x[0],idioma:'es'});
+ });
+ mem=c.sort(()=>Math.random()-.5);primera=null;pintarMem();
+}
+function pintarMem(){
+ document.getElementById('juego').innerHTML=`<div class="memoria">
+ ${mem.map((c,n)=>`<div class="mem ${c.open?'open':''} ${c.done?'done':''}" onclick="voltear(${n})">${c.open||c.done?c.t:'❓'}</div>`).join('')}
+ </div>`;
+}
+function voltear(n){
+ if(bloqueo||mem[n].open||mem[n].done)return;
+ mem[n].open=true;es(mem[n].p);pintarMem();
+ if(primera===null){primera=n;return}
+ let a=primera;
+ if(mem[a].p===mem[n].p){
+  mem[a].done=mem[n].done=true;primera=null;
+  es('Muy bien');setTimeout(pintarMem,400);
+ }else{
+  bloqueo=true;
+  setTimeout(()=>{mem[a].open=mem[n].open=false;primera=null;bloqueo=false;pintarMem()},900);
+ }
+}
+
+let buena=null;
+function juegoEscucha(){
+ let items=[...PALABRAS].sort(()=>Math.random()-.5).slice(0,4);
+ buena=items[Math.floor(Math.random()*items.length)];
+ document.getElementById('juego').innerHTML=`<p>👂 Escucha y toca la imagen</p>
+ <button onclick="es('${buena[0]}')">🔊 Español</button>
+ <button class="frB" onclick="fr('${buena[1].replace(/'/g,"\\'")}')">🔊 Français</button>
+ <div>${items.map(x=>`<button class="opcion" style="font-size:42px" onclick="respondeEscucha('${x[0]}')">${x[2]}</button>`).join('')}</div>
+ <p id="msgEscucha"></p>`;
+ es(buena[0]);
+}
+function respondeEscucha(p){
+ let bien=p===buena[0];
+ document.getElementById('msgEscucha').textContent=bien?'🎉 ¡Muy bien! '+buena[0]+' - '+buena[1]:'😊 Esa no es, prueba otra';
+ es(bien?'Muy bien, '+buena[0]:'Prueba otra vez');
+ if(bien)setTimeout(()=>fr(buena[1]),1400);
+}
+</script></body></html>
